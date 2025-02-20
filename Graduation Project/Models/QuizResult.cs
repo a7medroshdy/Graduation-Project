@@ -6,7 +6,7 @@ namespace Graduation_Project.Models
     public class QuizResult
     {
         [Key]
-        public int ResultID { get; set; }
+        public int ID { get; set; }
 
         // Foreign Keys
         [Required]

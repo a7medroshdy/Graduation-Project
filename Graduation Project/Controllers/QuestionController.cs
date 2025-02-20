@@ -15,8 +15,9 @@ namespace Graduation_Project.Controllers
         ICourseRepo courseRepo;
         IEnrollmentRepo enrollmentRepo;
         UserManager<ApplicationUser> userManager;
-        public QuestionController(IQuestionRepo repo,IQuizRepo quizRepo, IEnrollmentRepo enrollmentRepo
-            , UserManager<ApplicationUser> userManager , ICourseRepo courseRepo)
+
+        public QuestionController(IQuestionRepo repo, IQuizRepo quizRepo, IEnrollmentRepo enrollmentRepo
+            , UserManager<ApplicationUser> userManager, ICourseRepo courseRepo)
         {
             this.repo = repo;
             this.quizRepo = quizRepo;
@@ -26,43 +27,43 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize]
-        public async Task<IActionResult> ShowAll(string QuizName , string CourseName)
+        public async Task<IActionResult> ShowAll(string QuizName, string CourseName)
         {
             var user = await userManager.GetUserAsync(User);
 
-            if(await userManager.IsInRoleAsync(user,"Student"))
+            if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                Course course = courseRepo.GetByName(CourseName);
-                bool isEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.CourseID, user.Id);
+                Course course = await courseRepo.GetByName(CourseName);
+                bool isEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
 
                 if (!isEnrolled)
                 {
                     return Forbid();
                 }
             }
-            var questions = repo.GetByQuizName(QuizName , CourseName);
-            ViewBag.QuizName = QuizName;    
-            ViewBag.CourseName = CourseName;    
+            var questions = repo.GetByQuizName(QuizName, CourseName);
+            ViewBag.QuizName = QuizName;
+            ViewBag.CourseName = CourseName;
             return View("ShowAll", questions);
         }
 
-        [Authorize(Roles ="Admin,Teacher")]
-        public IActionResult Add(string QuizName , string CourseName)
+        [Authorize(Roles = "Admin,Teacher")]
+        public IActionResult Add(string QuizName, string CourseName)
         {
             AddQuestionViewModel model = new AddQuestionViewModel()
             {
                 QuizName = QuizName
             };
-            ViewBag.CourseName = CourseName;    
+            ViewBag.CourseName = CourseName;
             return View("Add", model);
         }
 
         [HttpPost]
-        public IActionResult SaveAdd(AddQuestionViewModel model,string CourseName)
+        public async Task<IActionResult> SaveAdd(AddQuestionViewModel model, string CourseName)
         {
             if (ModelState.IsValid)
             {
-                Quiz quiz = quizRepo.GetByName(model.QuizName,CourseName);
+                Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
 
                 if (quiz == null)
                 {
@@ -75,7 +76,7 @@ namespace Graduation_Project.Controllers
                     Text = model.Text,
                     AnswerOptions = model.AnswerOptions,
                     CorrectAnswer = model.CorrectAnswer,
-                    QuizID = quiz.QuizID
+                    ID = quiz.ID
                 };
 
                 repo.Add(question);
@@ -85,14 +86,14 @@ namespace Graduation_Project.Controllers
             return View("Add", model);
         }
 
-        [Authorize(Roles ="Admin,Teacher")]
-        public IActionResult Edit(int QuestionId , string QuizName , string CourseName)
+        [Authorize(Roles = "Admin,Teacher")]
+        public IActionResult Edit(int QuestionId, string QuizName, string CourseName)
         {
             Question question = repo.GetById(QuestionId);
 
             AddQuestionViewModel model = new AddQuestionViewModel()
             {
-                Text= question.Text,
+                Text = question.Text,
                 AnswerOptions = question.AnswerOptions,
                 CorrectAnswer = question.CorrectAnswer,
                 QuizName = QuizName
@@ -103,11 +104,11 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        public IActionResult SaveEdit(AddQuestionViewModel model, string CourseName , int QuestionId)
+        public async Task<IActionResult> SaveEdit(AddQuestionViewModel model, string CourseName, int QuestionId)
         {
             if (ModelState.IsValid)
             {
-                Quiz quiz = quizRepo.GetByName(model.QuizName , CourseName);
+                Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
 
                 if (quiz == null)
                 {
@@ -118,17 +119,17 @@ namespace Graduation_Project.Controllers
                 Question question = repo.GetById(QuestionId);
 
                 question.Text = model.Text;
-                question.QuizID = quiz.QuizID;
+                question.ID = quiz.ID;
                 question.AnswerOptions = model.AnswerOptions;
                 question.CorrectAnswer = model.CorrectAnswer;
                 repo.Save();
-                return RedirectToAction("ShowAll", new {QuizName=quiz.Title , CourseName = CourseName});
+                return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
             }
-            return View("Edit", model); 
+            return View("Edit", model);
         }
 
-        [Authorize(Roles ="Admin,Teacher")]
-        public IActionResult Delete(int QuestionId , string CourseName , string QuizName)
+        [Authorize(Roles = "Admin,Teacher")]
+        public IActionResult Delete(int QuestionId, string CourseName, string QuizName)
         {
             Question question = repo.GetById(QuestionId);
             ViewBag.CourseName = CourseName;
@@ -137,7 +138,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        public IActionResult ConfirmDelete(int QuestionId , string QuizName , string CourseName)
+        public IActionResult ConfirmDelete(int QuestionId, string QuizName, string CourseName)
         {
             repo.Delete(QuestionId);
             repo.Save();

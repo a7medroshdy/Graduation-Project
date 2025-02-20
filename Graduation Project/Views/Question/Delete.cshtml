@@ -38,7 +38,7 @@
     
     <form asp-action="ConfirmDelete" method="post" asp-route-QuizName="@ViewBag.QuizName" asp-route-CourseName="@ViewBag.CourseName">
         <input type="submit" value="Delete" class="btn btn-danger" /> 
-        <input type="hidden" name="QuestionId" value="@Model.QuestionID" />
+        <input type="hidden" name="QuestionId" value="@Model.ID" />
         <a asp-action="ShowAll" asp-route-QuizName="@ViewBag.QuizName" class="btn btn-secondary" asp-route-CourseName="@ViewBag.CourseName">Cancel</a>
     </form>
 </div>

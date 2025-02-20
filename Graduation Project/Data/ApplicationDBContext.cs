@@ -35,7 +35,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<Enrollment>()
                 .HasOne(e => e.Course)
                 .WithMany(c => c.Enrollments)
-                .HasForeignKey(e => e.CourseID)
+                .HasForeignKey(e => e.ID)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -53,7 +53,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<LearningMaterial>()
                 .HasOne(lm => lm.Course)
                 .WithMany(c => c.LearningMaterials)
-                .HasForeignKey(lm => lm.CourseID)
+                .HasForeignKey(lm => lm.ID)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -62,7 +62,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<CompletedMaterial>()
                 .HasOne(cm => cm.Material)
                 .WithMany(lm => lm.CompletedMaterials)
-                .HasForeignKey(cm => cm.MaterialID)
+                .HasForeignKey(cm => cm.ID)
                 .OnDelete(DeleteBehavior.Restrict); // Changed from Cascade to Restrict
 
 
@@ -71,7 +71,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<Quiz>()
                 .HasOne(q => q.Course)
                 .WithMany(c => c.Quizzes)
-                .HasForeignKey(q => q.CourseID)
+                .HasForeignKey(q => q.ID)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -80,7 +80,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<Question>()
                 .HasOne(q => q.Quiz)
                 .WithMany(quiz => quiz.Questions)
-                .HasForeignKey(q => q.QuizID)
+                .HasForeignKey(q => q.ID)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -98,7 +98,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<QuizResult>()
                 .HasOne(qr => qr.Quiz)
                 .WithMany(q => q.QuizResults)
-                .HasForeignKey(qr => qr.QuizID)
+                .HasForeignKey(qr => qr.ID)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -107,7 +107,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<Project>()
                 .HasOne(p => p.Course)
                 .WithMany(c => c.Projects)
-                .HasForeignKey(p => p.CourseId)
+                .HasForeignKey(p => p.ID)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -116,7 +116,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<Recommendation>()
                 .HasOne(r => r.Student)
                 .WithMany(s => s.Recommendations)
-                .HasForeignKey(r => r.StudentId)
+                .HasForeignKey(r => r.StudentID)
                 .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -137,7 +137,7 @@ namespace Graduation_Project.Data
             modelBuilder.Entity<CompletedMaterial>()
                 .HasOne(cm => cm.Course)
                 .WithMany(c => c.CompletedMaterials)
-                .HasForeignKey(cm => cm.CourseID)
+                .HasForeignKey(cm => cm.ID)
                 .OnDelete(DeleteBehavior.Restrict); // Avoid cascading conflicts
 
         }

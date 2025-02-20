@@ -10,13 +10,15 @@ namespace Graduation_Project.Controllers
 {
     public class EnrollmentController : Controller
     {
-        ILearningMaterialRepo lessonRepo;
-        ICourseRepo CourseRepo;
-        ApplicationDBContext context;
-        IEnrollmentRepo enrollmentRepo;
-        UserManager<ApplicationUser> userManager;
-        public EnrollmentController(IEnrollmentRepo enrollmentRepo ,ApplicationDBContext context , 
-            UserManager<ApplicationUser> userManager, ILearningMaterialRepo lessonRepo , ICourseRepo courseRepo)
+        readonly ApplicationDBContext context;
+        readonly UserManager<ApplicationUser> userManager;
+
+        readonly ICourseRepo CourseRepo;
+        readonly IEnrollmentRepo enrollmentRepo;
+        readonly ILearningMaterialRepo lessonRepo;
+
+        public EnrollmentController(IEnrollmentRepo enrollmentRepo, ApplicationDBContext context,
+            UserManager<ApplicationUser> userManager, ILearningMaterialRepo lessonRepo, ICourseRepo courseRepo)
         {
             this.context = context;
             this.lessonRepo = lessonRepo;
@@ -25,22 +27,21 @@ namespace Graduation_Project.Controllers
             this.enrollmentRepo = enrollmentRepo;
         }
 
-
         [AllowAnonymous]
-        public IActionResult Enrollment(int CourseId)
+        public IActionResult Enrollment(int ID)
         {
-            return View("Enrollment", CourseId);
+            return View("Enrollment", ID);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEnrollment(int CourseId, string StudentEmail)
+        public async Task<IActionResult> SaveEnrollment(int id, string StudentEmail)
         {
             var user = await userManager.FindByEmailAsync(StudentEmail);
 
             if (user == null)
             {
-                TempData["Message"] = "This student is not exist."; 
-                return View("Enrollment", CourseId);
+                TempData["Message"] = "This student is not exist.";
+                return View("Enrollment", id);
             }
 
             var isStudent = await userManager.IsInRoleAsync(user, "Student");
@@ -48,18 +49,18 @@ namespace Graduation_Project.Controllers
             if (!isStudent)
             {
                 TempData["Message"] = "This user is not a student.";
-                return View("Enrollment", CourseId);
+                return View("Enrollment", id);
             }
 
-            if (enrollmentRepo.IsStudentEnrolledInCourse(CourseId, user.Id))
+            if (enrollmentRepo.IsStudentEnrolledInCourse(id, user.Id))
             {
                 ModelState.AddModelError("", "The student is already enrolled in this course.");
-                return View("Enrollment", CourseId);
+                return View("Enrollment", id);
             }
 
             Enrollment newEnrollment = new Enrollment()
             {
-                CourseID = CourseId,
+                ID = id,
                 StudentID = user.Id
             };
 
@@ -68,12 +69,11 @@ namespace Graduation_Project.Controllers
             return RedirectToAction("DisplayEnrolledCourses");
         }
 
-
         [Authorize(Roles = "Student")]
         public async Task<IActionResult> DisplayEnrolledCourses()
         {
             var user = await userManager.GetUserAsync(User);
-            var Courses = enrollmentRepo.GetByStudentId(user.Id);
+            var Courses = enrollmentRepo.GetByStudentID(user.Id);
 
             List<EnrolledCoursesViewModel> enrolledCourses = new List<EnrolledCoursesViewModel>();
 
@@ -82,15 +82,14 @@ namespace Graduation_Project.Controllers
                 EnrolledCoursesViewModel model = new EnrolledCoursesViewModel()
                 {
                     Title = course.Title,
-                    CourseId = course.CourseID,
+                    ID = course.ID,
                     Description = course.Description,
-                    TeacherEmail = course.InstructorEmail,
                 };
 
-                //var enrollment = enrollmentRepo.GetByCourseIdAndStudentId(course.CourseId, user.Id);
+                //var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
                 //var completedLessons = enrollment.CompletedLessons;
-                var completedLessons = context.CompletedMaterials.Where(cl=> cl.CourseName == course.Title && cl.StudentID == user.Id).Count();
-                var TotalLessons = lessonRepo.GetByCourseName(course.Title).Count;
+                var completedLessons = context.CompletedMaterials.Where(cl => cl.CourseID == course.ID && cl.StudentID == user.Id).Count();
+                var TotalLessons = (await lessonRepo.GetByCourseName(course.Title)).Count;
 
                 model.Progress = (TotalLessons > 0) ? ((double)completedLessons / TotalLessons) * 100.0 : 0;
                 enrolledCourses.Add(model);
@@ -100,20 +99,20 @@ namespace Graduation_Project.Controllers
 
 
         [Authorize(Roles = "Student")]
-        public async Task<IActionResult> DeleteEnrollment(int CourseId)
+        public async Task<IActionResult> DeleteEnrollment(int id)
         {
             var user = await userManager.GetUserAsync(User);
-            var enrollment = enrollmentRepo.GetByCourseIdAndStudentId(CourseId, user.Id);
+            var enrollment = enrollmentRepo.GetByIDAndStudentID(id, user.Id);
 
             enrollmentRepo.Delete(enrollment.ID);
             enrollmentRepo.Save();
 
-            var course = CourseRepo.GetById(CourseId);
-            var courseLessons = lessonRepo.GetByCourseName(course.Title);
+            Course course = await CourseRepo.GetByIdAsync(id);
+            var courseLessons = await lessonRepo.GetByCourseName(course.Title);
 
-            var completedLessons = context.CompletedMaterials
-                                  .Where(cl => courseLessons.Select(l => l.MaterialID).Contains(cl.MaterialID)
-                                           && cl.StudentID == user.Id);
+            var completedLessons = context.CompletedMaterials.Where(
+                cl => courseLessons.Select(l => l.ID).Contains(cl.ID) && cl.StudentID == user.Id
+            );
 
             context.CompletedMaterials.RemoveRange(completedLessons);
             await context.SaveChangesAsync();

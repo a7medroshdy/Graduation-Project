@@ -16,8 +16,12 @@ namespace Graduation_Project.Controllers
         IEnrollmentRepo enrollmentRepo;
         UserManager<ApplicationUser> userManager;
 
-        public LessonController(ILearningMaterialRepo repo , ICourseRepo courseRepo , UserManager<ApplicationUser> userManager ,
-               IEnrollmentRepo enrollmentRepo , ApplicationDBContext context)
+        public LessonController(
+            ILearningMaterialRepo repo,
+            ICourseRepo courseRepo,
+            UserManager<ApplicationUser> userManager,
+            IEnrollmentRepo enrollmentRepo, ApplicationDBContext context
+        )
         {
             this.repo = repo;
             this.context = context;
@@ -31,10 +35,10 @@ namespace Graduation_Project.Controllers
         {
             var user = await userManager.GetUserAsync(User);
 
-            if(await userManager.IsInRoleAsync(user,"Student"))
+            if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                Course course = courseRepo.GetByName(CourseName);
-                bool IsEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.CourseID,user.Id);
+                Course course = await courseRepo.GetByName(CourseName);
+                bool IsEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
 
                 if (!IsEnrolled)
                 {
@@ -42,29 +46,29 @@ namespace Graduation_Project.Controllers
                 }
             }
 
-            List<LearningMaterial> lessons = repo.GetByCourseName(CourseName);
+            List<LearningMaterial> lessons = await repo.GetByCourseName(CourseName);
 
-            var CompletedLessons = context.CompletedMaterials.Where(cl=>cl.StudentID==user.Id)
-                .Select(cl=>cl.MaterialID).ToList();
+            var CompletedLessons = context.CompletedMaterials.Where(cl => cl.StudentID == user.Id)
+                .Select(cl => cl.ID).ToList();
 
             ViewBag.CourseName = CourseName;
             ViewBag.CompletedLessons = CompletedLessons;
             return View("ShowAll", lessons);
         }
 
-        [Authorize(Roles ="Teacher,Admin")]
+        [Authorize(Roles = "Teacher,Admin")]
         public IActionResult Add(string CourseName)
         {
-            ViewBag.CourseName = CourseName;    
+            ViewBag.CourseName = CourseName;
             return View();
         }
 
         [HttpPost]
-        public IActionResult SaveAdd(AddLearningMaterialViewModel model)
+        public async Task<IActionResult> SaveAdd(AddLearningMaterialViewModel model)
         {
             if (ModelState.IsValid)
             {
-                Course course = courseRepo.GetByName(model.CourseName);
+                Course course = await courseRepo.GetByName(model.CourseName);
 
                 if (course == null)
                 {
@@ -75,40 +79,40 @@ namespace Graduation_Project.Controllers
                 LearningMaterial lesson = new LearningMaterial()
                 {
                     Title = model.Title,
-                    Content = model.Content,
-                    CourseID = course.CourseID,
+                    Url = model.Url,
+                    ID = course.ID,
                 };
 
-                repo.Add(lesson); 
+                repo.Add(lesson);
                 repo.Save();
-                return RedirectToAction("ShowAll",new { CourseName = model.CourseName });
+                return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
             }
-            return View("Add",model);
+            return View("Add", model);
         }
 
-        [Authorize(Roles ="Admin,Teacher")]
-        public IActionResult Edit(int Id)
+        [Authorize(Roles = "Admin,Teacher")]
+        public async Task<IActionResult> Edit(int Id)
         {
             LearningMaterial lesson = repo.GetById(Id);
-            string courseName = courseRepo.GetById(lesson.CourseID).Title;
+            string courseName = (await courseRepo.GetByIdAsync(lesson.ID)).Title;
 
             AddLearningMaterialViewModel model = new AddLearningMaterialViewModel()
             {
                 Title = lesson.Title,
-                Content = lesson.Content,
+                Url = lesson.Url,
                 CourseName = courseName
             };
 
-            ViewBag.LessonId=Id;    
+            ViewBag.LessonId = Id;
             return View("Edit", model);
         }
 
         [HttpPost]
-        public IActionResult SaveEdit(AddLearningMaterialViewModel model , int LessonId)
+        public async Task<IActionResult> SaveEdit(AddLearningMaterialViewModel model, int LessonId)
         {
             if (ModelState.IsValid)
             {
-                Course course = courseRepo.GetByName(model.CourseName);
+                Course course = await courseRepo.GetByName(model.CourseName);
 
                 if (course == null)
                 {
@@ -119,25 +123,25 @@ namespace Graduation_Project.Controllers
                 LearningMaterial lesson = repo.GetById(LessonId);
 
                 lesson.Title = model.Title;
-                lesson.Content = model.Content;
-                lesson.CourseID = course.CourseID;
+                lesson.Url = model.Url;
+                lesson.ID = course.ID;
                 repo.Save();
 
-                return RedirectToAction("ShowAll", new { CourseName = model.CourseName});
+                return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
             }
-            return View("Edit",model);
+            return View("Edit", model);
         }
 
-        [Authorize(Roles ="Teacher,Admin")]
-        public IActionResult Delete(int LessonId , string CourseName)
+        [Authorize(Roles = "Teacher,Admin")]
+        public IActionResult Delete(int LessonId, string CourseName)
         {
             ViewBag.CourseName = CourseName;
             LearningMaterial lesson = repo.GetById(LessonId);
-            return View("Delete",lesson); 
+            return View("Delete", lesson);
         }
 
         [HttpPost]
-        public IActionResult ConfirmDelete (int LessonId , string CourseName)
+        public IActionResult ConfirmDelete(int LessonId, string CourseName)
         {
             repo.Delete(LessonId);
             repo.Save();

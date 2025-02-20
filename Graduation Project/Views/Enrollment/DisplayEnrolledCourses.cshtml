@@ -24,9 +24,6 @@
                 @Html.DisplayNameFor(model => model.Description)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.TeacherEmail)
-            </th>
-            <th>
                 @Html.DisplayNameFor(model => model.Progress)
             </th>
             <th>Actions</th
@@ -42,13 +39,10 @@
                 @Html.DisplayFor(modelItem => item.Description)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.TeacherEmail)
-            </td>
-            <td>
                 @Html.DisplayFor(modelItem => item.Progress)
             </td>
             <td>
-                <a asp-action="DeleteEnrollment" asp-route-CourseId="@item.CourseId" class="btn btn-danger">Delete Enrollment</a>
+                <a asp-action="DeleteEnrollment" asp-route-ID="@item.ID" class="btn btn-danger">Delete Enrollment</a>
             </td>
             @* <td>
                 @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |

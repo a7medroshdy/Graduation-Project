@@ -4,8 +4,6 @@ namespace Graduation_Project.Repositories.Interfaces
 {
     public interface ICourseRepo : IRepository<Course>
     {
-        
-        public Course GetByName(string CourseName);
-
+        public Task<Course?> GetByName(string CourseName);
     }
 }

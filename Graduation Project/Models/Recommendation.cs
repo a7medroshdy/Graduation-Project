@@ -6,7 +6,7 @@ namespace Graduation_Project.Models
     public class Recommendation
     {
         [Key]
-        public int Id { get; set; }
+        public int ID { get; set; }
 
         [Required]
         public string TrackName { get; set; }
@@ -19,7 +19,7 @@ namespace Graduation_Project.Models
         // Foreign Key
         [Required]
         [ForeignKey("Student")]
-        public string StudentId { get; set; }
+        public string StudentID { get; set; }
 
         // Navigation Property
         public ApplicationUser Student { get; set; }

@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Graduation_Project.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class new_init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -162,21 +162,21 @@ namespace Graduation_Project.Migrations
                 name: "Courses",
                 columns: table => new
                 {
-                    CourseID = table.Column<int>(type: "int", nullable: false)
+                    ID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Title = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DifficultyLevel = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     TrackName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InstructorEmail = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TeacherID = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    InstructorID = table.Column<string>(type: "nvarchar(450)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Courses", x => x.CourseID);
+                    table.PrimaryKey("PK_Courses", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_Courses_AspNetUsers_TeacherID",
-                        column: x => x.TeacherID,
+                        name: "FK_Courses_AspNetUsers_InstructorID",
+                        column: x => x.InstructorID,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -186,19 +186,19 @@ namespace Graduation_Project.Migrations
                 name: "Recommendations",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
+                    ID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     TrackName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Skills = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Feedback = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    StudentId = table.Column<string>(type: "nvarchar(450)", nullable: false)
+                    StudentID = table.Column<string>(type: "nvarchar(450)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Recommendations", x => x.Id);
+                    table.PrimaryKey("PK_Recommendations", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_Recommendations_AspNetUsers_StudentId",
-                        column: x => x.StudentId,
+                        name: "FK_Recommendations_AspNetUsers_StudentID",
+                        column: x => x.StudentID,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -208,8 +208,7 @@ namespace Graduation_Project.Migrations
                 name: "Enrollments",
                 columns: table => new
                 {
-                    ID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<int>(type: "int", nullable: false),
                     StudentID = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     CourseID = table.Column<int>(type: "int", nullable: false),
                     EnrollmentDate = table.Column<DateTime>(type: "datetime2", nullable: false)
@@ -224,10 +223,10 @@ namespace Graduation_Project.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_Enrollments_Courses_CourseID",
-                        column: x => x.CourseID,
+                        name: "FK_Enrollments_Courses_ID",
+                        column: x => x.ID,
                         principalTable: "Courses",
-                        principalColumn: "CourseID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -235,8 +234,7 @@ namespace Graduation_Project.Migrations
                 name: "LearningMaterials",
                 columns: table => new
                 {
-                    MaterialID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<int>(type: "int", nullable: false),
                     Title = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     Type = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Content = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -244,12 +242,12 @@ namespace Graduation_Project.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_LearningMaterials", x => x.MaterialID);
+                    table.PrimaryKey("PK_LearningMaterials", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_LearningMaterials_Courses_CourseID",
-                        column: x => x.CourseID,
+                        name: "FK_LearningMaterials_Courses_ID",
+                        column: x => x.ID,
                         principalTable: "Courses",
-                        principalColumn: "CourseID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -257,21 +255,20 @@ namespace Graduation_Project.Migrations
                 name: "Projects",
                 columns: table => new
                 {
-                    ProjectId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<int>(type: "int", nullable: false),
                     Title = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DifficultyLevel = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CourseId = table.Column<int>(type: "int", nullable: false)
+                    CourseID = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Projects", x => x.ProjectId);
+                    table.PrimaryKey("PK_Projects", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_Projects_Courses_CourseId",
-                        column: x => x.CourseId,
+                        name: "FK_Projects_Courses_ID",
+                        column: x => x.ID,
                         principalTable: "Courses",
-                        principalColumn: "CourseID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -279,8 +276,7 @@ namespace Graduation_Project.Migrations
                 name: "Quizzes",
                 columns: table => new
                 {
-                    QuizID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<int>(type: "int", nullable: false),
                     Title = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Type = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -288,12 +284,12 @@ namespace Graduation_Project.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Quizzes", x => x.QuizID);
+                    table.PrimaryKey("PK_Quizzes", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_Quizzes_Courses_CourseID",
-                        column: x => x.CourseID,
+                        name: "FK_Quizzes_Courses_ID",
+                        column: x => x.ID,
                         principalTable: "Courses",
-                        principalColumn: "CourseID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -301,8 +297,7 @@ namespace Graduation_Project.Migrations
                 name: "CompletedMaterials",
                 columns: table => new
                 {
-                    ID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<int>(type: "int", nullable: false),
                     EnrollmentID = table.Column<int>(type: "int", nullable: false),
                     StudentID = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     MaterialID = table.Column<int>(type: "int", nullable: false),
@@ -319,10 +314,10 @@ namespace Graduation_Project.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_CompletedMaterials_Courses_CourseID",
-                        column: x => x.CourseID,
+                        name: "FK_CompletedMaterials_Courses_ID",
+                        column: x => x.ID,
                         principalTable: "Courses",
-                        principalColumn: "CourseID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_CompletedMaterials_Enrollments_EnrollmentID",
@@ -331,10 +326,10 @@ namespace Graduation_Project.Migrations
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_CompletedMaterials_LearningMaterials_MaterialID",
-                        column: x => x.MaterialID,
+                        name: "FK_CompletedMaterials_LearningMaterials_ID",
+                        column: x => x.ID,
                         principalTable: "LearningMaterials",
-                        principalColumn: "MaterialID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -342,8 +337,7 @@ namespace Graduation_Project.Migrations
                 name: "Questions",
                 columns: table => new
                 {
-                    QuestionID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<int>(type: "int", nullable: false),
                     Text = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     AnswerOptions = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     CorrectAnswer = table.Column<string>(type: "nvarchar(max)", nullable: false),
@@ -351,12 +345,12 @@ namespace Graduation_Project.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Questions", x => x.QuestionID);
+                    table.PrimaryKey("PK_Questions", x => x.ID);
                     table.ForeignKey(
-                        name: "FK_Questions_Quizzes_QuizID",
-                        column: x => x.QuizID,
+                        name: "FK_Questions_Quizzes_ID",
+                        column: x => x.ID,
                         principalTable: "Quizzes",
-                        principalColumn: "QuizID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -364,8 +358,7 @@ namespace Graduation_Project.Migrations
                 name: "QuizResults",
                 columns: table => new
                 {
-                    ResultID = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    ID = table.Column<int>(type: "int", nullable: false),
                     StudentID = table.Column<string>(type: "nvarchar(450)", nullable: false),
                     QuizID = table.Column<int>(type: "int", nullable: false),
                     Score = table.Column<int>(type: "int", nullable: false),
@@ -373,7 +366,7 @@ namespace Graduation_Project.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_QuizResults", x => x.ResultID);
+                    table.PrimaryKey("PK_QuizResults", x => x.ID);
                     table.ForeignKey(
                         name: "FK_QuizResults_AspNetUsers_StudentID",
                         column: x => x.StudentID,
@@ -381,10 +374,10 @@ namespace Graduation_Project.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
-                        name: "FK_QuizResults_Quizzes_QuizID",
-                        column: x => x.QuizID,
+                        name: "FK_QuizResults_Quizzes_ID",
+                        column: x => x.ID,
                         principalTable: "Quizzes",
-                        principalColumn: "QuizID",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -428,19 +421,9 @@ namespace Graduation_Project.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_CompletedMaterials_CourseID",
-                table: "CompletedMaterials",
-                column: "CourseID");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_CompletedMaterials_EnrollmentID",
                 table: "CompletedMaterials",
                 column: "EnrollmentID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CompletedMaterials_MaterialID",
-                table: "CompletedMaterials",
-                column: "MaterialID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_CompletedMaterials_StudentID",
@@ -448,14 +431,9 @@ namespace Graduation_Project.Migrations
                 column: "StudentID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Courses_TeacherID",
+                name: "IX_Courses_InstructorID",
                 table: "Courses",
-                column: "TeacherID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Enrollments_CourseID",
-                table: "Enrollments",
-                column: "CourseID");
+                column: "InstructorID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Enrollments_StudentID",
@@ -463,39 +441,14 @@ namespace Graduation_Project.Migrations
                 column: "StudentID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_LearningMaterials_CourseID",
-                table: "LearningMaterials",
-                column: "CourseID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Projects_CourseId",
-                table: "Projects",
-                column: "CourseId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Questions_QuizID",
-                table: "Questions",
-                column: "QuizID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_QuizResults_QuizID",
-                table: "QuizResults",
-                column: "QuizID");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_QuizResults_StudentID",
                 table: "QuizResults",
                 column: "StudentID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Quizzes_CourseID",
-                table: "Quizzes",
-                column: "CourseID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Recommendations_StudentId",
+                name: "IX_Recommendations_StudentID",
                 table: "Recommendations",
-                column: "StudentId");
+                column: "StudentID");
         }
 
         /// <inheritdoc />

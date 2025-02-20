@@ -24,9 +24,9 @@ namespace Graduation_Project
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDBContext>();
 
-            builder.Services.AddScoped<IQuizRepo, QuizRepo>();  
+            builder.Services.AddScoped<IQuizRepo, QuizRepo>();
             builder.Services.AddScoped<ICourseRepo, CourseRepo>();
-            builder.Services.AddScoped<ILearningMaterialRepo, LearningMaterialRepo>();  
+            builder.Services.AddScoped<ILearningMaterialRepo, LearningMaterialRepo>();
             builder.Services.AddScoped<IQuestionRepo, QuestionRepo>();
             builder.Services.AddScoped<IEnrollmentRepo, EnrollmentRepo>();
 
@@ -50,7 +50,8 @@ namespace Graduation_Project
 
             app.MapControllerRoute(
                 name: "default",
-                pattern: "{controller=Home}/{action=Index}/{id?}");
+                pattern: "{controller=Home}/{action=Index}/{id?}"
+            );
 
             app.Run();
         }

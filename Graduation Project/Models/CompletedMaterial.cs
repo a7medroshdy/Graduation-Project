@@ -22,9 +22,6 @@ namespace Graduation_Project.Models
         [ForeignKey("Course")]
         public int CourseID { get; set; }
 
-        public string CourseName { get; set; }
-
-
         // Navigation Properties
         public Course Course { get; set; }
         public Enrollment Enrollment { get; set; }

@@ -6,7 +6,7 @@ namespace Graduation_Project.Models
     public class Project
     {
         [Key]
-        public int ProjectId { get; set; }
+        public int ID { get; set; }
 
         [Required]
         [StringLength(200)]
@@ -19,7 +19,7 @@ namespace Graduation_Project.Models
 
         [Required]
         [ForeignKey("Course")]
-        public int CourseId { get; set; }
+        public int CourseID { get; set; }
 
         // Navigation Property
         public Course Course { get; set; }

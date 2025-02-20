@@ -4,6 +4,7 @@ using Graduation_Project.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
@@ -11,9 +12,11 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Graduation_Project.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    partial class ApplicationDBContextModelSnapshot : ModelSnapshot
+    [Migration("20250220172256_url column")]
+    partial class urlcolumn
     {
-        protected override void BuildModel(ModelBuilder modelBuilder)
+        /// <inheritdoc />
+        protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
@@ -98,17 +101,10 @@ namespace Graduation_Project.Migrations
             modelBuilder.Entity("Graduation_Project.Models.CompletedMaterial", b =>
                 {
                     b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<int>("CourseID")
                         .HasColumnType("int");
-
-                    b.Property<string>("CourseName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("EnrollmentID")
                         .HasColumnType("int");
@@ -122,11 +118,7 @@ namespace Graduation_Project.Migrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("CourseID");
-
                     b.HasIndex("EnrollmentID");
-
-                    b.HasIndex("MaterialID");
 
                     b.HasIndex("StudentID");
 
@@ -135,11 +127,11 @@ namespace Graduation_Project.Migrations
 
             modelBuilder.Entity("Graduation_Project.Models.Course", b =>
                 {
-                    b.Property<int>("CourseID")
+                    b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CourseID"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<string>("Description")
                         .IsRequired()
@@ -166,7 +158,7 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("CourseID");
+                    b.HasKey("ID");
 
                     b.HasIndex("InstructorID");
 
@@ -176,10 +168,7 @@ namespace Graduation_Project.Migrations
             modelBuilder.Entity("Graduation_Project.Models.Enrollment", b =>
                 {
                     b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<int>("CourseID")
                         .HasColumnType("int");
@@ -193,8 +182,6 @@ namespace Graduation_Project.Migrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("CourseID");
-
                     b.HasIndex("StudentID");
 
                     b.ToTable("Enrollments");
@@ -202,11 +189,8 @@ namespace Graduation_Project.Migrations
 
             modelBuilder.Entity("Graduation_Project.Models.LearningMaterial", b =>
                 {
-                    b.Property<int>("MaterialID")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("ID")
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MaterialID"));
 
                     b.Property<string>("Content")
                         .IsRequired()
@@ -224,22 +208,21 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("MaterialID");
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
-                    b.HasIndex("CourseID");
+                    b.HasKey("ID");
 
                     b.ToTable("LearningMaterials");
                 });
 
             modelBuilder.Entity("Graduation_Project.Models.Project", b =>
                 {
-                    b.Property<int>("ProjectId")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("ID")
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ProjectId"));
-
-                    b.Property<int>("CourseId")
+                    b.Property<int>("CourseID")
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
@@ -255,20 +238,15 @@ namespace Graduation_Project.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.HasKey("ProjectId");
-
-                    b.HasIndex("CourseId");
+                    b.HasKey("ID");
 
                     b.ToTable("Projects");
                 });
 
             modelBuilder.Entity("Graduation_Project.Models.Question", b =>
                 {
-                    b.Property<int>("QuestionID")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("ID")
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("QuestionID"));
 
                     b.Property<string>("AnswerOptions")
                         .IsRequired()
@@ -285,20 +263,15 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("QuestionID");
-
-                    b.HasIndex("QuizID");
+                    b.HasKey("ID");
 
                     b.ToTable("Questions");
                 });
 
             modelBuilder.Entity("Graduation_Project.Models.Quiz", b =>
                 {
-                    b.Property<int>("QuizID")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("ID")
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("QuizID"));
 
                     b.Property<int>("CourseID")
                         .HasColumnType("int");
@@ -315,20 +288,15 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("QuizID");
-
-                    b.HasIndex("CourseID");
+                    b.HasKey("ID");
 
                     b.ToTable("Quizzes");
                 });
 
             modelBuilder.Entity("Graduation_Project.Models.QuizResult", b =>
                 {
-                    b.Property<int>("ResultID")
-                        .ValueGeneratedOnAdd()
+                    b.Property<int>("ID")
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ResultID"));
 
                     b.Property<DateTime>("AttemptDate")
                         .HasColumnType("datetime2");
@@ -343,9 +311,7 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.HasKey("ResultID");
-
-                    b.HasIndex("QuizID");
+                    b.HasKey("ID");
 
                     b.HasIndex("StudentID");
 
@@ -354,11 +320,11 @@ namespace Graduation_Project.Migrations
 
             modelBuilder.Entity("Graduation_Project.Models.Recommendation", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
                     b.Property<string>("Feedback")
                         .HasColumnType("nvarchar(max)");
@@ -367,7 +333,7 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("StudentId")
+                    b.Property<string>("StudentID")
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
@@ -375,9 +341,9 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("ID");
 
-                    b.HasIndex("StudentId");
+                    b.HasIndex("StudentID");
 
                     b.ToTable("Recommendations");
                 });
@@ -517,21 +483,21 @@ namespace Graduation_Project.Migrations
 
             modelBuilder.Entity("Graduation_Project.Models.CompletedMaterial", b =>
                 {
-                    b.HasOne("Graduation_Project.Models.Course", "Course")
-                        .WithMany("CompletedMaterials")
-                        .HasForeignKey("CourseID")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
-
                     b.HasOne("Graduation_Project.Models.Enrollment", "Enrollment")
                         .WithMany("CompletedMaterials")
                         .HasForeignKey("EnrollmentID")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Graduation_Project.Models.Course", "Course")
+                        .WithMany("CompletedMaterials")
+                        .HasForeignKey("ID")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Graduation_Project.Models.LearningMaterial", "Material")
                         .WithMany("CompletedMaterials")
-                        .HasForeignKey("MaterialID")
+                        .HasForeignKey("ID")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -565,7 +531,7 @@ namespace Graduation_Project.Migrations
                 {
                     b.HasOne("Graduation_Project.Models.Course", "Course")
                         .WithMany("Enrollments")
-                        .HasForeignKey("CourseID")
+                        .HasForeignKey("ID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -584,7 +550,7 @@ namespace Graduation_Project.Migrations
                 {
                     b.HasOne("Graduation_Project.Models.Course", "Course")
                         .WithMany("LearningMaterials")
-                        .HasForeignKey("CourseID")
+                        .HasForeignKey("ID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -595,7 +561,7 @@ namespace Graduation_Project.Migrations
                 {
                     b.HasOne("Graduation_Project.Models.Course", "Course")
                         .WithMany("Projects")
-                        .HasForeignKey("CourseId")
+                        .HasForeignKey("ID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -606,7 +572,7 @@ namespace Graduation_Project.Migrations
                 {
                     b.HasOne("Graduation_Project.Models.Quiz", "Quiz")
                         .WithMany("Questions")
-                        .HasForeignKey("QuizID")
+                        .HasForeignKey("ID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -617,7 +583,7 @@ namespace Graduation_Project.Migrations
                 {
                     b.HasOne("Graduation_Project.Models.Course", "Course")
                         .WithMany("Quizzes")
-                        .HasForeignKey("CourseID")
+                        .HasForeignKey("ID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -628,7 +594,7 @@ namespace Graduation_Project.Migrations
                 {
                     b.HasOne("Graduation_Project.Models.Quiz", "Quiz")
                         .WithMany("QuizResults")
-                        .HasForeignKey("QuizID")
+                        .HasForeignKey("ID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -647,7 +613,7 @@ namespace Graduation_Project.Migrations
                 {
                     b.HasOne("Graduation_Project.Models.ApplicationUser", "Student")
                         .WithMany("Recommendations")
-                        .HasForeignKey("StudentId")
+                        .HasForeignKey("StudentID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

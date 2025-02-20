@@ -6,7 +6,7 @@ namespace Graduation_Project.Models
     public class Quiz
     {
         [Key]
-        public int QuizID { get; set; }
+        public int ID { get; set; }
 
         [Required]
         public string Title { get; set; }

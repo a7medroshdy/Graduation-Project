@@ -23,10 +23,10 @@ namespace Graduation_Project.Repositories
         public async Task<T> GetByIdAsync(int Id)
         {
             var keyProperty = _context.Model
-                         .FindEntityType(typeof(T))
-                         .FindPrimaryKey()
-                         .Properties
-                         .FirstOrDefault();
+                        .FindEntityType(typeof(T))
+                        .FindPrimaryKey()
+                        .Properties
+                        .FirstOrDefault();
 
             return await _dbset.FirstOrDefaultAsync(e => EF.Property<int>(e, keyProperty.Name) == Id);
         }
@@ -42,11 +42,13 @@ namespace Graduation_Project.Repositories
             _dbset.Update(entity);
             await SaveAsync();
         }
+
         public async Task DeleteAsync(T entity)
         {
             _dbset.Remove(entity);
             await SaveAsync();
         }
+
         public async Task SaveAsync()
         {
             await _context.SaveChangesAsync();

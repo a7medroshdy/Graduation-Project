@@ -6,7 +6,7 @@ namespace Graduation_Project.Models
     public class LearningMaterial
     {
         [Key]
-        public int MaterialID { get; set; }
+        public int ID { get; set; }
 
         [Required]
         [StringLength(200)]
@@ -16,7 +16,7 @@ namespace Graduation_Project.Models
         public string Type { get; set; }
 
         [Required]
-        public string Content { get; set; }
+        public string Url { get; set; }
 
         // Foreign Key
         [Required]

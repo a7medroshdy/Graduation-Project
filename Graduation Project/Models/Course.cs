@@ -7,7 +7,7 @@ namespace Graduation_Project.Models
     public class Course
     {
         [Key]
-        public int CourseID { get; set; }
+        public int ID { get; set; }
 
         [Required]
         [StringLength(200)]
@@ -18,14 +18,8 @@ namespace Graduation_Project.Models
         [Required]
         public string DifficultyLevel { get; set; }
 
-
         [Required]
         public string TrackName { get; set; }
-
-
-        [Required(ErrorMessage = "Teacher Email is required")]
-        [Display(Name = "Instructor Email")]
-        public string InstructorEmail { get; set; }
 
         // Foreign Key
         [Required]

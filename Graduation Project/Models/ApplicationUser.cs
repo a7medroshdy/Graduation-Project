@@ -13,7 +13,6 @@ namespace Graduation_Project.Models
 
         public string? ProfilePicture { get; set; }
 
-
         // Navigation Properties
         public ICollection<Course> Courses { get; set; } = new List<Course>();
         public ICollection<QuizResult> QuizResults { get; set; } = new List<QuizResult>();
