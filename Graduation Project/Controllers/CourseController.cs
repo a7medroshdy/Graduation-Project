@@ -59,7 +59,6 @@ namespace Graduation_Project.Controllers
                         Description = obj.Description,
                         InstructorID = user.Id,
                         DifficultyLevel = obj.DifficultyLevel,
-                        TrackName = obj.TrackName,
                     };
 
                     await courseRepo.CreateAsync(course);
@@ -82,7 +81,6 @@ namespace Graduation_Project.Controllers
                 Title = courseFromDB.Title,
                 Description = courseFromDB.Description,
                 DifficultyLevel = courseFromDB.DifficultyLevel,
-                TrackName = courseFromDB.TrackName
             };
 
             return View("Edit", obj);
@@ -113,7 +111,6 @@ namespace Graduation_Project.Controllers
                     course.Title = obj.Title;
                     course.Description = obj.Description;
                     course.DifficultyLevel = obj.DifficultyLevel;
-                    course.TrackName = obj.TrackName;
 
                     await courseRepo.SaveAsync();
                     return RedirectToAction("ShowAll");

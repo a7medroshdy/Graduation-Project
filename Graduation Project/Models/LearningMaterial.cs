@@ -18,13 +18,11 @@ namespace Graduation_Project.Models
         [Required]
         public string Url { get; set; }
 
-        // Foreign Key
-        [Required]
-        [ForeignKey("Course")]
-        public int CourseID { get; set; }
+       
 
         // Navigation Properties
-        public Course Course { get; set; }
+        
+        public ICollection<CourseMaterial> CourseMaterials { get; set; }
         public ICollection<CompletedMaterial> CompletedMaterials { get; set; } = new List<CompletedMaterial>();
     }
 }

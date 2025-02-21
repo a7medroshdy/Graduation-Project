@@ -18,7 +18,6 @@ namespace Graduation_Project.Models
         public string CorrectAnswer { get; set; }
 
         // Foreign Key
-        [Required]
         [ForeignKey("Quiz")]
         public int QuizID { get; set; }
 

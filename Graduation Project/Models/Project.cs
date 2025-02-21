@@ -17,7 +17,6 @@ namespace Graduation_Project.Models
         [Required]
         public string DifficultyLevel { get; set; }
 
-        [Required]
         [ForeignKey("Course")]
         public int CourseID { get; set; }
 

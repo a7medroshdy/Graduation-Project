@@ -17,7 +17,6 @@ namespace Graduation_Project.Models
         public string? Feedback { get; set; }
 
         // Foreign Key
-        [Required]
         [ForeignKey("Student")]
         public string StudentID { get; set; }
 

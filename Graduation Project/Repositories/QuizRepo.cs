@@ -32,17 +32,5 @@ namespace Graduation_Project.Repositories
             return context.Quizzes.FirstOrDefault(q => q.ID == id);
         }
 
-        public void Add(Quiz q) {
-            context.Quizzes.Add(q);
-        }
-
-        public void Delete(int id) {
-            Quiz q = GetById(id);
-            context.Quizzes.Remove(q);
-        }
-
-        public void Save() {
-            context.SaveChanges();
-        }
     }
 }

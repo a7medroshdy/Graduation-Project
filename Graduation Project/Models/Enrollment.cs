@@ -9,11 +9,9 @@ namespace Graduation_Project.Models
         public int ID { get; set; }
 
         // Foreign Keys
-        [Required]
         [ForeignKey("Student")]
         public string StudentID { get; set; }
 
-        [Required]
         [ForeignKey("Course")]
         public int CourseID { get; set; }
 

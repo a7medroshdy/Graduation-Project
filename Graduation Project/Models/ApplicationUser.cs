@@ -18,6 +18,5 @@ namespace Graduation_Project.Models
         public ICollection<QuizResult> QuizResults { get; set; } = new List<QuizResult>();
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
         public ICollection<Recommendation> Recommendations { get; set; } = new List<Recommendation>();
-        public ICollection<CompletedMaterial> CompletedMaterials { get; set; } = new List<CompletedMaterial>();
     }
 }

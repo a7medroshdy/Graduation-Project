@@ -18,20 +18,19 @@ namespace Graduation_Project.Models
         [Required]
         public string DifficultyLevel { get; set; }
 
-        [Required]
-        public string TrackName { get; set; }
+        
 
         // Foreign Key
-        [Required]
         [ForeignKey("ApplicationUser")]
         public string InstructorID { get; set; }
 
         // Navigation Properties
-        public ApplicationUser Teacher { get; set; }
+        public ApplicationUser Instructor { get; set; }
         public ICollection<Quiz>? Quizzes { get; set; }
         public ICollection<Project>? Projects { get; set; }
+        public ICollection<CourseTrack> CourseTracks { get; set; }
+        public ICollection<CourseMaterial> CourseMaterials { get; set; } 
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
         public ICollection<LearningMaterial> LearningMaterials { get; set; } = new List<LearningMaterial>();
-        public ICollection<CompletedMaterial> CompletedMaterials { get; set; } = new List<CompletedMaterial>();
     }
 }
