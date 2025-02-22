@@ -15,9 +15,9 @@ namespace Graduation_Project.Repositories
             this.quizRepo = quizRepo;
         }
 
-        public async Task<List<Question>> GetByQuizName(string QuizName, string CourseName)
+        public async Task<List<Question>> GetByQuizName(string QuizName)
         {
-            Quiz quiz = await quizRepo.GetByName(QuizName, CourseName);
+            Quiz quiz = await quizRepo.GetByName(QuizName);
             return _context.Questions.Where(q => q.ID == quiz.ID).ToList();
         }
     }

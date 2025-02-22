@@ -4,7 +4,7 @@
     ViewData["Title"] = "Edit";
 }
 
-<h1>Edit question of @Model.QuizName</h1>
+@* <h1>Edit question of @Model.QuizName</h1> *@
 
 
 <hr />
@@ -27,11 +27,7 @@
                 <input asp-for="AnswerOptions" class="form-control" />
                 <span asp-validation-for="AnswerOptions" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="QuizName" class="control-label"></label>
-                <input asp-for="QuizName" class="form-control" />
-                <span asp-validation-for="QuizName" class="text-danger"></span>
-            </div>
+            
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
             </div>
@@ -40,7 +36,8 @@
 </div>
 
 <div>
-    <a asp-action="ShowAll" class="btn btn-secondary" asp-route-CourseName="@ViewBag.CourseName" asp-route-QuizName="@Model.QuizName">Cancel</a>
+    @* <a asp-action="ShowAll" class="btn btn-secondary" asp-route-CourseName="@ViewBag.CourseName" *@
+        @* asp-route-QuizName="@Model.QuizName">Cancel</a> *@
 </div>
 
 

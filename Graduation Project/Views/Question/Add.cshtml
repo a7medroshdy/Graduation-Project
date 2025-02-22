@@ -4,7 +4,7 @@
     ViewData["Title"] = "Add";
 }
 
-<h1>Add Question to @Model.QuizName</h1>
+@* <h1>Add Question to @Model.QuizName</h1> *@
 
 <hr />
 <div class="row">
@@ -26,12 +26,17 @@
                 <input asp-for="AnswerOptions" class="form-control" />
                 <span asp-validation-for="AnswerOptions" class="text-danger"></span>
             </div>
+<<<<<<< HEAD
             <div class="form-group">
                 <label asp-for="QuizName" class="control-label"></label>
                 <input asp-for="QuizName" value="@Model.QuizName" class="form-control" />
                 <span asp-validation-for="QuizName" class="text-danger"></span>
             </div>
             <input type="hidden" value="@ViewBag.CourseName" name="CourseName"/>
+=======
+            
+            <input type="hidden" value="@ViewBag.CourseName" name="CourseName" />
+>>>>>>> c30355cf28ddedc205ef2266f805e9a32c20f10d
             <div class="form-group">
                 <input type="submit" value="Add" class="btn btn-primary" />
             </div>
@@ -40,7 +45,7 @@
 </div>
 
 <div>
-    <a asp-action="ShowAll" asp-route-QuizName="@Model.QuizName">Cancel</a>
+    @* <a asp-action="ShowAll" asp-route-QuizName="@Model.QuizName">Cancel</a> *@
 </div>
 
 @section Scripts{
