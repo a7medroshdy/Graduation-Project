@@ -20,26 +20,5 @@ namespace Graduation_Project.Repositories
             Course course = await courseRepo.GetByName(courseName);
             return _context.LearningMaterials.Where(l => l.ID == course.ID).ToList();
         }
-
-        public LearningMaterial GetById(int id)
-        {
-            return _context.LearningMaterials.FirstOrDefault(l => l.ID == id);
-        }
-
-        public void Add(LearningMaterial lm)
-        {
-            _context.LearningMaterials.Add(lm);
-        }
-
-        public void Delete(int id)
-        {
-            LearningMaterial lm = _context.LearningMaterials.FirstOrDefault(l => l.ID == id);
-            _context.LearningMaterials.Remove(lm);
-        }
-
-        public void Save()
-        {
-            _context.SaveChanges();
-        }
     }
 }

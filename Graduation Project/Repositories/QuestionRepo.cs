@@ -20,22 +20,5 @@ namespace Graduation_Project.Repositories
             Quiz quiz = await quizRepo.GetByName(QuizName, CourseName);
             return _context.Questions.Where(q => q.ID == quiz.ID).ToList();
         }
-
-        public Question GetById(int id) {
-            return _context.Questions.FirstOrDefault(q => q.ID == id);
-        }
-
-        public void Add(Question q) {
-            _context.Questions.Add(q);
-        }
-
-        public void Delete(int id) {
-            Question q = GetById(id);
-            _context.Questions.Remove(q);
-        }
-
-        public void Save() {
-            _context.SaveChanges();
-        }
     }
 }

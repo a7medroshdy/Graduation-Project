@@ -27,10 +27,5 @@ namespace Graduation_Project.Repositories
             Course course = await courseRepo.GetByName(CourseName);
             return await context.Quizzes.Where(q => q.ID == course.ID).ToListAsync();
         }
-
-        public Quiz GetById(int id) {
-            return context.Quizzes.FirstOrDefault(q => q.ID == id);
-        }
-
     }
 }

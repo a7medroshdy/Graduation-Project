@@ -26,21 +26,5 @@ namespace Graduation_Project.Repositories
         {
             return _context.Enrollments.Any(e => e.ID == ID && e.StudentID == StudentID);
         }
-
-        public void Add(Enrollment e)
-        {
-            _context.Enrollments.Add(e);
-        }
-
-        public void Delete(int id)
-        {
-            Enrollment e = _context.Enrollments.FirstOrDefault(en => en.ID == id);
-            _context.Enrollments.Remove(e);
-        }
-
-        public void Save()
-        {
-            _context.SaveChanges();
-        }
     }
 }
