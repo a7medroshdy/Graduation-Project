@@ -28,7 +28,7 @@ namespace Graduation_Project.Controllers
         {
             var user = await userManager.GetUserAsync(User);
             Course course = await courseRepo.GetByName(CourseName);
-            LearningMaterial material = lessonRepo.GetById(LessonId);
+            LearningMaterial material = await lessonRepo.GetByIdAsync(LessonId);
             Enrollment enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
 
             CompletedMaterial completedMaterial = new CompletedMaterial()

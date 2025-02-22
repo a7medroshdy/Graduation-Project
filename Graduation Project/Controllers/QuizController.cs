@@ -14,7 +14,7 @@ namespace Graduation_Project.Controllers
         IEnrollmentRepo enrollmentRepo;
         UserManager<ApplicationUser> userManager;
 
-        public QuizController(IQuizRepo repo, ICourseRepo courseRepo , UserManager<ApplicationUser> userManager
+        public QuizController(IQuizRepo repo, ICourseRepo courseRepo, UserManager<ApplicationUser> userManager
             , IEnrollmentRepo enrollmentRepo)
         {
             this.repo = repo;
@@ -29,7 +29,7 @@ namespace Graduation_Project.Controllers
             var user = await userManager.GetUserAsync(User);
             Course course = await courseRepo.GetByName(CourseName);
 
-            if(await userManager.IsInRoleAsync(user,"Student"))
+            if (await userManager.IsInRoleAsync(user, "Student"))
             {
                 var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
 
@@ -41,10 +41,10 @@ namespace Graduation_Project.Controllers
 
             ViewBag.CourseName = CourseName;
             var quizzes = repo.GetByCourseName(CourseName);
-            return View("ShowAll",quizzes);
+            return View("ShowAll", quizzes);
         }
 
-        [Authorize(Roles ="Admin,Teacher")]
+        [Authorize(Roles = "Admin,Teacher")]
         public IActionResult Add(string CourseName)
         {
             AddQuizViewModel model = new AddQuizViewModel();
@@ -67,7 +67,7 @@ namespace Graduation_Project.Controllers
 
                 Quiz quiz = await repo.GetByName(model.Title, course.Title);
 
-                if(quiz != null)
+                if (quiz != null)
                 {
                     ModelState.AddModelError("Title", $"There is a quiz with this title for {course.Title} course.");
                     return View("Add", model);
@@ -82,13 +82,13 @@ namespace Graduation_Project.Controllers
 
                 await repo.CreateAsync(newQuiz);
                 await repo.SaveAsync();
-                return RedirectToAction("ShowAll",new {CourseName = model.CourseName});
+                return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
             }
             return View("Add", model);
         }
 
         [Authorize(Roles = "Admin,Teacher")]
-        public async Task<IActionResult> Edit(int ID , string CourseName)
+        public async Task<IActionResult> Edit(int ID, string CourseName)
         {
             Quiz quiz = await repo.GetByIdAsync(ID);
 
@@ -99,11 +99,11 @@ namespace Graduation_Project.Controllers
                 CourseName = CourseName
             };
             ViewBag.ID = ID;
-            return View("Edit", model); 
+            return View("Edit", model);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEdit(AddQuizViewModel model , int ID)
+        public async Task<IActionResult> SaveEdit(AddQuizViewModel model, int ID)
         {
             if (ModelState.IsValid)
             {
@@ -129,21 +129,21 @@ namespace Graduation_Project.Controllers
                 quiz.Description = model.Description;
                 quiz.ID = course.ID;
                 await repo.SaveAsync();
-                return RedirectToAction("ShowAll",new {CourseName = model.CourseName});
+                return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
             }
             return View("Edit", model);
         }
 
-        [Authorize(Roles ="Admin,Teacher")]
-        public async Task<IActionResult> Delete(int ID , string CourseName)
+        [Authorize(Roles = "Admin,Teacher")]
+        public async Task<IActionResult> Delete(int ID, string CourseName)
         {
-            ViewBag.CourseName=CourseName;
+            ViewBag.CourseName = CourseName;
             Quiz quiz = await repo.GetByIdAsync(ID);
             return View("Delete", quiz);
         }
 
         [HttpPost]
-        public async Task<IActionResult> ConfirmDelete(int ID , string CourseName)
+        public async Task<IActionResult> ConfirmDelete(int ID, string CourseName)
         {
             Quiz Quiz = await repo.GetByIdAsync(ID);
             await repo.DeleteAsync(Quiz);
