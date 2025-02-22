@@ -41,7 +41,7 @@ namespace Graduation_Project.Controllers
                     return Forbid();
                 }
             }
-            var questions = repo.GetByQuizName(QuizName, CourseName);
+            var questions = repo.GetByQuizName(QuizName);
             ViewBag.QuizName = QuizName;
             ViewBag.CourseName = CourseName;
             return View("ShowAll", questions);
