@@ -13,13 +13,15 @@ namespace Graduation_Project.Controllers
         public readonly RoleManager<IdentityRole> roleManager;
         public readonly UserManager<ApplicationUser> userManager;
         public readonly ApplicationDBContext context;
-        public RolesController(RoleManager<IdentityRole>roleManager,ApplicationDBContext context,
-            UserManager<ApplicationUser> userManager) 
+
+        public RolesController(RoleManager<IdentityRole> roleManager, ApplicationDBContext context,
+            UserManager<ApplicationUser> userManager)
         {
             this.roleManager = roleManager;
             this.context = context;
             this.userManager = userManager;
         }
+
         public async Task<IActionResult> ShowAll()
         {
             ShowAllViewModel model = new ShowAllViewModel();
@@ -31,7 +33,7 @@ namespace Graduation_Project.Controllers
 
             var users = context.Users.ToList();
 
-            foreach (var user in users) 
+            foreach (var user in users)
             {
                 if (await userManager.IsInRoleAsync(user, "Instructor"))
                 {
@@ -46,7 +48,7 @@ namespace Graduation_Project.Controllers
                     model.Admins.Add(user);
                 }
             }
-            return View("ShowAll",model);
+            return View("ShowAll", model);
         }
 
         public IActionResult Create()
@@ -60,19 +62,19 @@ namespace Graduation_Project.Controllers
             if (ModelState.IsValid)
             {
                 var roleExist = await roleManager.RoleExistsAsync(model.Name);
-                
+
                 if (roleExist)
                 {
                     ModelState.AddModelError("", "Role already exists");
-                    return View("Create",model);
+                    return View("Create", model);
                 }
 
-                IdentityRole role = new IdentityRole(){ Name=model.Name };
+                IdentityRole role = new IdentityRole() { Name = model.Name };
                 //role.Name = model.Name;
 
                 IdentityResult result = await roleManager.CreateAsync(role);
 
-                if(result.Succeeded)
+                if (result.Succeeded)
                 {
                     return RedirectToAction("ShowAll");
                 }
@@ -85,11 +87,10 @@ namespace Graduation_Project.Controllers
             return View("Create", model);
         }
 
-
         //[HttpPost]
         public async Task<IActionResult> Delete(string RoleId)
         {
-            return View("Delete",await roleManager.FindByIdAsync(RoleId));
+            return View("Delete", await roleManager.FindByIdAsync(RoleId));
         }
 
         public async Task<IActionResult> ConfirmDelete(string RoleId)
@@ -102,10 +103,10 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> AssignAdminRole(string UserId)
         {
             var user = await userManager.FindByIdAsync(UserId);
-            
-            if(await userManager.IsInRoleAsync(user,"Admin"))
+
+            if (await userManager.IsInRoleAsync(user, "Admin"))
             {
-                TempData["Message"]= "User already has the Admin role.";
+                TempData["Message"] = "User already has the Admin role.";
             }
             else
             {
@@ -117,7 +118,7 @@ namespace Graduation_Project.Controllers
 
         public async Task<IActionResult> RevokeAdminRole(string Id)
         {
-            await userManager.RemoveFromRoleAsync(await userManager.FindByIdAsync(Id),"Admin");
+            await userManager.RemoveFromRoleAsync(await userManager.FindByIdAsync(Id), "Admin");
             TempData["Message"] = "User removed from Admin role ";
             return RedirectToAction("ShowAll");
         }

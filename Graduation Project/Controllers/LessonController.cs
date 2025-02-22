@@ -68,7 +68,7 @@ namespace Graduation_Project.Controllers
         }
 
 
-        [Authorize(Roles = "Teacher,Admin")]
+        [Authorize(Roles = "Instructor,Admin")]
         public async Task<IActionResult> Add(string CourseName)
         {
             ViewBag.CourseName = CourseName;
@@ -105,7 +105,7 @@ namespace Graduation_Project.Controllers
             return View("Add", model);
         }
 
-        [Authorize(Roles = "Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Edit(int Id , int CourseID)
         {
             LearningMaterial lesson = await repo.GetByIdAsync(Id);
@@ -147,7 +147,7 @@ namespace Graduation_Project.Controllers
             return View("Edit", model);
         }
 
-        [Authorize(Roles = "Teacher,Admin")]
+        [Authorize(Roles = "Instructor,Admin")]
         public async Task<IActionResult> Delete(int LessonId, string CourseName)
         {
             ViewBag.CourseName = CourseName;

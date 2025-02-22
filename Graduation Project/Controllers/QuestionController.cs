@@ -27,13 +27,14 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize]
-        public async Task<IActionResult> ShowAll(string QuizName, string CourseName)
+        public async Task<IActionResult> ShowAll(int QuizID)
         {
             var user = await userManager.GetUserAsync(User);
+            Quiz quiz = await quizRepo.GetByIdAsync(QuizID);
+            Course course = await courseRepo.GetByIdAsync(quiz.CourseID);
 
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                Course course = await courseRepo.GetByName(CourseName);
                 bool isEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
 
                 if (!isEnrolled)
@@ -41,13 +42,15 @@ namespace Graduation_Project.Controllers
                     return Forbid();
                 }
             }
-            var questions = repo.GetByQuizName(QuizName);
-            ViewBag.QuizName = QuizName;
-            ViewBag.CourseName = CourseName;
+
+            var questions = await repo.GetByQuizName(quiz.Title);
+            ViewBag.QuizName = quiz.Title;
+            ViewBag.CourseName = course.Title;
+            ViewBag.CourseID = course.ID;
             return View("ShowAll", questions);
         }
 
-        [Authorize(Roles = "Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Add(string QuizName, string CourseName)
         {
             AddQuestionViewModel model = new AddQuestionViewModel()
@@ -62,7 +65,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveAdd(AddQuestionViewModel model, string CourseName , int QuizID)
+        public async Task<IActionResult> SaveAdd(AddQuestionViewModel model, int QuizID)
         {
             if (ModelState.IsValid)
             {
@@ -86,12 +89,12 @@ namespace Graduation_Project.Controllers
 
                 await repo.CreateAsync(question);
                 await repo.SaveAsync();
-                return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
+                return RedirectToAction("ShowAll", new { QuizName = quiz.Title });
             }
             return View("Add", model);
         }
 
-        [Authorize(Roles = "Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Edit(int QuestionId, string QuizName, string CourseName)
         {
             Question question = await repo.GetByIdAsync(QuestionId);
@@ -111,7 +114,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEdit(AddQuestionViewModel model, string CourseName, int QuestionId , int QuizID)
+        public async Task<IActionResult> SaveEdit(AddQuestionViewModel model, string CourseName, int QuestionId, int QuizID)
         {
             if (ModelState.IsValid)
             {
@@ -137,7 +140,7 @@ namespace Graduation_Project.Controllers
             return View("Edit", model);
         }
 
-        [Authorize(Roles = "Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Delete(int QuestionId, string CourseName, string QuizName)
         {
             Question question = await repo.GetByIdAsync(QuestionId);

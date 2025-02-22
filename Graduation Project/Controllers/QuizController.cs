@@ -24,10 +24,10 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize]
-        public async Task<IActionResult> ShowAll(string CourseName)
+        public async Task<IActionResult> ShowAll(int CourseID)
         {
             var user = await userManager.GetUserAsync(User);
-            Course course = await courseRepo.GetByName(CourseName);
+            Course course = await courseRepo.GetByIdAsync(CourseID);
 
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
@@ -39,12 +39,12 @@ namespace Graduation_Project.Controllers
                 }
             }
 
-            ViewBag.CourseName = CourseName;
-            var quizzes = repo.GetByCourseName(CourseName);
+            ViewBag.CourseName = course.Title;
+            List<Quiz>? quizzes = await courseRepo.GetAllQuizzesAsync(course);
             return View("ShowAll", quizzes);
         }
 
-        [Authorize(Roles ="Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Add(string CourseName)
         {
             AddQuizViewModel model = new AddQuizViewModel();
@@ -55,23 +55,15 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveAdd(AddQuizViewModel model , int CourseID)
+        public async Task<IActionResult> SaveAdd(AddQuizViewModel model, int CourseID)
         {
             if (ModelState.IsValid)
             {
-                //Course course = await courseRepo.GetByName(model.CourseName);
-
-                //if (course == null)
-                //{
-                //    ModelState.AddModelError("CourseName", "There is no course with this name");
-                //    return View("Add", model);
-                //}
-
-                Quiz quiz = await repo.GetByName(model.Title);
+                Quiz? quiz = await repo.GetByName(model.Title);
 
                 if (quiz != null)
                 {
-                    ModelState.AddModelError("Title", $"There is a quiz with this title for this course.");
+                    ModelState.AddModelError("Title", $"There is already a quiz with this title for this course.");
                     return View("Add", model);
                 }
 
@@ -86,12 +78,13 @@ namespace Graduation_Project.Controllers
                 await repo.SaveAsync();
 
                 Course course = await courseRepo.GetByIdAsync(CourseID);
-                return RedirectToAction("ShowAll",new {CourseName = course.Title});
+                return RedirectToAction("ShowAll", new { CourseName = course.Title });
             }
+
             return View("Add", model);
         }
 
-        [Authorize(Roles = "Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Edit(int ID, string CourseName)
         {
             Quiz quiz = await repo.GetByIdAsync(ID);
@@ -99,17 +92,17 @@ namespace Graduation_Project.Controllers
             AddQuizViewModel model = new AddQuizViewModel()
             {
                 Title = quiz.Title,
-                DifficultyLevel= quiz.DifficultyLevel,
+                DifficultyLevel = quiz.DifficultyLevel,
             };
             ViewBag.ID = ID;
 
-            Course course = await courseRepo.GetByName(CourseName);
+            Course? course = await courseRepo.GetByName(CourseName);
             ViewBag.CourseID = course.ID;
-            return View("Edit", model); 
+            return View("Edit", model);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEdit(AddQuizViewModel model , int ID , int CourseID)
+        public async Task<IActionResult> SaveEdit(AddQuizViewModel model, int ID, int CourseID)
         {
             if (ModelState.IsValid)
             {
@@ -134,12 +127,12 @@ namespace Graduation_Project.Controllers
                 quiz.Title = model.Title;
                 quiz.ID = course.ID;
                 await repo.SaveAsync();
-                return RedirectToAction("ShowAll",new {CourseName = course.Title});
+                return RedirectToAction("ShowAll", new { CourseName = course.Title });
             }
             return View("Edit", model);
         }
 
-        [Authorize(Roles = "Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Delete(int ID, string CourseName)
         {
             ViewBag.CourseName = CourseName;

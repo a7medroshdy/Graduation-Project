@@ -35,13 +35,13 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Teacher")]
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> SaveAdd(AddCourseViewModel obj)
         {
             var user = await userManager.GetUserAsync(User);
             if (ModelState.IsValid)
             {
-                var courseExist = courseRepo.GetByName(obj.Title);
+                Course? courseExist = await courseRepo.GetByName(obj.Title);
 
                 if (courseExist != null)
                 {
@@ -49,9 +49,9 @@ namespace Graduation_Project.Controllers
                     return View("Add", obj);
                 }
 
-                var teacherExist = await userManager.IsInRoleAsync(user, "Instructor");
+                var InstructorExist = await userManager.IsInRoleAsync(user, "Instructor");
 
-                if (teacherExist)
+                if (InstructorExist)
                 {
                     Course course = new Course()
                     {
@@ -102,9 +102,9 @@ namespace Graduation_Project.Controllers
                     return View("Add", obj);
                 }
 
-                bool teacherExist = await userManager.IsInRoleAsync(user, "Instructor");
+                bool InstructorExist = await userManager.IsInRoleAsync(user, "Instructor");
 
-                if (teacherExist)
+                if (InstructorExist)
                 {
                     Course course = await courseRepo.GetByIdAsync(ID);
 

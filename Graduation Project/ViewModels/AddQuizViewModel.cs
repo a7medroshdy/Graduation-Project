@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Graduation_Project.ViewModels
 {
@@ -9,9 +8,7 @@ namespace Graduation_Project.ViewModels
         [RegularExpression(@"^[a-zA-Z0-9\s]{3,20}$", ErrorMessage = "Title must be 3-20 characters")]
         public string Title { get; set; }
 
-
         [Required(ErrorMessage = "Difficulty Level is required")]
         public string DifficultyLevel { get; set; }
-
     }
 }
