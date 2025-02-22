@@ -31,7 +31,7 @@
                 <input asp-for="QuizName" value="@Model.QuizName" class="form-control" />
                 <span asp-validation-for="QuizName" class="text-danger"></span>
             </div>
-            <input type="hidden" value="@ViewBag.CourseName" name="CourseName" />
+            <input type="hidden" value="@ViewBag.CourseName" name="CourseName"/>
             <div class="form-group">
                 <input type="submit" value="Add" class="btn btn-primary" />
             </div>
@@ -43,6 +43,6 @@
     <a asp-action="ShowAll" asp-route-QuizName="@Model.QuizName">Cancel</a>
 </div>
 
-@section Scripts {
+@section Scripts{
     <partial name="_validationScriptsPartial" />
 }
