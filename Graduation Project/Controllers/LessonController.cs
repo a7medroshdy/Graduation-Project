@@ -44,17 +44,29 @@ namespace Graduation_Project.Controllers
                 {
                     return Forbid();
                 }
+
+                // Get the student's enrollment in this course
+                var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
+                if (enrollment == null)
+                {
+                    return Forbid();
+                }
+
+                // Get completed materials for this student in the course
+                var CompletedLessons = context.CompletedMaterials
+                    .Where(cl => cl.EnrollmentID == enrollment.ID)
+                    .Select(cl => cl.MaterialID) // Fetch completed material IDs
+                    .ToList();
+
+                ViewBag.CompletedLessons = CompletedLessons;
             }
 
             List<LearningMaterial> lessons = await repo.GetByCourseName(CourseName);
 
-            var CompletedLessons = context.CompletedMaterials.Where(cl => cl.StudentID == user.Id)
-                .Select(cl => cl.ID).ToList();
-
             ViewBag.CourseName = CourseName;
-            ViewBag.CompletedLessons = CompletedLessons;
             return View("ShowAll", lessons);
         }
+
 
         [Authorize(Roles = "Teacher,Admin")]
         public IActionResult Add(string CourseName)

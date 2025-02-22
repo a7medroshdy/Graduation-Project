@@ -81,14 +81,14 @@ namespace Graduation_Project.Controllers
             {
                 EnrolledCoursesViewModel model = new EnrolledCoursesViewModel()
                 {
-                    Title = course.Title,
                     ID = course.ID,
+                    Title = course.Title,
                     Description = course.Description,
                 };
 
-                //var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
+                var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
                 //var completedLessons = enrollment.CompletedLessons;
-                var completedLessons = context.CompletedMaterials.Where(cl => cl.CourseID == course.ID && cl.StudentID == user.Id).Count();
+                var completedLessons = context.CompletedMaterials.Where(cm => cm.EnrollmentID == enrollment.ID).Count();
                 var TotalLessons = (await lessonRepo.GetByCourseName(course.Title)).Count;
 
                 model.Progress = (TotalLessons > 0) ? ((double)completedLessons / TotalLessons) * 100.0 : 0;
@@ -110,12 +110,13 @@ namespace Graduation_Project.Controllers
             Course course = await CourseRepo.GetByIdAsync(id);
             var courseLessons = await lessonRepo.GetByCourseName(course.Title);
 
-            var completedLessons = context.CompletedMaterials.Where(
-                cl => courseLessons.Select(l => l.ID).Contains(cl.ID) && cl.StudentID == user.Id
-            );
+            var completedMaterials = context.CompletedMaterials
+                .Where(cm => cm.EnrollmentID == enrollment.ID &&
+                    courseLessons.Select(l => l.ID).Contains(cm.MaterialID));
 
-            context.CompletedMaterials.RemoveRange(completedLessons);
+            context.CompletedMaterials.RemoveRange(completedMaterials);
             await context.SaveChangesAsync();
+
 
             TempData["Message"] = "Enrollment is deleted successfully.";
             return RedirectToAction("DisplayEnrolledCourses");

@@ -27,13 +27,13 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> MarkAsCompleted(string CourseName , int LessonId)
         {
             var user = await userManager.GetUserAsync(User);
+            Course course = await courseRepo.GetByName(CourseName);
             LearningMaterial lesson = lessonRepo.GetById(LessonId);
+            Enrollment enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
 
-            CompletedMaterial completedLesson = new CompletedMaterial()
+            CompletedMaterial completedMaterial = new CompletedMaterial()
             {
-                StudentID = user.Id,
-                ID = lesson.ID,
-                //ID = course.ID
+                
             };
 
             await context.CompletedMaterials.AddAsync(completedLesson);
