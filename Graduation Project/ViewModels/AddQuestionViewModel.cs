@@ -21,9 +21,5 @@ namespace Graduation_Project.ViewModels
         [RegularExpression(@"^.{7,1000}$", ErrorMessage = "Answer options must be 7-1000 characters")]
         public string AnswerOptions { get; set; }
 
-        [Required(ErrorMessage = "Quiz name is required")]
-        [Display(Name ="Quiz Name")]
-        public string QuizName { get; set; }
-
     }
 }
