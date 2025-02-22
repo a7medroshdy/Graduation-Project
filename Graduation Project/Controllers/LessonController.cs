@@ -95,8 +95,8 @@ namespace Graduation_Project.Controllers
                     ID = course.ID,
                 };
 
-                repo.Add(lesson);
-                repo.Save();
+                await repo.CreateAsync(lesson);
+                await repo.SaveAsync();
                 return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
             }
             return View("Add", model);
@@ -105,7 +105,7 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin,Teacher")]
         public async Task<IActionResult> Edit(int Id)
         {
-            LearningMaterial lesson = repo.GetById(Id);
+            LearningMaterial lesson = await repo.GetByIdAsync(Id);
             string courseName = (await courseRepo.GetByIdAsync(lesson.ID)).Title;
 
             AddLearningMaterialViewModel model = new AddLearningMaterialViewModel()
@@ -132,12 +132,12 @@ namespace Graduation_Project.Controllers
                     return View("Edit", model);
                 }
 
-                LearningMaterial lesson = repo.GetById(LessonId);
+                LearningMaterial lesson = await repo.GetByIdAsync(LessonId);
 
                 lesson.Title = model.Title;
                 lesson.Url = model.Url;
                 lesson.ID = course.ID;
-                repo.Save();
+                await repo.SaveAsync();
 
                 return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
             }
@@ -145,18 +145,19 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize(Roles = "Teacher,Admin")]
-        public IActionResult Delete(int LessonId, string CourseName)
+        public async Task<IActionResult> Delete(int LessonId, string CourseName)
         {
             ViewBag.CourseName = CourseName;
-            LearningMaterial lesson = repo.GetById(LessonId);
+            LearningMaterial lesson = await repo.GetByIdAsync(LessonId);
             return View("Delete", lesson);
         }
 
         [HttpPost]
-        public IActionResult ConfirmDelete(int LessonId, string CourseName)
+        public async Task<IActionResult> ConfirmDelete(int LessonId, string CourseName)
         {
-            repo.Delete(LessonId);
-            repo.Save();
+            LearningMaterial Lesson = await repo.GetByIdAsync(LessonId);
+            await repo.DeleteAsync(Lesson);
+            await repo.SaveAsync();
             return RedirectToAction("ShowAll", new { CourseName = CourseName });
         }
     }

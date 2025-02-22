@@ -79,17 +79,17 @@ namespace Graduation_Project.Controllers
                     ID = quiz.ID
                 };
 
-                repo.Add(question);
-                repo.Save();
+                await repo.CreateAsync(question);
+                await repo.SaveAsync();
                 return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
             }
             return View("Add", model);
         }
 
         [Authorize(Roles = "Admin,Teacher")]
-        public IActionResult Edit(int QuestionId, string QuizName, string CourseName)
+        public async Task<IActionResult> Edit(int QuestionId, string QuizName, string CourseName)
         {
-            Question question = repo.GetById(QuestionId);
+            Question question = await repo.GetByIdAsync(QuestionId);
 
             AddQuestionViewModel model = new AddQuestionViewModel()
             {
@@ -116,32 +116,33 @@ namespace Graduation_Project.Controllers
                     return View("Edit", model);
                 }
 
-                Question question = repo.GetById(QuestionId);
+                Question question = await repo.GetByIdAsync(QuestionId);
 
                 question.Text = model.Text;
                 question.ID = quiz.ID;
                 question.AnswerOptions = model.AnswerOptions;
                 question.CorrectAnswer = model.CorrectAnswer;
-                repo.Save();
+                await repo.SaveAsync();
                 return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
             }
             return View("Edit", model);
         }
 
         [Authorize(Roles = "Admin,Teacher")]
-        public IActionResult Delete(int QuestionId, string CourseName, string QuizName)
+        public async Task<IActionResult> Delete(int QuestionId, string CourseName, string QuizName)
         {
-            Question question = repo.GetById(QuestionId);
+            Question question = await repo.GetByIdAsync(QuestionId);
             ViewBag.CourseName = CourseName;
             ViewBag.QuizName = QuizName;
             return View("Delete", question);
         }
 
         [HttpPost]
-        public IActionResult ConfirmDelete(int QuestionId, string QuizName, string CourseName)
+        public async Task<IActionResult> ConfirmDelete(int QuestionId, string QuizName, string CourseName)
         {
-            repo.Delete(QuestionId);
-            repo.Save();
+            Question Question = await repo.GetByIdAsync(QuestionId);
+            await repo.DeleteAsync(Question);
+            await repo.SaveAsync();
             return RedirectToAction("ShowAll", new { QuizName = QuizName, CourseName = CourseName });
         }
     }
