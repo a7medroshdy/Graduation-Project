@@ -10,7 +10,8 @@
 <hr />
 <div class="row">
     <div class="col-md-4">
-        <form asp-action="SaveEdit" asp-route-QuestionId="@ViewBag.QuestionId" asp-route-CourseName="@ViewBag.CourseName" method="post">
+        <form asp-action="SaveEdit" asp-route-QuestionId="@ViewBag.QuestionId"
+            asp-route-CourseName="@ViewBag.CourseName" method="post">
             <div class="form-group">
 
                 <label asp-for="Text" class="control-label"></label>
@@ -40,10 +41,11 @@
 </div>
 
 <div>
-    <a asp-action="ShowAll" class="btn btn-secondary" asp-route-CourseName="@ViewBag.CourseName" asp-route-QuizName="@Model.QuizName">Cancel</a>
+    <a asp-action="ShowAll" class="btn btn-secondary" asp-route-CourseName="@ViewBag.CourseName"
+        asp-route-QuizName="@Model.QuizName">Cancel</a>
 </div>
 
 
-@section Scripts{
+@section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

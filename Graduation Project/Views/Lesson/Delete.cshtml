@@ -8,25 +8,25 @@
 
 <div>
     <dl class="row">
-        
-        <dt class = "col-sm-2">
+
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Title)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Title)
         </dd>
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Url)
         </dt>
-        <dd class = "col-sm-10">
+        <dd class="col-sm-10">
             @Html.DisplayFor(model => model.Url)
         </dd>
 
     </dl>
-    
+
     <form asp-action="ConfirmDelete" asp-route-LessonId="@Model.ID" method="post">
         <input type="hidden" name="CourseName" value="@ViewBag.CourseName" />
-        <input type="submit" value="Delete" class="btn btn-danger" /> 
+        <input type="submit" value="Delete" class="btn btn-danger" />
         <a asp-action="ShowAll" asp-route-CourseName="@ViewBag.CourseName" class="btn btn-secondary">Cancel</a>
     </form>
 </div>

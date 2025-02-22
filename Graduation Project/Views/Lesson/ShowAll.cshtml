@@ -23,35 +23,38 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>    
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Url)
-            </td>
-            <td>
-                @if(User.IsInRole("Student"))
-                {    
-                    @if(ViewBag.CompletedLessons.Contains(item.ID))
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Url)
+                </td>
+                <td>
+                    @if (User.IsInRole("Student"))
                     {
-                        <button disabled="disabled" class="btn btn-success">Completed ✓</button>
+                        @if (ViewBag.CompletedLessons.Contains(item.ID))
+                        {
+                            <button disabled="disabled" class="btn btn-success">Completed ✓</button>
+                        }
+                        else
+                        {
+                            <a asp-action="MarkAsCompleted" asp-controller="Progress" asp-route-CourseName="@ViewBag.CourseName"
+                                asp-route-LessonId="@item.ID" class="btn btn-success">Mark as completed</a>
+                        }
                     }
                     else
-                    {    
-                        <a asp-action="MarkAsCompleted" asp-controller="Progress" asp-route-CourseName="@ViewBag.CourseName" asp-route-LessonId="@item.ID" class="btn btn-success">Mark as completed</a>
+                    {
+                        <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-secondary">Edit</a>
+                        <a asp-action="Delete" asp-route-LessonId="@item.ID" asp-route-CourseName="@ViewBag.CourseName"
+                            class="btn btn-danger">Delete</a>
                     }
-                }
-                else
-                {            
-                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-secondary">Edit</a>
-                    <a asp-action="Delete" asp-route-LessonId="@item.ID" asp-route-CourseName="@ViewBag.CourseName" class="btn btn-danger">Delete</a>
-                }
-                
-            </td>
-        </tr>
-}
+
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
 

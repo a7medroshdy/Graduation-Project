@@ -11,10 +11,9 @@ namespace Graduation_Project.ViewModels
 
         [Required(ErrorMessage = "Password is required.")]
         [DataType(DataType.Password)]
-        [StringLength(100, ErrorMessage = "Password must be at least 6 characters long.", MinimumLength = 6)] 
+        [StringLength(100, ErrorMessage = "Password must be at least 6 characters long.", MinimumLength = 6)]
         public string Password { get; set; }
 
         public bool RememberMe { get; set; }
-
-       }
+    }
 }

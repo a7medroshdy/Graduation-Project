@@ -5,9 +5,9 @@
 
     @if (TempData["Message"] != null)
     {
-            <div class="alert alert-info">
+        <div class="alert alert-info">
             @TempData["Message"]
-            </div>
+        </div>
     }
 
     <ul class="nav nav-tabs" id="myTab" role="tablist">
@@ -38,12 +38,12 @@
                 <tbody>
                     @foreach (var role in Model.Roles)
                     {
-                            <tr>
-                                <td>@role.Name</td>
-                                <td>
-                                    <a asp-action="Delete" asp-route-RoleId="@role.Id" class="btn btn-danger btn-sm">Delete</a>
-                                </td>
-                            </tr>
+                        <tr>
+                            <td>@role.Name</td>
+                            <td>
+                                <a asp-action="Delete" asp-route-RoleId="@role.Id" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
                     }
                 </tbody>
             </table>
@@ -62,10 +62,10 @@
                 <tbody>
                     @foreach (var student in Model.Students)
                     {
-                            <tr>
-                                <td>@student.FullName</td>
-                                <td>@student.Email</td>
-                            </tr>
+                        <tr>
+                            <td>@student.FullName</td>
+                            <td>@student.Email</td>
+                        </tr>
                     }
                 </tbody>
             </table>
@@ -84,13 +84,14 @@
                 <tbody>
                     @foreach (var instructor in Model.Instructors)
                     {
-                            <tr>
-                                <td>@instructor.FullName</td>
-                                <td>@instructor.Email</td>
-                                <td>
-                                    <a asp-action="AssignAdminRole" asp-route-userId="@instructor.Id" class="btn btn-warning btn-sm">Assign Admin Role</a>
-                                </td>
-                            </tr>
+                        <tr>
+                            <td>@instructor.FullName</td>
+                            <td>@instructor.Email</td>
+                            <td>
+                                <a asp-action="AssignAdminRole" asp-route-userId="@instructor.Id"
+                                    class="btn btn-warning btn-sm">Assign Admin Role</a>
+                            </td>
+                        </tr>
                     }
                 </tbody>
             </table>
@@ -109,18 +110,18 @@
                 <tbody>
                     @foreach (var admin in Model.Admins)
                     {
-                            <tr>
-                                <td>@admin.FullName</td>
-                                <td>@admin.Email</td>
-                                @if(admin.Email!="ahmed@yahoo.com")
-                                {
-                                     <td><a asp-action="RevokeAdminRole" asp-route-Id="@admin.Id" class="btn btn-danger"> Remove From Admin</a></td>
-                                }
-                            </tr>
+                        <tr>
+                            <td>@admin.FullName</td>
+                            <td>@admin.Email</td>
+                            @if (admin.Email != "ahmed@yahoo.com")
+                            {
+                                <td><a asp-action="RevokeAdminRole" asp-route-Id="@admin.Id" class="btn btn-danger"> Remove From
+                                        Admin</a></td>
+                            }
+                        </tr>
                     }
                 </tbody>
             </table>
         </div>
     </div>
 </div>
-

@@ -24,32 +24,36 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.ID)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                @if(User.IsInRole("Admin") || User.IsInRole("Instructor"))
-                {        
-                    <a asp-action="Edit" class="btn btn-secondary" asp-route-id="@item.ID">Edit</a>
-                    <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.ID">Delete</a>
-                }
-                else
-                {
-                    <a asp-action="Enrollment" asp-controller="Enrollment" asp-route-ID="@item.ID" class="btn btn-primary">Enroll</a>
-                }
-                <a asp-action="ShowAll" asp-controller="Lesson" asp-route-CourseName="@item.Title" class="btn btn-success">View Lessons</a>
-                <a asp-action="ShowAll" asp-controller="Quiz" asp-route-CourseName="@item.Title" class="btn btn-success">View Quizzes</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    @if (User.IsInRole("Admin") || User.IsInRole("Instructor"))
+                    {
+                        <a asp-action="Edit" class="btn btn-secondary" asp-route-id="@item.ID">Edit</a>
+                        <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.ID">Delete</a>
+                    }
+                    else
+                    {
+                        <a asp-action="Enrollment" asp-controller="Enrollment" asp-route-ID="@item.ID"
+                            class="btn btn-primary">Enroll</a>
+                    }
+                    <a asp-action="ShowAll" asp-controller="Lesson" asp-route-CourseName="@item.Title"
+                        class="btn btn-success">View Lessons</a>
+                    <a asp-action="ShowAll" asp-controller="Quiz" asp-route-CourseName="@item.Title"
+                        class="btn btn-success">View Quizzes</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
 

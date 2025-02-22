@@ -6,7 +6,7 @@
 
 <h1>DisplayEnrolledCourses</h1>
 
-@if(TempData["Message"]!=null)
+@if (TempData["Message"] != null)
 {
     <div class="alert alert-danger">
         @TempData["Message"]
@@ -26,30 +26,30 @@
             <th>
                 @Html.DisplayNameFor(model => model.Progress)
             </th>
-            <th>Actions</th
-        </tr>
+            <th>Actions</th </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Description)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Progress)
-            </td>
-            <td>
-                <a asp-action="DeleteEnrollment" asp-route-ID="@item.ID" class="btn btn-danger">Delete Enrollment</a>
-            </td>
-            @* <td>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Description)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Progress)
+                </td>
+                <td>
+                    <a asp-action="DeleteEnrollment" asp-route-ID="@item.ID" class="btn btn-danger">Delete Enrollment</a>
+                </td>
+                @* <td>
                 @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
                 @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
                 @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
             </td> *@
-        </tr>
-}
+            </tr>
+        }
     </tbody>
 </table>

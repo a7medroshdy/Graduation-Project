@@ -12,7 +12,7 @@ namespace Graduation_Project.Controllers
         public readonly SignInManager<ApplicationUser> signInManager;
         public readonly RoleManager<IdentityRole> roleManager;
 
-        public AccountController(UserManager<ApplicationUser> userManager , SignInManager<ApplicationUser> signInManager ,
+        public AccountController(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager,
             RoleManager<IdentityRole> roleManager)
         {
             this.userManager = userManager;
@@ -22,15 +22,15 @@ namespace Graduation_Project.Controllers
 
         public IActionResult Register()
         {
-            RegisterViewModel model=new RegisterViewModel();    
+            RegisterViewModel model = new RegisterViewModel();
             var roles = roleManager.Roles.ToList();
 
             foreach (var item in roles)
             {
-                if(item.Name!="Admin")
+                if (item.Name != "Admin")
                     model.Roles.Add(item);
             }
-            return View("Register",model);
+            return View("Register", model);
         }
 
         [HttpPost]
@@ -40,7 +40,7 @@ namespace Graduation_Project.Controllers
 
             foreach (var role in roles)
             {
-                if(role.Name != "Admin")
+                if (role.Name != "Admin")
                 {
                     model.Roles.Add(role);  // dah 34an el validation cases lma arg3 el view tane el list bta3t el roles mtb2a4 fadya
                 }
@@ -51,7 +51,7 @@ namespace Graduation_Project.Controllers
                 var ExistingUser = await userManager.FindByEmailAsync(model.Email);
 
                 if (ExistingUser != null)
-                { 
+                {
                     ModelState.AddModelError("Email", "This email address is already taken.");
                     return View("Register", model);
                 }
@@ -61,21 +61,21 @@ namespace Graduation_Project.Controllers
                 appUser.UserName = model.Email;
                 appUser.FullName = model.FullName;
                 appUser.PhoneNumber = model.PhoneNumber;
-                
-                IdentityResult result = await userManager.CreateAsync(appUser,model.Password);
+
+                IdentityResult result = await userManager.CreateAsync(appUser, model.Password);
 
                 if (result.Succeeded)
                 {
-                    await userManager.AddToRoleAsync(appUser,model.SelectedRole);
-                    await signInManager.SignInAsync(appUser,false);
-                    return RedirectToAction("Index","Home");
+                    await userManager.AddToRoleAsync(appUser, model.SelectedRole);
+                    await signInManager.SignInAsync(appUser, false);
+                    return RedirectToAction("Index", "Home");
                 }
                 foreach (var item in result.Errors)
                 {
-                    ModelState.AddModelError("",item.Description);
+                    ModelState.AddModelError("", item.Description);
                 }
             }
-            return View("Register",model);
+            return View("Register", model);
         }
 
 
@@ -87,13 +87,13 @@ namespace Graduation_Project.Controllers
         [HttpPost]
         public async Task<IActionResult> SaveLogin(LoginViewModel model)
         {
-            if(ModelState.IsValid)
+            if (ModelState.IsValid)
             {
                 var appUser = await userManager.FindByEmailAsync(model.Email);
 
                 if (appUser != null)
                 {
-                    bool passwordOk = await userManager.CheckPasswordAsync(appUser , model.Password);
+                    bool passwordOk = await userManager.CheckPasswordAsync(appUser, model.Password);
 
                     if (passwordOk)
                     {
@@ -103,7 +103,7 @@ namespace Graduation_Project.Controllers
                 }
                 ModelState.AddModelError("", "Email or Password is wrong");
             }
-            return View("Login",model);
+            return View("Login", model);
         }
 
         public async Task<IActionResult> LogOut()
