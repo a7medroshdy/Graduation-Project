@@ -14,7 +14,7 @@ namespace Graduation_Project.Repositories
             this.context = context;
         }
 
-        public async Task<Course?> GetByName(string CourseName)
+        public async Task<Course> GetByName(string CourseName)
         {
             return await context.Courses.FirstOrDefaultAsync(c => c.Title == CourseName);
         }

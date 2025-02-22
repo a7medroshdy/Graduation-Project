@@ -18,8 +18,6 @@ namespace Graduation_Project.Models
         [Required]
         public string DifficultyLevel { get; set; }
 
-        
-
         // Foreign Key
         [ForeignKey("ApplicationUser")]
         public string InstructorID { get; set; }

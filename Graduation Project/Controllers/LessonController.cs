@@ -69,77 +69,80 @@ namespace Graduation_Project.Controllers
 
 
         [Authorize(Roles = "Teacher,Admin")]
-        public IActionResult Add(string CourseName)
+        public async Task<IActionResult> Add(string CourseName)
         {
             ViewBag.CourseName = CourseName;
+            Course course = await courseRepo.GetByName(CourseName);
+            ViewBag.CourseID = course.ID;
             return View();
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveAdd(AddLearningMaterialViewModel model)
+        public async Task<IActionResult> SaveAdd(AddLearningMaterialViewModel model , int CourseID)
         {
             if (ModelState.IsValid)
             {
-                Course course = await courseRepo.GetByName(model.CourseName);
+                //Course course = await courseRepo.GetByName(model.CourseName);
 
-                if (course == null)
-                {
-                    ModelState.AddModelError("CourseName", "There is no course with this title");
-                    return View("Add", model);
-                }
+                //if (course == null)
+                //{
+                //    ModelState.AddModelError("CourseName", "There is no course with this title");
+                //    return View("Add", model);
+                //}
 
                 LearningMaterial lesson = new LearningMaterial()
                 {
                     Title = model.Title,
-                    Url = model.Url,
-                    ID = course.ID,
+                    Url = model.Url
                 };
 
                 await repo.CreateAsync(lesson);
                 await repo.SaveAsync();
-                return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
+
+                Course course = await courseRepo.GetByIdAsync(CourseID);
+                return RedirectToAction("ShowAll", new { CourseName = course.Title });
             }
             return View("Add", model);
         }
 
         [Authorize(Roles = "Admin,Teacher")]
-        public async Task<IActionResult> Edit(int Id)
+        public async Task<IActionResult> Edit(int Id , int CourseID)
         {
             LearningMaterial lesson = await repo.GetByIdAsync(Id);
-            string courseName = (await courseRepo.GetByIdAsync(lesson.ID)).Title;
+            //string courseName = (await courseRepo.GetByIdAsync(lesson.ID)).Title;
 
             AddLearningMaterialViewModel model = new AddLearningMaterialViewModel()
             {
                 Title = lesson.Title,
                 Url = lesson.Url,
-                CourseName = courseName
             };
 
+            ViewBag.CourseID = CourseID;
             ViewBag.LessonId = Id;
             return View("Edit", model);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEdit(AddLearningMaterialViewModel model, int LessonId)
+        public async Task<IActionResult> SaveEdit(AddLearningMaterialViewModel model, int LessonId , int CourseID)
         {
             if (ModelState.IsValid)
             {
-                Course course = await courseRepo.GetByName(model.CourseName);
+                //Course course = await courseRepo.GetByName(model.CourseName);
 
-                if (course == null)
-                {
-                    ModelState.AddModelError("CourseName", "There is no course with this title");
-                    return View("Edit", model);
-                }
+                //if (course == null)
+                //{
+                //    ModelState.AddModelError("CourseName", "There is no course with this title");
+                //    return View("Edit", model);
+                //}
 
                 LearningMaterial lesson = await repo.GetByIdAsync(LessonId);
 
                 lesson.Title = model.Title;
                 lesson.Url = model.Url;
-                lesson.ID = course.ID;
                 await repo.SaveAsync();
 
-                return RedirectToAction("ShowAll", new { CourseName = model.CourseName });
+                Course course = await courseRepo.GetByIdAsync(CourseID);
+                return RedirectToAction("ShowAll", new { CourseName = course.Title });
             }
             return View("Edit", model);
         }

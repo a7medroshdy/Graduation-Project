@@ -81,9 +81,7 @@ namespace Graduation_Project.Controllers
             {
                 EnrolledCoursesViewModel model = new EnrolledCoursesViewModel()
                 {
-                    ID = course.ID,
                     Title = course.Title,
-                    Description = course.Description,
                 };
 
                 var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);

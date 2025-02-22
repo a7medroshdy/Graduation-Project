@@ -48,36 +48,41 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize(Roles = "Admin,Teacher")]
-        public IActionResult Add(string QuizName, string CourseName)
+        public async Task<IActionResult> Add(string QuizName, string CourseName)
         {
             AddQuestionViewModel model = new AddQuestionViewModel()
             {
-                QuizName = QuizName
+                //QuizName = QuizName
             };
             ViewBag.CourseName = CourseName;
+
+            Quiz quiz = await quizRepo.GetByName(QuizName);
+            ViewBag.QuizID = quiz.ID;
             return View("Add", model);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveAdd(AddQuestionViewModel model, string CourseName)
+        public async Task<IActionResult> SaveAdd(AddQuestionViewModel model, string CourseName , int QuizID)
         {
             if (ModelState.IsValid)
             {
-                Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
+                //Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
 
-                if (quiz == null)
-                {
-                    ModelState.AddModelError("QuizName", $"There is no quiz with this name for {CourseName} course.");
-                    return View("Add", model);
-                }
+                //if (quiz == null)
+                //{
+                //    ModelState.AddModelError("QuizName", $"There is no quiz with this name for {CourseName} course.");
+                //    return View("Add", model);
+                //}
 
                 Question question = new Question()
                 {
                     Text = model.Text,
                     AnswerOptions = model.AnswerOptions,
                     CorrectAnswer = model.CorrectAnswer,
-                    ID = quiz.ID
+                    QuizID = QuizID
                 };
+
+                Quiz quiz = await quizRepo.GetByIdAsync(QuizID);
 
                 await repo.CreateAsync(question);
                 await repo.SaveAsync();
@@ -96,30 +101,34 @@ namespace Graduation_Project.Controllers
                 Text = question.Text,
                 AnswerOptions = question.AnswerOptions,
                 CorrectAnswer = question.CorrectAnswer,
-                QuizName = QuizName
             };
             ViewBag.QuestionId = QuestionId;
             ViewBag.CourseName = CourseName;
+
+            Quiz quiz = await quizRepo.GetByName(QuizName);
+            ViewBag.QuizID = quiz.ID;
             return View("Edit", model);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEdit(AddQuestionViewModel model, string CourseName, int QuestionId)
+        public async Task<IActionResult> SaveEdit(AddQuestionViewModel model, string CourseName, int QuestionId , int QuizID)
         {
             if (ModelState.IsValid)
             {
-                Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
+                //Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
 
-                if (quiz == null)
-                {
-                    ModelState.AddModelError("QuizName", $"There is no quiz with this name for {CourseName} course.");
-                    return View("Edit", model);
-                }
+                //if (quiz == null)
+                //{
+                //    ModelState.AddModelError("QuizName", $"There is no quiz with this name for {CourseName} course.");
+                //    return View("Edit", model);
+                //}
 
                 Question question = await repo.GetByIdAsync(QuestionId);
+                Quiz quiz = await quizRepo.GetByIdAsync(QuizID);
+
 
                 question.Text = model.Text;
-                question.ID = quiz.ID;
+                question.QuizID = quiz.ID;
                 question.AnswerOptions = model.AnswerOptions;
                 question.CorrectAnswer = model.CorrectAnswer;
                 await repo.SaveAsync();

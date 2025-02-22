@@ -11,6 +11,7 @@ namespace Graduation_Project.ViewModels
         [DataType(DataType.EmailAddress)]
         public string StudentEmail { get; set; }
 
+
         [Required]
         [ForeignKey("Course")]
         [Display(Name = "Course Id")]

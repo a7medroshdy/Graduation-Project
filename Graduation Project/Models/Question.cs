@@ -25,3 +25,4 @@ namespace Graduation_Project.Models
         public Quiz Quiz { get; set; }
     }
 }
+
