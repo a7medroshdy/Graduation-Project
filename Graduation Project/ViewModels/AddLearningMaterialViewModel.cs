@@ -10,14 +10,13 @@ namespace Graduation_Project.ViewModels
         public string Title { get; set; }
 
 
+        [Required(ErrorMessage = "Type is required")]
+        [RegularExpression(@"^.{3,20}$",ErrorMessage="Type must be 3-20 characters.")]
+        public string Type { get; set; }
+
         [Required(ErrorMessage = "Content is required")]
         [RegularExpression(@"^.{3,300}$", ErrorMessage = "Title must be 3-300 characters and must contain only letters")]
         public string Url { get; set; }
 
-
-        [Display(Name = "Course Title")]
-        [Required(ErrorMessage = "Course name is required")]
-        [RegularExpression(@"^.{2,20}$",ErrorMessage="Course name must be 2-20 characters")]
-        public string CourseName { get; set; }
     }
 }

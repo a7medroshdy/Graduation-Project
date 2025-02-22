@@ -76,7 +76,7 @@ namespace Graduation_Project.Controllers
                 Quiz newQuiz = new Quiz()
                 {
                     Title = model.Title,
-                    Description = model.Description,
+                    DifficultyLevel = model.DifficultyLevel,
                     ID = course.ID
                 };
 

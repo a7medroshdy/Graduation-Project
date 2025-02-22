@@ -28,17 +28,18 @@ namespace Graduation_Project.Controllers
         {
             var user = await userManager.GetUserAsync(User);
             Course course = await courseRepo.GetByName(CourseName);
-            LearningMaterial lesson = lessonRepo.GetById(LessonId);
+            LearningMaterial material = lessonRepo.GetById(LessonId);
             Enrollment enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
 
             CompletedMaterial completedMaterial = new CompletedMaterial()
             {
-                
+                EnrollmentID = enrollment.ID,
+                MaterialID = material.ID,
             };
 
-            await context.CompletedMaterials.AddAsync(completedLesson);
+            await context.CompletedMaterials.AddAsync(completedMaterial);
             await context.SaveChangesAsync();
-            enrollmentRepo.Save();
+            await enrollmentRepo.SaveAsync();
             
             return RedirectToAction("ShowAll", "Lesson", new {CourseName = CourseName}) ;
         }
