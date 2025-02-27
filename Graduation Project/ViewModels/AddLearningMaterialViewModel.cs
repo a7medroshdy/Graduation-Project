@@ -17,6 +17,5 @@ namespace Graduation_Project.ViewModels
         [Required(ErrorMessage = "Content is required")]
         [RegularExpression(@"^.{3,300}$", ErrorMessage = "Title must be 3-300 characters and must contain only letters")]
         public string Url { get; set; }
-
     }
 }

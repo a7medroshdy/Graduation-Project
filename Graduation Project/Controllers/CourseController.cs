@@ -46,12 +46,12 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Instructor")] 
-        public async Task<IActionResult> SaveAdd(CourseViewModel viewModel)
+        [Authorize(Roles = "Admin,Teacher")]
+        public async Task<IActionResult> SaveAdd(AddCourseViewModel obj)
         {
             if (ModelState.IsValid)
             {
-                var courseExist = await _courseRepo.GetByNameAsync(viewModel.Title , "Title");
+                var courseExist = courseRepo.GetByName(obj.Title);
 
                 if (courseExist != null)
                 {
@@ -59,36 +59,24 @@ namespace Graduation_Project.Controllers
                     viewModel.AvailableTracks = await _trackRepo.GetAllAsync();
                     return View("Add", viewModel);
                 }
-                
-                var user = await _userManager.GetUserAsync(User);
 
-                Course course = new Course()
-                {
-                    InstructorID = user.Id,
-                    Title = viewModel.Title,
-                    Description = viewModel.Description,
-                    DifficultyLevel = viewModel.DifficultyLevel,
-                };
-                
-                await _courseRepo.CreateAsync(course);
+                var teacherExist = await userManager.IsInRoleAsync(user, "Instructor");
 
-                foreach (var id in viewModel.SelectedTrackIds)
+                if (teacherExist)
                 {
-                    CourseTrack courseTrack = new CourseTrack()
+                    Course course = new Course()
                     {
-                        CourseID = course.ID,
-                        TrackID = id,
+                        Title = obj.Title,
+                        Description = obj.Description,
+                        InstructorID = user.Id,
+                        DifficultyLevel = obj.DifficultyLevel,
                     };
 
-                    await _courseTrackRepo.CreateAsync(courseTrack);
+                    await courseRepo.CreateAsync(course);
+                    return RedirectToAction("ShowAll");
                 }
-
-                return RedirectToAction("ShowAll");
+                ModelState.AddModelError("InstructorEmail", "This user is not an Instructor.");
             }
-
-            viewModel.AvailableTracks = await _trackRepo.GetAllAsync();
-            return View("Add", viewModel);
-        }
 
 
         [Authorize(Roles = "Admin,Instructor")]
@@ -124,23 +112,15 @@ namespace Graduation_Project.Controllers
                     return View("Edit", viewModel);
                 }
 
-                Course course = await _courseRepo.GetByIdAsync(viewModel.ID);
+                bool teacherExist = await userManager.IsInRoleAsync(user, "Instructor");
 
-                course.Title = viewModel.Title;
-                course.Description = viewModel.Description;
-                course.DifficultyLevel = viewModel.DifficultyLevel;
-
-                await _courseTrackRepo.RemoveByCourseIdAsync(course.ID);
-
-                foreach (var id in viewModel.SelectedTrackIds)
+                if (teacherExist)
                 {
-                    CourseTrack courseTrack = new CourseTrack()
-                    {
-                        TrackID = id,
-                        CourseID = course.ID
-                    };
-                    await _courseTrackRepo.CreateAsync(courseTrack);
-                }
+                    Course course = await courseRepo.GetByIdAsync(ID);
+
+                    course.Title = obj.Title;
+                    course.Description = obj.Description;
+                    course.DifficultyLevel = obj.DifficultyLevel;
 
                 await _courseRepo.UpdateAsync(course);
                 return RedirectToAction("ShowAll");

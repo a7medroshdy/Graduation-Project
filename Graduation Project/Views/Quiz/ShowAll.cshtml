@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Quiz>
+﻿@model IEnumerable<Quiz>?
 
 @{
     ViewData["Title"] = "ShowAll";
@@ -20,22 +20,25 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Title)
-            </td>
-            <td>
-                @* @Html.DisplayFor(modelItem => item.Description) *@
-            </td>
-            
-            <td>
-                <a asp-action="Edit" asp-route-CourseName="@ViewBag.CourseName" asp-route-ID="@item.ID" class="btn btn-secondary">Edit</a>
-                <a asp-action="Delete" asp-route-CourseName="@ViewBag.CourseName" asp-route-ID="@item.ID" class="btn btn-danger">Delete</a>
-                <a asp-action="ShowAll" asp-controller="Question" asp-route-QuizName="@item.Title" asp-route-CourseName="@ViewBag.CourseName" class="btn btn-success">View Questions</a>
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Title)
+                </td>
+                <td>
+                    @* @Html.DisplayFor(modelItem => item.Description) *@
+                </td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-CourseName="@ViewBag.CourseName" asp-route-ID="@item.ID"
+                        class="btn btn-secondary">Edit</a>
+                    <a asp-action="Delete" asp-route-CourseName="@ViewBag.CourseName" asp-route-ID="@item.ID"
+                        class="btn btn-danger">Delete</a>
+                    <a asp-action="ShowAll" asp-controller="Question" asp-route-QuizID="@item.ID" class="btn btn-success">View Questions</a>
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
 
