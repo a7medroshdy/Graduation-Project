@@ -27,7 +27,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> MarkAsCompleted(string CourseName , int LessonId)
         {
             var user = await userManager.GetUserAsync(User);
-            Course course = await courseRepo.GetByName(CourseName);
+            Course course = await courseRepo.GetByNameAsync(CourseName);
             LearningMaterial material = await lessonRepo.GetByIdAsync(LessonId);
             Enrollment enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
 
@@ -39,7 +39,6 @@ namespace Graduation_Project.Controllers
 
             await context.CompletedMaterials.AddAsync(completedMaterial);
             await context.SaveChangesAsync();
-            await enrollmentRepo.SaveAsync();
             
             return RedirectToAction("ShowAll", "Lesson", new {CourseName = CourseName}) ;
         }

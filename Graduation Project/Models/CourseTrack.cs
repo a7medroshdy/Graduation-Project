@@ -12,8 +12,11 @@ namespace Graduation_Project.Models
         [ForeignKey("Track")]
         public int TrackID { get; set; }
 
+
         [ForeignKey("Course")]
         public int CourseID { get; set; }
+
+
 
         // Navigation 
         public Track Track { get; set; }

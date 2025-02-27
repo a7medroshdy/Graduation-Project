@@ -4,7 +4,7 @@ namespace Graduation_Project.Repositories.Interfaces
 {
     public interface IQuestionRepo : IRepository<Question>
     {
-        //public Question GetByName(string QuestionName);
+        //public Question GetByNameAsync(string QuestionName);
         public Task<List<Question>> GetByQuizName(string QuizName );
     }
 }

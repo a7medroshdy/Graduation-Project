@@ -8,8 +8,6 @@ namespace Graduation_Project.Models
         [Key]
         public int ID { get; set; }
 
-        // Foreign Keys
-
         [Required]
         public int Score { get; set; }
 
@@ -17,7 +15,9 @@ namespace Graduation_Project.Models
         public DateTime AttemptDate { get; set; }
 
 
-        [ForeignKey("Student")]
+        // Foreign Keys
+
+        [ForeignKey("ApplicationUser")]
         public string StudentID { get; set; }
 
         [ForeignKey("Quiz")]
@@ -25,7 +25,7 @@ namespace Graduation_Project.Models
 
 
         // Navigation Properties
-        public ApplicationUser Student { get; set; }
         public Quiz Quiz { get; set; }
+        public ApplicationUser Student { get; set; }
     }
 }

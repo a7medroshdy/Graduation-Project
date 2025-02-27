@@ -33,7 +33,7 @@ namespace Graduation_Project.Controllers
 
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                Course course = await courseRepo.GetByName(CourseName);
+                Course course = await courseRepo.GetByNameAsync(CourseName);
                 bool isEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
 
                 if (!isEnrolled)
@@ -66,7 +66,7 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                //Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
+                //Quiz quiz = await quizRepo.GetByNameAsync(model.QuizName, CourseName);
 
                 //if (quiz == null)
                 //{
@@ -85,7 +85,6 @@ namespace Graduation_Project.Controllers
                 Quiz quiz = await quizRepo.GetByIdAsync(QuizID);
 
                 await repo.CreateAsync(question);
-                await repo.SaveAsync();
                 return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
             }
             return View("Add", model);
@@ -115,7 +114,7 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                //Quiz quiz = await quizRepo.GetByName(model.QuizName, CourseName);
+                //Quiz quiz = await quizRepo.GetByNameAsync(model.QuizName, CourseName);
 
                 //if (quiz == null)
                 //{
@@ -131,7 +130,6 @@ namespace Graduation_Project.Controllers
                 question.QuizID = quiz.ID;
                 question.AnswerOptions = model.AnswerOptions;
                 question.CorrectAnswer = model.CorrectAnswer;
-                await repo.SaveAsync();
                 return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
             }
             return View("Edit", model);
@@ -151,7 +149,6 @@ namespace Graduation_Project.Controllers
         {
             Question Question = await repo.GetByIdAsync(QuestionId);
             await repo.DeleteAsync(Question);
-            await repo.SaveAsync();
             return RedirectToAction("ShowAll", new { QuizName = QuizName, CourseName = CourseName });
         }
     }

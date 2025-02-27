@@ -1,45 +1,58 @@
-﻿@model AddCourseViewModel
+﻿@using Graduation_Project.ViewModels.Course
+@model CourseViewModel
 
 @{
-    ViewData["Title"] = "Add";
+    ViewData["Title"] = "Add Course";
 }
 
-<h1>Add</h1>
+<h1>Add Course</h1>
 
-<h4>Course</h4>
+<h4>Course Details</h4>
 <hr />
 <div class="row">
-    <div class="col-md-4">
+    <div class="col-md-6">
         <form asp-action="SaveAdd" method="post">
             <div class="form-group">
                 <label asp-for="Title" class="control-label"></label>
                 <input asp-for="Title" class="form-control" />
                 <span asp-validation-for="Title" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label asp-for="Description" class="control-label"></label>
                 <textarea asp-for="Description" class="form-control"></textarea>
                 <span asp-validation-for="Description" class="text-danger"></span>
             </div>
+
             <div class="form-group">
                 <label asp-for="DifficultyLevel" class="control-label"></label>
-                <input asp-for="DifficultyLevel" class="form-control" />
+                <select asp-for="DifficultyLevel" class="form-control">
+                    <option value="">Select Difficulty</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
                 <span asp-validation-for="DifficultyLevel" class="text-danger"></span>
             </div>
+
             <div class="form-group">
-                <label asp-for="TrackName" class="control-label"></label>
-                <input asp-for="TrackName" class="form-control" />
-                <span asp-validation-for="TrackName" class="text-danger"></span>
+                <label asp-for="SelectedTrackIds" class="control-label"></label>
+                <select asp-for="SelectedTrackIds" class="form-control" multiple>
+                    @foreach (var track in Model.AvailableTracks)
+                    {
+                        <option value="@track.ID">@track.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="SelectedTrackIds" class="text-danger"></span>
+                <small class="text-muted">Hold Ctrl (Windows) or Command (Mac) to select multiple tracks.</small>
             </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Create</button>
+                <a asp-action="ShowAll" class="btn btn-secondary">Cancel</a>
             </div>
         </form>
     </div>
-</div>
-
-<div>
-    <a asp-action="ShowAll" class="btn btn-secondary">Cancel</a>
 </div>
 
 @section Scripts {

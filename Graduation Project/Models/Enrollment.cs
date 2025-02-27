@@ -8,15 +8,17 @@ namespace Graduation_Project.Models
         [Key]
         public int ID { get; set; }
 
+        [Required]
+        public DateTime EnrollmentDate { get; set; }
+
+
         // Foreign Keys
-        [ForeignKey("Student")]
+        [ForeignKey("ApplicationUser")]
         public string StudentID { get; set; }
 
         [ForeignKey("Course")]
         public int CourseID { get; set; }
 
-        [Required]
-        public DateTime EnrollmentDate { get; set; }
 
         // Navigation Properties
         public Course Course { get; set; }

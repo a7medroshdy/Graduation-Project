@@ -82,7 +82,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_AspNetRoleClaims_AspNetRoles_RoleId",
                         column: x => x.RoleId,
                         principalTable: "AspNetRoles",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -103,7 +103,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_AspNetUserClaims_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -123,7 +123,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_AspNetUserLogins_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -141,13 +141,13 @@ namespace Graduation_Project.Migrations
                         name: "FK_AspNetUserRoles_AspNetRoles_RoleId",
                         column: x => x.RoleId,
                         principalTable: "AspNetRoles",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_AspNetUserRoles_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -167,7 +167,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_AspNetUserTokens_AspNetUsers_UserId",
                         column: x => x.UserId,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -178,7 +178,7 @@ namespace Graduation_Project.Migrations
                     ID = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Title = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     DifficultyLevel = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     InstructorID = table.Column<string>(type: "nvarchar(450)", nullable: false)
                 },
@@ -189,7 +189,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_Courses_AspNetUsers_InstructorID",
                         column: x => x.InstructorID,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Restrict);
                 });
 
@@ -211,7 +211,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_Recommendations_AspNetUsers_StudentID",
                         column: x => x.StudentID,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -237,7 +237,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_CourseTracks_Tracks_TrackID",
                         column: x => x.TrackID,
                         principalTable: "Tracks",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -258,7 +258,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_Enrollments_AspNetUsers_StudentID",
                         column: x => x.StudentID,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Enrollments_Courses_CourseID",
@@ -424,7 +424,7 @@ namespace Graduation_Project.Migrations
                         name: "FK_QuizResults_AspNetUsers_StudentID",
                         column: x => x.StudentID,
                         principalTable: "AspNetUsers",
-                        principalColumn: "Id",
+                        principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_QuizResults_Quizzes_QuizID",

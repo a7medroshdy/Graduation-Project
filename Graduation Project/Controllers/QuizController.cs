@@ -27,7 +27,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> ShowAll(string CourseName)
         {
             var user = await userManager.GetUserAsync(User);
-            Course course = await courseRepo.GetByName(CourseName);
+            Course course = await courseRepo.GetByNameAsync(CourseName);
 
             if(await userManager.IsInRoleAsync(user,"Student"))
             {
@@ -49,7 +49,7 @@ namespace Graduation_Project.Controllers
         {
             AddQuizViewModel model = new AddQuizViewModel();
             //model.CourseName = CourseName;
-            Course course = await courseRepo.GetByName(CourseName);
+            Course course = await courseRepo.GetByNameAsync(CourseName);
             ViewBag.CourseID = course.ID;
             return View("Add", model);
         }
@@ -59,7 +59,7 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                //Course course = await courseRepo.GetByName(model.CourseName);
+                //Course course = await _courseRepo.GetByNameAsync(model.CourseName);
 
                 //if (course == null)
                 //{
@@ -83,7 +83,6 @@ namespace Graduation_Project.Controllers
                 };
 
                 await repo.CreateAsync(newQuiz);
-                await repo.SaveAsync();
 
                 Course course = await courseRepo.GetByIdAsync(CourseID);
                 return RedirectToAction("ShowAll",new {CourseName = course.Title});
@@ -103,7 +102,7 @@ namespace Graduation_Project.Controllers
             };
             ViewBag.ID = ID;
 
-            Course course = await courseRepo.GetByName(CourseName);
+            Course course = await courseRepo.GetByNameAsync(CourseName);
             ViewBag.CourseID = course.ID;
             return View("Edit", model); 
         }
@@ -133,7 +132,6 @@ namespace Graduation_Project.Controllers
 
                 quiz.Title = model.Title;
                 quiz.ID = course.ID;
-                await repo.SaveAsync();
                 return RedirectToAction("ShowAll",new {CourseName = course.Title});
             }
             return View("Edit", model);
@@ -152,7 +150,6 @@ namespace Graduation_Project.Controllers
         {
             Quiz Quiz = await repo.GetByIdAsync(ID);
             await repo.DeleteAsync(Quiz);
-            await repo.SaveAsync();
             return RedirectToAction("ShowAll", new { CourseName = CourseName });
         }
     }

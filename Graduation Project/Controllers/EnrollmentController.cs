@@ -65,7 +65,6 @@ namespace Graduation_Project.Controllers
             };
 
             await enrollmentRepo.CreateAsync(newEnrollment);
-            await enrollmentRepo.SaveAsync();
             return RedirectToAction("DisplayEnrolledCourses");
         }
 
@@ -103,7 +102,6 @@ namespace Graduation_Project.Controllers
             var enrollment = enrollmentRepo.GetByIDAndStudentID(id, user.Id);
 
             await enrollmentRepo.DeleteAsync(enrollment);
-            await enrollmentRepo.SaveAsync();
 
             Course course = await CourseRepo.GetByIdAsync(id);
             var courseLessons = await lessonRepo.GetByCourseName(course.Title);

@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Graduation_Project.Models.Course>
+
+@{
+    ViewData["Title"] = "Courses by Track";
+}
+
+<h1>Courses in This Track</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">No courses found for this track.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Difficulty Level</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var course in Model)
+            {
+                <tr>
+                    <td>@course.Title</td>
+                    <td>@course.Description</td>
+                    <td>@course.DifficultyLevel</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@course.ID" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@course.ID" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a asp-action="ShowAll" asp-controller="Track" class="btn btn-secondary">Back to All Tracks</a>

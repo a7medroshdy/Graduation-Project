@@ -23,7 +23,7 @@ namespace Graduation_Project.Repositories
 
         public async Task<List<Quiz>> GetByCourseName(string CourseName)
         {
-            Course course = await courseRepo.GetByName(CourseName);
+            Course course = await courseRepo.GetByNameAsync(CourseName);
             return await context.Quizzes.Where(q => q.ID == course.ID).ToListAsync();
         }
     }

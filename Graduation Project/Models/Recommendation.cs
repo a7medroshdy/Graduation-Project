@@ -16,9 +16,11 @@ namespace Graduation_Project.Models
 
         public string? Feedback { get; set; }
 
+
         // Foreign Key
-        [ForeignKey("Student")]
+        [ForeignKey("ApplicationUser")]
         public string StudentID { get; set; }
+
 
         // Navigation Property
         public ApplicationUser Student { get; set; }

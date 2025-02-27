@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using Graduation_Project.Models;
 
+
 namespace Graduation_Project.ViewModels
 {
     public class EnrollViewModel
@@ -12,9 +13,9 @@ namespace Graduation_Project.ViewModels
         public string StudentEmail { get; set; }
 
 
-        [Required]
-        [ForeignKey("Course")]
-        [Display(Name = "Course Id")]
-        public IList<Course> Courses { get; set; } = new List<Course>();
+        //[Required]
+        //[ForeignKey("Course")]
+        //[Display(Name = "Course ID")]
+        //public IEnumerable<Course> Courses { get; set; } = new List<Course>();
     }
 }

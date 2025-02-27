@@ -25,10 +25,12 @@ namespace Graduation_Project
                 .AddEntityFrameworkStores<ApplicationDBContext>();
 
             builder.Services.AddScoped<IQuizRepo, QuizRepo>();
+            builder.Services.AddScoped<ITrackRepo, TrackRepo>();    
             builder.Services.AddScoped<ICourseRepo, CourseRepo>();
-            builder.Services.AddScoped<ILearningMaterialRepo, LearningMaterialRepo>();
             builder.Services.AddScoped<IQuestionRepo, QuestionRepo>();
             builder.Services.AddScoped<IEnrollmentRepo, EnrollmentRepo>();
+            builder.Services.AddScoped<ICourseTrackRepo, CourseTrackRepo>();
+            builder.Services.AddScoped<ILearningMaterialRepo, LearningMaterialRepo>();
 
             var app = builder.Build();
 

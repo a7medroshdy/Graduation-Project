@@ -17,7 +17,7 @@ namespace Graduation_Project.Repositories
 
         public async Task<List<LearningMaterial>> GetByCourseName(string courseName)
         {
-            Course course = await courseRepo.GetByName(courseName);
+            Course course = await courseRepo.GetByNameAsync(courseName);
             return _context.LearningMaterials.Where(l => l.ID == course.ID).ToList();
         }
     }

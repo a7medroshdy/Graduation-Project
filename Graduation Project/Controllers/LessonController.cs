@@ -37,7 +37,7 @@ namespace Graduation_Project.Controllers
 
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                Course course = await courseRepo.GetByName(CourseName);
+                Course course = await courseRepo.GetByNameAsync(CourseName);
                 bool IsEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
 
                 if (!IsEnrolled)
@@ -72,7 +72,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Add(string CourseName)
         {
             ViewBag.CourseName = CourseName;
-            Course course = await courseRepo.GetByName(CourseName);
+            Course course = await courseRepo.GetByNameAsync(CourseName);
             ViewBag.CourseID = course.ID;
             return View();
         }
@@ -82,7 +82,7 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                //Course course = await courseRepo.GetByName(model.CourseName);
+                //Course course = await _courseRepo.GetByNameAsync(model.CourseName);
 
                 //if (course == null)
                 //{
@@ -97,7 +97,6 @@ namespace Graduation_Project.Controllers
                 };
 
                 await repo.CreateAsync(lesson);
-                await repo.SaveAsync();
 
                 Course course = await courseRepo.GetByIdAsync(CourseID);
                 return RedirectToAction("ShowAll", new { CourseName = course.Title });
@@ -109,7 +108,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Edit(int Id , int CourseID)
         {
             LearningMaterial lesson = await repo.GetByIdAsync(Id);
-            //string courseName = (await courseRepo.GetByIdAsync(lesson.ID)).Title;
+            //string courseName = (await _courseRepo.GetByIdAsync(lesson.ID)).Title;
 
             AddLearningMaterialViewModel model = new AddLearningMaterialViewModel()
             {
@@ -127,7 +126,7 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                //Course course = await courseRepo.GetByName(model.CourseName);
+                //Course course = await _courseRepo.GetByNameAsync(model.CourseName);
 
                 //if (course == null)
                 //{
@@ -139,7 +138,6 @@ namespace Graduation_Project.Controllers
 
                 lesson.Title = model.Title;
                 lesson.Url = model.Url;
-                await repo.SaveAsync();
 
                 Course course = await courseRepo.GetByIdAsync(CourseID);
                 return RedirectToAction("ShowAll", new { CourseName = course.Title });
@@ -160,7 +158,6 @@ namespace Graduation_Project.Controllers
         {
             LearningMaterial Lesson = await repo.GetByIdAsync(LessonId);
             await repo.DeleteAsync(Lesson);
-            await repo.SaveAsync();
             return RedirectToAction("ShowAll", new { CourseName = CourseName });
         }
     }

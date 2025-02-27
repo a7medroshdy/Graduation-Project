@@ -6,8 +6,9 @@ namespace Graduation_Project.Repositories
 {
     public class Repository<T> : IRepository<T> where T : class
     {
-        private readonly ApplicationDBContext _context;
-        private readonly DbSet<T> _dbset;
+
+        protected readonly ApplicationDBContext _context;
+        protected readonly DbSet<T> _dbset;
 
         public Repository(ApplicationDBContext context)
         {
@@ -22,35 +23,37 @@ namespace Graduation_Project.Repositories
 
         public async Task<T> GetByIdAsync(int Id)
         {
-            var keyProperty = _context.Model
-                        .FindEntityType(typeof(T))
-                        .FindPrimaryKey()
-                        .Properties
-                        .FirstOrDefault();
-
-            return await _dbset.FirstOrDefaultAsync(e => EF.Property<int>(e, keyProperty.Name) == Id);
+            return await _dbset.FindAsync(Id); 
         }
+
+        public async Task<T> GetByNameAsync(string Name, string PropertyName = "Name")
+        {
+            var property = typeof(T).GetProperty(PropertyName);
+
+            //if (property == null)
+            //    throw new ArgumentException($"Property '{PropertyName}' not found in {typeof(T).Name}");
+
+            return await _dbset.FirstOrDefaultAsync(e =>
+                EF.Property<string>(e, PropertyName).ToLower() == Name.ToLower());
+        }
+
+
 
         public async Task CreateAsync(T entity)
         {
             await _dbset.AddAsync(entity);
-            await SaveAsync();
+            await _context.SaveChangesAsync(); 
         }
 
         public async Task UpdateAsync(T entity)
         {
             _dbset.Update(entity);
-            await SaveAsync();
+            await _context.SaveChangesAsync();
         }
 
         public async Task DeleteAsync(T entity)
         {
             _dbset.Remove(entity);
-            await SaveAsync();
-        }
-
-        public async Task SaveAsync()
-        {
             await _context.SaveChangesAsync();
         }
     }

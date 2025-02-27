@@ -5,10 +5,14 @@ namespace Graduation_Project.Models
     public class Track
     {
         [Key]
-        public int Id { get; set; }
+        public int ID { get; set; }
+
+        [Required]
         public string Name { get; set; }
 
-        public ICollection<CourseTrack> CourseTracks { get; set; }
+
+        // Navigation Property
+        public ICollection<CourseTrack> CourseTracks { get; set; } = new List<CourseTrack>();
         
     }
 }

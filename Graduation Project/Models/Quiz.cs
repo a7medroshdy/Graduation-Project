@@ -18,9 +18,10 @@ namespace Graduation_Project.Models
         [ForeignKey("Course")]
         public int CourseID { get; set; }
 
+
         // Navigation Properties
         public Course Course { get; set; }
+        public ICollection<QuizResult> QuizResults { get; set; } = new List<QuizResult>();
         public ICollection<Question> Questions { get; set; } = new List<Question>();
-        public ICollection<QuizResult>? QuizResults { get; set; }
     }
 }

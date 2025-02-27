@@ -22,7 +22,7 @@ namespace Graduation_Project.Models
 
         // Navigation Properties
         
-        public ICollection<CourseMaterial> CourseMaterials { get; set; }
+        public ICollection<CourseMaterial> CourseMaterials { get; set; } = new List<CourseMaterial>();
         public ICollection<CompletedMaterial> CompletedMaterials { get; set; } = new List<CompletedMaterial>();
     }
 }

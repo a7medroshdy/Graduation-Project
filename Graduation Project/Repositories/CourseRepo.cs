@@ -7,16 +7,22 @@ namespace Graduation_Project.Repositories
 {
     public class CourseRepo : Repository<Course>, ICourseRepo
     {
-        ApplicationDBContext context;
+        public CourseRepo(ApplicationDBContext context) : base(context) { }
 
-        public CourseRepo(ApplicationDBContext context) : base(context)
+        public async Task<Course> GetByIdWithCoursesAsync(int id)
         {
-            this.context = context;
+            return await _context.Courses
+                .Include(c => c.CourseTracks) 
+                .FirstOrDefaultAsync(c => c.ID == id);
         }
 
-        public async Task<Course> GetByName(string CourseName)
+        public async Task<ICollection<Course>> GetByTrackIdAsync(int TrackID)
         {
-            return await context.Courses.FirstOrDefaultAsync(c => c.Title == CourseName);
+            return await _context.Courses
+                        .Where(c => c.CourseTracks.Any(ct => ct.TrackID == TrackID))
+                        .ToListAsync();
         }
+
+
     }
 }
