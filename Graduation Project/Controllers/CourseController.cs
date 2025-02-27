@@ -46,12 +46,21 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin,Teacher")]
+<<<<<<< HEAD
+        [Authorize(Roles = "Admin,Instructor")] 
+        public async Task<IActionResult> SaveAdd(CourseViewModel viewModel)
+=======
+        [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> SaveAdd(AddCourseViewModel obj)
+>>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
         {
             if (ModelState.IsValid)
             {
-                var courseExist = courseRepo.GetByName(obj.Title);
+<<<<<<< HEAD
+                var courseExist = await _courseRepo.GetByNameAsync(viewModel.Title , "Title");
+=======
+                Course? courseExist = await courseRepo.GetByName(obj.Title);
+>>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
 
                 if (courseExist != null)
                 {
@@ -59,24 +68,42 @@ namespace Graduation_Project.Controllers
                     viewModel.AvailableTracks = await _trackRepo.GetAllAsync();
                     return View("Add", viewModel);
                 }
+                
+                var user = await _userManager.GetUserAsync(User);
 
-                var teacherExist = await userManager.IsInRoleAsync(user, "Instructor");
+<<<<<<< HEAD
+                Course course = new Course()
+=======
+                var InstructorExist = await userManager.IsInRoleAsync(user, "Instructor");
 
-                if (teacherExist)
+                if (InstructorExist)
+>>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
                 {
-                    Course course = new Course()
+                    InstructorID = user.Id,
+                    Title = viewModel.Title,
+                    Description = viewModel.Description,
+                    DifficultyLevel = viewModel.DifficultyLevel,
+                };
+                
+                await _courseRepo.CreateAsync(course);
+
+                foreach (var id in viewModel.SelectedTrackIds)
+                {
+                    CourseTrack courseTrack = new CourseTrack()
                     {
-                        Title = obj.Title,
-                        Description = obj.Description,
-                        InstructorID = user.Id,
-                        DifficultyLevel = obj.DifficultyLevel,
+                        CourseID = course.ID,
+                        TrackID = id,
                     };
 
-                    await courseRepo.CreateAsync(course);
-                    return RedirectToAction("ShowAll");
+                    await _courseTrackRepo.CreateAsync(courseTrack);
                 }
-                ModelState.AddModelError("InstructorEmail", "This user is not an Instructor.");
+
+                return RedirectToAction("ShowAll");
             }
+
+            viewModel.AvailableTracks = await _trackRepo.GetAllAsync();
+            return View("Add", viewModel);
+        }
 
 
         [Authorize(Roles = "Admin,Instructor")]
@@ -112,15 +139,29 @@ namespace Graduation_Project.Controllers
                     return View("Edit", viewModel);
                 }
 
-                bool teacherExist = await userManager.IsInRoleAsync(user, "Instructor");
+<<<<<<< HEAD
+                Course course = await _courseRepo.GetByIdAsync(viewModel.ID);
 
-                if (teacherExist)
+                course.Title = viewModel.Title;
+                course.Description = viewModel.Description;
+                course.DifficultyLevel = viewModel.DifficultyLevel;
+
+                await _courseTrackRepo.RemoveByCourseIdAsync(course.ID);
+
+                foreach (var id in viewModel.SelectedTrackIds)
+=======
+                bool InstructorExist = await userManager.IsInRoleAsync(user, "Instructor");
+
+                if (InstructorExist)
+>>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
                 {
-                    Course course = await courseRepo.GetByIdAsync(ID);
-
-                    course.Title = obj.Title;
-                    course.Description = obj.Description;
-                    course.DifficultyLevel = obj.DifficultyLevel;
+                    CourseTrack courseTrack = new CourseTrack()
+                    {
+                        TrackID = id,
+                        CourseID = course.ID
+                    };
+                    await _courseTrackRepo.CreateAsync(courseTrack);
+                }
 
                 await _courseRepo.UpdateAsync(course);
                 return RedirectToAction("ShowAll");
