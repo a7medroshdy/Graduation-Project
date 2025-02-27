@@ -5,7 +5,7 @@ namespace Graduation_Project.Repositories.Interfaces
 {
     public interface ICourseRepo : IRepository<Course>
     {
-        public Task<Course> GetByIdWithCoursesAsync(int id);
+        public Task<Course> GetByIdWithTracksAsync(int id);
 
         public Task<ICollection<Course>> GetByTrackIdAsync(int TrackID);
         

@@ -94,7 +94,7 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Edit(int Id)
         {
-            Course course = await _courseRepo.GetByIdWithCoursesAsync(Id);
+            Course course = await _courseRepo.GetByIdWithTracksAsync(Id);
 
             var viewModel = new CourseViewModel()
             {
