@@ -24,25 +24,25 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize]
-        public async Task<IActionResult> ShowAll(int CourseID)
-        {
-            var user = await userManager.GetUserAsync(User);
-            Course course = await courseRepo.GetByNameAsync(CourseName);
+        //public async Task<IActionResult> ShowAll(int CourseID)
+        //{
+        //    var user = await userManager.GetUserAsync(User);
+        //    //Course course = await courseRepo.GetByNameAsync(CourseName);
 
-            if (await userManager.IsInRoleAsync(user, "Student"))
-            {
-                var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
+        //    if (await userManager.IsInRoleAsync(user, "Student"))
+        //    {
+        //        var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
 
-                if (enrollment == null)
-                {
-                    return Forbid();
-                }
-            }
+        //        if (enrollment == null)
+        //        {
+        //            return Forbid();
+        //        }
+        //    }
 
-            ViewBag.CourseName = course.Title;
-            List<Quiz>? quizzes = await courseRepo.GetAllQuizzesAsync(course);
-            return View("ShowAll", quizzes);
-        }
+        //    //ViewBag.CourseName = course.Title;
+        //    //List<Quiz>? quizzes = await courseRepo.GetAllQuizzesAsync(course);
+        //    //return View("ShowAll", quizzes);
+        //}
 
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Add(string CourseName)
@@ -61,11 +61,11 @@ namespace Graduation_Project.Controllers
             {
                 //Course course = await _courseRepo.GetByNameAsync(model.CourseName);
 
-                if (quiz != null)
-                {
-                    ModelState.AddModelError("Title", $"There is already a quiz with this title for this course.");
-                    return View("Add", model);
-                }
+                //if (quiz != null)
+                //{
+                //    ModelState.AddModelError("Title", $"There is already a quiz with this title for this course.");
+                //    return View("Add", model);
+                //}
 
                 Quiz newQuiz = new Quiz()
                 {

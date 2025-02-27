@@ -35,7 +35,7 @@ namespace Graduation_Project.Controllers
 
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                Course course = await courseRepo.GetByNameAsync(CourseName);
+                //Course course = await courseRepo.GetByNameAsync(CourseName);
                 bool isEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
 
                 if (!isEnrolled)
@@ -89,7 +89,7 @@ namespace Graduation_Project.Controllers
                 Quiz quiz = await quizRepo.GetByIdAsync(QuizID);
 
                 await repo.CreateAsync(question);
-                return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
+                //return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
             }
             return View("Add", model);
         }
