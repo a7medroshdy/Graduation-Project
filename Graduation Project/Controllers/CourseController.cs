@@ -15,7 +15,7 @@ namespace Graduation_Project.Controllers
         private readonly ICourseTrackRepo _courseTrackRepo;
         private readonly UserManager<ApplicationUser> _userManager;
 
-        public CourseController(ICourseRepo courseRepo, ITrackRepo trackRepo , ICourseTrackRepo courseTrackRepo ,
+        public CourseController(ICourseRepo courseRepo, ITrackRepo trackRepo, ICourseTrackRepo courseTrackRepo,
             UserManager<ApplicationUser> userManager)
         {
             _trackRepo = trackRepo;
@@ -33,7 +33,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> ShowByTrackID(int TrackID)
         {
             var courses = await _courseRepo.GetByTrackIdAsync(TrackID);
-            return View("ShowByTrackID",courses);
+            return View("ShowByTrackID", courses);
         }
 
         public async Task<IActionResult> Add()
@@ -42,25 +42,16 @@ namespace Graduation_Project.Controllers
             {
                 AvailableTracks = await _trackRepo.GetAllAsync()
             };
-            return View("Add" , viewModel);
+            return View("Add", viewModel);
         }
 
         [HttpPost]
-<<<<<<< HEAD
-        [Authorize(Roles = "Admin,Instructor")] 
-        public async Task<IActionResult> SaveAdd(CourseViewModel viewModel)
-=======
         [Authorize(Roles = "Admin,Instructor")]
-        public async Task<IActionResult> SaveAdd(AddCourseViewModel obj)
->>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
+        public async Task<IActionResult> SaveAdd(CourseViewModel viewModel)
         {
             if (ModelState.IsValid)
             {
-<<<<<<< HEAD
-                var courseExist = await _courseRepo.GetByNameAsync(viewModel.Title , "Title");
-=======
-                Course? courseExist = await courseRepo.GetByName(obj.Title);
->>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
+                var courseExist = await _courseRepo.GetByNameAsync(viewModel.Title, "Title");
 
                 if (courseExist != null)
                 {
@@ -68,23 +59,17 @@ namespace Graduation_Project.Controllers
                     viewModel.AvailableTracks = await _trackRepo.GetAllAsync();
                     return View("Add", viewModel);
                 }
-                
+
                 var user = await _userManager.GetUserAsync(User);
 
-<<<<<<< HEAD
                 Course course = new Course()
-=======
-                var InstructorExist = await userManager.IsInRoleAsync(user, "Instructor");
-
-                if (InstructorExist)
->>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
                 {
                     InstructorID = user.Id,
                     Title = viewModel.Title,
                     Description = viewModel.Description,
                     DifficultyLevel = viewModel.DifficultyLevel,
                 };
-                
+
                 await _courseRepo.CreateAsync(course);
 
                 foreach (var id in viewModel.SelectedTrackIds)
@@ -130,7 +115,7 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                Course courseExist = await _courseRepo.GetByNameAsync(viewModel.Title , "Title");
+                Course courseExist = await _courseRepo.GetByNameAsync(viewModel.Title, "Title");
 
                 if (courseExist != null && courseExist.ID != viewModel.ID)
                 {
@@ -139,7 +124,6 @@ namespace Graduation_Project.Controllers
                     return View("Edit", viewModel);
                 }
 
-<<<<<<< HEAD
                 Course course = await _courseRepo.GetByIdAsync(viewModel.ID);
 
                 course.Title = viewModel.Title;
@@ -149,11 +133,6 @@ namespace Graduation_Project.Controllers
                 await _courseTrackRepo.RemoveByCourseIdAsync(course.ID);
 
                 foreach (var id in viewModel.SelectedTrackIds)
-=======
-                bool InstructorExist = await userManager.IsInRoleAsync(user, "Instructor");
-
-                if (InstructorExist)
->>>>>>> 5b3253132e602440f4c84a9cd558bcba751c3e9f
                 {
                     CourseTrack courseTrack = new CourseTrack()
                     {
@@ -165,7 +144,7 @@ namespace Graduation_Project.Controllers
 
                 await _courseRepo.UpdateAsync(course);
                 return RedirectToAction("ShowAll");
-               
+
             }
 
             viewModel.AvailableTracks = await _trackRepo.GetAllAsync();
