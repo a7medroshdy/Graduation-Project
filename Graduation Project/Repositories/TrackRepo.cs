@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Graduation_Project.Repositories
 {
-    public class TrackRepo : Repository<Track> , ITrackRepo
+    public class TrackRepo : Repository<Track>, ITrackRepo
     {
         public TrackRepo(ApplicationDBContext Context) : base(Context) { }
 

@@ -19,7 +19,7 @@ namespace Graduation_Project.Controllers
 
         public async Task<IActionResult> ShowAll()
         {
-            return View("ShowAll" , await _trackRepo.GetAllWithCoursesAsync());
+            return View("ShowAll", await _trackRepo.GetAllWithCoursesAsync());
         }
 
         public IActionResult Add()
@@ -28,12 +28,12 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles ="Admin")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> SaveAdd(TrackViewModel viewModel)
         {
             if (ModelState.IsValid)
             {
-                Track trackExist = await _trackRepo.GetByNameAsync(viewModel.Name); 
+                Track trackExist = await _trackRepo.GetByNameAsync(viewModel.Name);
 
                 if (trackExist != null)
                 {
@@ -49,10 +49,10 @@ namespace Graduation_Project.Controllers
                 await _trackRepo.CreateAsync(newTrack);
                 return RedirectToAction("ShowAll");
             }
-            return View("Add",viewModel);
+            return View("Add", viewModel);
         }
 
-        public async Task<IActionResult> Edit (int Id)
+        public async Task<IActionResult> Edit(int Id)
         {
             Track track = await _trackRepo.GetByIdAsync(Id);
 
@@ -62,7 +62,7 @@ namespace Graduation_Project.Controllers
                 Name = track.Name,
             };
 
-            return View("Edit" , viewModel);
+            return View("Edit", viewModel);
         }
 
         [HttpPost]
@@ -75,7 +75,7 @@ namespace Graduation_Project.Controllers
                 if (trackExist != null && trackExist.ID != viewModel.ID)
                 {
                     ModelState.AddModelError("Name", "A track with this name already exists.");
-                    return View("Edit",viewModel);
+                    return View("Edit", viewModel);
                 }
 
                 var track = await _trackRepo.GetByIdAsync(viewModel.ID);

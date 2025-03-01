@@ -9,13 +9,13 @@ namespace Graduation_Project.Repositories.Interfaces
 
         Task<T> GetByIdAsync(int Id);
 
-        Task<T> GetByNameAsync(string Name , string PropertyName = "Name");
-        
+        Task<T> GetByNameAsync(string Name, string PropertyName = "Name");
+
         Task CreateAsync(T entity);
-        
+
         Task UpdateAsync(T entity);
-        
+
         Task DeleteAsync(T entity);
-        
+
     }
 }
