@@ -87,10 +87,10 @@ SKELETON
 ******************************************/
 
 body {
-    background-color: #f6f6f6;
+    /* background-color: #f6f6f6; */
     line-height: 1.6;
     font-size: 16px;
-    color: #a2a2a2;
+    /* color: #a2a2a2; */
 }
 
 body,
@@ -440,6 +440,14 @@ MEGA MENU
     position: relative;
 }
 
+.my-container {
+    margin-top: 35%;
+    text-align: left;
+    margin-bottom: 35%;
+    margin-left: 20%;
+    margin-right: 20%;
+}
+
 .yamm .dropdown.yamm-fw .dropdown-menu {}
 
 .yamm .dropdown {
@@ -499,6 +507,10 @@ MEGA MENU
 
 .header.affix .yamm .dropdown .dropdown-menu {
     margin-top: 15px !important;
+}
+
+.header.affix-top {
+    background-color: #00000055;
 }
 
 .yamm .dropdown .dropdown-menu .show-left {
