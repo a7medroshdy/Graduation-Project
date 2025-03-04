@@ -2,60 +2,151 @@
 
 @{
     ViewData["Title"] = "Register";
+    Layout = null; // Remove default layout to focus on the form
 }
 
-<div class="container mt-5">
-    <h2 class="mb-4">Register</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <style>
+        body {
+            background: #F5F5F5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            overflow-y: auto;
+            padding: 15px;
+        }
 
-    <form asp-action="SaveRegister" method="post" class="shadow p-4 rounded bg-light">
-        <div asp-validation-summary="All" class="text-danger"></div>
+        .register-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
 
-        <div class="form-group mb-3">
-            <label asp-for="FullName" class="form-label font-weight-bold"></label>
-            <input asp-for="FullName" class="form-control" />
-            <span asp-validation-for="FullName" class="text-danger"></span>
-        </div>
+            .register-container:hover {
+                transform: translateY(-3px);
+            }
 
-        <div class="form-group mb-3">
-            <label asp-for="Email" class="form-label font-weight-bold"></label>
-            <input asp-for="Email" class="form-control" />
-            <span asp-validation-for="Email" class="text-danger"></span>
-        </div>
+            .register-container h2 {
+                color: #163A70;
+                font-weight: 700;
+                margin-bottom: 10px;
+                font-size: 22px;
+            }
 
-        <div class="form-group mb-3">
-            <label asp-for="Password" class="form-label font-weight-bold"></label>
-            <input asp-for="Password" class="form-control" type="password" />
-            <span asp-validation-for="Password" class="text-danger"></span>
-        </div>
+            .register-container p {
+                color: #1C1C1C;
+                font-size: 14px;
+                margin-bottom: 15px;
+            }
 
-        <div class="form-group mb-3">
-            <label asp-for="ConfirmPassword" class="form-label font-weight-bold"></label>
-            <input asp-for="ConfirmPassword" class="form-control" type="password" />
-            <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
-        </div>
+        .form-label {
+            font-weight: 500;
+            color: #1C1C1C;
+            font-size: 14px;
+        }
 
-        <div class="form-group mb-3">
-            <label asp-for="PhoneNumber" class="form-label font-weight-bold"></label>
-            <input asp-for="PhoneNumber" class="form-control" />
-            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
-        </div>
+        .form-control {
+            border-radius: 6px;
+            border: 1px solid #E3EAF5;
+            padding: 8px;
+            background: #F8F9FA;
+            color: #1C1C1C;
+            font-size: 14px;
+        }
 
-        <!-- Dropdown for selecting a role -->
-        <div class="form-group mb-3">
-            <label asp-for="SelectedRole" class="form-label font-weight-bold"></label>
-            <select asp-for="SelectedRole" class="form-control" asp-items="@(new SelectList(Model.Roles, "Name", "Name"))">
-                <option value="">-- Select a Role --</option>
-            </select>
-            <span asp-validation-for="SelectedRole" class="text-danger"></span>
-        </div>
+        .btn-register {
+            background: #163A70;
+            border: none;
+            border-radius: 6px;
+            padding: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            width: 100%;
+            color: white;
+            transition: background 0.3s, transform 0.2s;
+        }
 
-        <div class="d-flex justify-content-between align-items-center">
-            <input type="submit" class="btn btn-success btn-lg px-2" value="Register" />
-            <a asp-action="Login" class="btn btn-secondary btn-lg">Login</a>
-        </div>
-    </form>
-</div>
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
 
-@section Scripts {
+        .text-danger {
+            display: block;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>Sign Up</h2>
+        <p class="text-muted">Create your account to get started.</p>
+
+        <form asp-action="SaveRegister" method="post">
+            @* <div asp-validation-summary="All" class="text-danger mb-2"></div> *@
+
+            <div class="form-group">
+                <label asp-for="FullName" class="form-label">Full Name</label>
+                <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password" class="form-label">Password</label>
+                <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword" class="form-label">Confirm Password</label>
+                <input asp-for="ConfirmPassword" class="form-control" type="password" placeholder="Confirm your password" />
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                <input asp-for="PhoneNumber" class="form-control" placeholder="Enter your phone number" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SelectedRole" class="form-label">Role</label>
+                <select asp-for="SelectedRole" class="form-control" asp-items="@(new SelectList(Model.Roles, "Name", "Name"))">
+                    <option value="">-- Select a Role --</option>
+                </select>
+                <span asp-validation-for="SelectedRole" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-register">Register</button>
+
+            <p class="mt-2">
+                Already have an account? <a asp-action="Login" class="secondary-link">Login here</a>
+            </p>
+        </form>
+    </div>
+
+    @section Scripts {
         <partial name="_ValidationScriptsPartial" />
-}
+    }
+</body>
+</html>
