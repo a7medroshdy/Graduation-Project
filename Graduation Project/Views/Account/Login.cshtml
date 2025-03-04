@@ -7,6 +7,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -33,20 +34,20 @@
             transition: transform 0.3s ease-in-out;
         }
 
-            .login-container:hover {
-                transform: translateY(-5px);
-            }
+        .login-container:hover {
+            transform: translateY(-5px);
+        }
 
-            .login-container h2 {
-                color: #163A70;
-                font-weight: 700;
-                margin-bottom: 10px;
-            }
+        .login-container h2 {
+            color: #163A70;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
 
-            .login-container p {
-                color: #1C1C1C;
-                font-size: 14px;
-            }
+        .login-container p {
+            color: #1C1C1C;
+            font-size: 14px;
+        }
 
         .form-label {
             font-weight: 500;
@@ -62,10 +63,10 @@
             font-size: 16px;
         }
 
-            .form-control:focus {
-                border-color: #4A90E2;
-                box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
-            }
+        .form-control:focus {
+            border-color: #4A90E2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+        }
 
         .btn-login {
             background: #163A70;
@@ -79,10 +80,10 @@
             transition: background 0.3s, transform 0.2s;
         }
 
-            .btn-login:hover {
-                background: #4A90E2;
-                transform: scale(1.03);
-            }
+        .btn-login:hover {
+            background: #4A90E2;
+            transform: scale(1.03);
+        }
 
         .secondary-link {
             text-decoration: none;
@@ -90,10 +91,10 @@
             font-size: 14px;
         }
 
-            .secondary-link:hover {
-                text-decoration: underline;
-                color: #FFB300;
-            }
+        .secondary-link:hover {
+            text-decoration: underline;
+            color: #FFB300;
+        }
 
         .remember-me {
             display: flex;
@@ -102,10 +103,10 @@
             font-size: 14px;
         }
 
-            .remember-me label {
-                font-weight: 500;
-                color: #1C1C1C;
-            }
+        .remember-me label {
+            font-weight: 500;
+            color: #1C1C1C;
+        }
 
         .form-group {
             margin-bottom: 24px;
@@ -113,6 +114,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="login-container">
         <h2>Sign In</h2>
@@ -123,13 +125,13 @@
 
             <div class="form-group">
                 <label asp-for="Email" class="form-label">Email</label>
-                <input asp-for="Email" class="form-control" placeholder="Enter your email"  />
+                <input asp-for="Email" class="form-control" placeholder="Enter your email" />
                 <span asp-validation-for="Email" class="text-danger"></span>
             </div>
 
             <div class="form-group">
                 <label asp-for="Password" class="form-label">Password</label>
-                <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password"  />
+                <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password" />
                 <span asp-validation-for="Password" class="text-danger"></span>
             </div>
 
@@ -154,4 +156,5 @@
         <partial name="_ValidationScriptsPartial" />
     }
 </body>
+
 </html>

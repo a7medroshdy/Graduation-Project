@@ -1,22 +1,36 @@
-﻿/* General Background */
+﻿:root {
+    --background-color: #F5F5F5;
+    --form-background: white;
+    --text-color: #1C1C1C;
+    --border-color: #E3EAF5;
+    --input-background: #F8F9FA;
+    --error-color: #dc3545; /* Bootstrap's text-danger color */
+    --primary-color: #163A70; 
+}
+
+/* General Background */
 body {
     background-color: #F8F9FA; /* Soft White Background */
     color: #1C1C1C; /* Dark Gray for Text */
 }
 
-/* Navbar */
-.navbar {
-    background-color: #163A70 !important; /* Deep Navy Blue */
-    border-bottom: 3px solid #4A90E2; /* Bright Blue Bottom Border */
+.affix-top, .affix {
+    background-color: #163A70D0 !important;
 }
 
-    .navbar a {
-        color: #FFFFFF !important; /* White text for contrast */
-    }
+/* Navbar */
+.navbar {
+    /* background-color: #163A70 !important; /* Deep Navy Blue */
+    border-bottom: 2px solid #4A90E2; /* Bright Blue Bottom Border */
+}
 
-        .navbar a:hover {
-            color: #FFB300 !important; /* Yellow on hover */
-        }
+.navbar a {
+    color: #FFFFFF !important; /* White text for contrast */
+}
+
+.navbar a:hover {
+    color: #FFB300 !important; /* Yellow on hover */
+}
 
 /* Buttons */
 .btn-primary {
@@ -25,10 +39,10 @@ body {
     color: #FFFFFF !important;
 }
 
-    .btn-primary:hover {
-        background-color: #163A70 !important; /* Dark Blue */
-        border-color: #163A70 !important;
-    }
+.btn-primary:hover {
+    background-color: var(--primary-color) !important; /* Dark Blue */
+    border-color: var(--primary-color) !important;
+}
 
 /* Secondary Buttons */
 .btn-secondary {
@@ -43,12 +57,12 @@ body {
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-    color: #163A70; /* Deep Blue for Headings */
+    color: var(--primary-color) !important; /* Deep Blue for Headings */
 }
 
 /* Sections */
 .section {
-    background-color: #E3EAF5; /* Soft Blue-Gray */
+    background-color: var(--border-color); /* Soft Blue-Gray */
     padding: 50px 0;
 }
 
@@ -57,9 +71,9 @@ a {
     color: #4A90E2;
 }
 
-    a:hover {
-        color: #FFB300;
-    }
+/* a:hover {
+    color: #FFB300 !important;
+} */
 
 /* Footer */
 .footer {
