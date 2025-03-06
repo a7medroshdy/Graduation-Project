@@ -1,0 +1,242 @@
+@model RecommendationViewModel
+
+<!doctype html>
+<!--[if IE 9]> <html class="no-js ie9 fixed-layout" lang="en"> <![endif]-->
+<!--[if gt IE 9]><!-->
+<html class="no-js " lang="en"> <!--<![endif]-->
+
+<head>
+
+    <!-- Basic -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Meta -->
+    <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!--[if lt IE 9]>
+        <script src="js/vendor/html5shiv.min.js"></script>
+        <script src="js/vendor/respond.min.js"></script>
+    <![endif]-->
+
+</head>
+
+<body>
+    <div class="block"></div>
+    <div id="wrapper">
+
+        <section class="section db p120">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="tagline-message page-title text-center">
+                            <h3>Get In Touch</h3>
+                            <ul class="breadcrumb">
+                                <li><a href="javascript:void(0)">Edulogy</a></li>
+                                <li class="active">Get in touch</li>
+                            </ul>
+                        </div>
+                    </div><!-- end col -->
+                </div><!-- end row -->
+            </div><!-- end container -->
+        </section><!-- end section -->
+
+        <section class="section gb nopadtop">
+            <div class="container">
+                <div class="boxed boxedp4">
+                    <div class="row">
+                        <div class="col-md-6 col-md-offset-3">
+                            <div class="section-title text-center">
+                                <h2>Choose Your Track Now!</h2>
+                                <p>Enter your skills down below, and get a tack recommendation based on your skills.</p>
+                            </div><!-- end title -->
+
+                            <div class="form-group">
+                                <div class="big-contact-form">
+                                    <input class="form-control"
+                                        placeholder="Enter your skills separated by a comma. &#10;e.g. Python, Analysis, Math..."></input>
+                                    <button onclick="recommend()" type="submit"
+                                        class="btn btn-primary">Recommend</button>
+                                </div>
+
+                                <div class="rec-result"></div>
+                            </div>
+                        </div><!-- end col -->
+                    </div><!-- end row -->
+
+                    <hr>
+
+                    <div id="map" class="wow slideInUp"></div>
+
+                    <div class="row contactv2 text-center">
+                        <div class="col-md-4">
+                            <div class="small-box">
+                                <i class="flaticon-email wow fadeIn"></i>
+                                <h4>Contact us today</h4>
+                                <small>Phone: +90 987 665 55 44</small>
+                                <small>Fax: +90 987 665 55 45</small>
+                                <p><a href="mail:to">info@yoursite.com</a></p>
+                            </div><!-- end small-box -->
+                        </div><!-- end col -->
+
+                        <div class="col-md-4">
+                            <div class="small-box">
+                                <i class="flaticon-map-with-position-marker wow fadeIn"></i>
+                                <h4>Visit Our Office</h4>
+                                <small>PO Box 16122 Collins Street West</small>
+                                <small>Victoria 8007 Australia</small>
+                                <p><a href="#">View on Google Map</a></p>
+                            </div><!-- end small-box -->
+                        </div><!-- end col -->
+
+                        <div class="col-md-4">
+                            <div class="small-box">
+                                <i class="flaticon-share wow fadeIn"></i>
+                                <h4>Be Social</h4>
+                                <small>Twitter: @@yourhandle</small>
+                                <small>Facebook: facebook.com/yourhandle</small>
+                                <p><a href="#">Email Newsletter</a></p>
+                            </div><!-- end small-box -->
+                        </div><!-- end col -->
+                    </div><!-- end contactv2 -->
+                </div><!-- end container -->
+            </div>
+        </section>
+
+        <footer class="section footer noover">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4">
+                        <div class="widget clearfix">
+                            <h3 class="widget-title">Subscribe Our Newsletter</h3>
+                            <div class="newsletter-widget">
+                                <p>You can opt out of our newsletters at any time.<br> See our <a href="#">privacy
+                                        policy</a>.</p>
+                                <form class="form-inline" role="search">
+                                    <div class="form-1">
+                                        <input type="text" class="form-control" placeholder="Enter email here..">
+                                        <button type="submit" class="btn btn-primary"><i
+                                                class="fa fa-paper-plane-o"></i></button>
+                                    </div>
+                                </form>
+                                <img src="~/images/payments.png" alt="" class="img-responsive">
+                            </div><!-- end newsletter -->
+                        </div><!-- end widget -->
+                    </div><!-- end col -->
+
+                    <div class="col-lg-3 col-md-3">
+                        <div class="widget clearfix">
+                            <h3 class="widget-title">Join us today</h3>
+                            <p>Would you like to earn your profits by joining our team? Join us without losing time.</p>
+                            <a href="#" class="readmore">Became a Teacher</a>
+                        </div><!-- end widget -->
+                    </div><!-- end col -->
+
+                    <div class="col-lg-3 col-md-3">
+                        <div class="widget clearfix">
+                            <h3 class="widget-title">Popular Tags</h3>
+                            <div class="tags-widget">
+                                <ul class="list-inline">
+                                    <li><a href="#">course</a></li>
+                                    <li><a href="#">web design</a></li>
+                                    <li><a href="#">development</a></li>
+                                    <li><a href="#">language</a></li>
+                                    <li><a href="#">teacher</a></li>
+                                    <li><a href="#">speaking</a></li>
+                                    <li><a href="#">material</a></li>
+                                    <li><a href="#">css3</a></li>
+                                    <li><a href="#">html</a></li>
+                                    <li><a href="#">learning</a></li>
+                                </ul>
+                            </div><!-- end list-widget -->
+                        </div><!-- end widget -->
+                    </div><!-- end col -->
+
+                    <div class="col-lg-2 col-md-2">
+                        <div class="widget clearfix">
+                            <h3 class="widget-title">Support</h3>
+                            <div class="list-widget">
+                                <ul>
+                                    <li><a href="#">Terms of Use</a></li>
+                                    <li><a href="#">Copyrights</a></li>
+                                    <li><a href="#">Create a Ticket</a></li>
+                                    <li><a href="#">Pricing & Plans</a></li>
+                                    <li><a href="#">Carrier</a></li>
+                                    <li><a href="#">Trademark</a></li>
+                                </ul>
+                            </div><!-- end list-widget -->
+                        </div><!-- end widget -->
+                    </div><!-- end col -->
+                </div><!-- end row -->
+            </div><!-- end container -->
+        </footer><!-- end footer -->
+
+        <div class="copyrights">
+            <div class="container">
+                <div class="clearfix">
+                    <div class="pull-left">
+                        <div class="cop-logo">
+                            <a href="#"><img src="~/images/logo.png" alt=""></a>
+                        </div>
+                    </div>
+
+                    <div class="pull-right">
+                        <div class="footer-links">
+                            <ul class="list-inline">
+                                <li>Design : <a href="https://html.design">HTML.Design</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div><!-- end container -->
+        </div><!-- end copy -->
+    </div><!-- end wrapper -->
+
+    <!-- jQuery Files -->
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/animate.js"></script>
+    <script src="~/js/custom.js"></script>
+    <!-- VIDEO BG PLUGINS -->
+    <script
+        src="https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyAkADq7R0xf6ami9YirAM1N-yl7hdnYBhM "></script>
+    <!-- MAP & CONTACT -->
+    <script src="~/js/map.js"></script>
+
+    <script>
+        async function recommend() {
+            const resultDiv = document.querySelector('.rec-result');
+            resultDiv.classList.add('rec-result-style');
+
+            try {
+                const apiUrl = 'https://randomuser.me/api/';
+                const response = await fetch(apiUrl);
+
+                if (!response.ok) {
+                    resultDiv.innerHTML = '<p>Failed to fetch recommendations. Please try again later.</p>';
+                    return;
+                }
+
+                const data = await response.json();
+
+                const user = data.results[0];
+                const userHtml = `
+                    <div class="user-card wow slideInUp">
+                        <img src="${user.picture.large}" alt="User Picture">
+                        <h3>${user.name.first} ${user.name.last}</h3>
+                        <p>Email: ${user.email}</p>
+                        <p>Location: ${user.location.city}, ${user.location.country}</p>
+                    </div>
+                `;
+
+                resultDiv.innerHTML = userHtml;
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                resultDiv.innerHTML = '<p>Failed to fetch recommendations. Please try again later.</p>';
+            }
+        }
+    </script>
+
+</body>
+
+</html>

@@ -5,7 +5,8 @@
     --border-color: #E3EAF5;
     --input-background: #F8F9FA;
     --error-color: #dc3545; /* Bootstrap's text-danger color */
-    --primary-color: #163A70; 
+    --primary-color: #163A70;
+    --secondary-color: #4A90E2;
 }
 
 /* General Background */
@@ -19,10 +20,10 @@ body {
 }
 
 /* Navbar */
-.navbar {
-    /* background-color: #163A70 !important; /* Deep Navy Blue */
-    border-bottom: 2px solid #4A90E2; /* Bright Blue Bottom Border */
-}
+/* .navbar {
+    background-color: #163A70 !important; /* Deep Navy Blue */
+    /* border-bottom: 2px solid #4A90E2; /* Bright Blue Bottom Border */
+/* } */
 
 .navbar a {
     color: #FFFFFF !important; /* White text for contrast */
@@ -88,3 +89,33 @@ a {
         .footer a:hover {
             color: #FFB300 !important;
         }
+
+hr {
+    border: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    margin: 30px 0;
+    border-radius: 2px;
+}
+
+.rec-result-style {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+.user-card {
+    text-align: center;
+}
+.user-card img {
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+.user-card h3 {
+    margin: 0;
+    font-size: 1.5em;
+}
+.user-card p {
+    margin: 5px 0;
+}

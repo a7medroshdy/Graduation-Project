@@ -11,8 +11,8 @@
     <meta name="author" content="">
 
     <!-- Site Icons -->
-    <link rel="shortcut icon" href="./images/favicon.ico" type="image/x-icon" />
-    <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
+    <link rel="shortcut icon" href="~/images/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="~/images/apple-touch-icon.png">
 
     <!-- Mobile Meta -->
     <meta name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -110,7 +110,7 @@
 
                             <li><a asp-controller="course" asp-action="showall">Courses</a></li>
                             <li><a asp-controller="track" asp-action="showall">Tracks</a></li>
-                            <li><a href="recommendation.cshtml">Choose Track</a></li>
+                            <li><a asp-controller="recommendation" asp-action="recommend">Choose Track</a></li>
 
                             <li><a href="page-contact.html">Contact</a></li>
                             <li class="iconitem"><a href="#" data-toggle="modal" data-target="#login-modal"><i

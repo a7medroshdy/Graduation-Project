@@ -7,11 +7,16 @@
     --error-color: #dc3545;
     /* Bootstrap's text-danger color */
     --primary-color: #163A70;
+    --secondary-color: #4A90E2;
 }
 
 /******************************************
 IMPORT
 ******************************************/
+
+.block {
+    margin: 150px;
+}
 
 @font-face {
     font-family: "Flaticon";
@@ -858,11 +863,10 @@ CONTACT
 
 .big-contact-form .form-control {
     margin-bottom: 10px;
-    border-radius: 0;
+    border-radius: 10px;
     border-color: #eaeaea;
     height: 45px;
     box-shadow: none;
-    color: #b9b9b9;
 }
 
 .big-contact-form textarea {
@@ -880,6 +884,10 @@ CONTACT
 
 .big-contact-form .form-control::-webkit-input-placeholder {
     color: #b9b9b9;
+}
+
+.big-contact-form {
+    text-align: center;
 }
 
 #map {
