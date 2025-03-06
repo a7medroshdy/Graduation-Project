@@ -14,7 +14,7 @@ namespace Graduation_Project.Models
         [Required]
         public string Skills { get; set; }
 
-        public string? Feedback { get; set; }
+        public int? Feedback { get; set; }
 
 
         // Foreign Key
