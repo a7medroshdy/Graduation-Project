@@ -1,13 +1,14 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using System.ComponentModel.DataAnnotations;
 
+
 namespace Graduation_Project.ViewModels
 {
     public class RegisterViewModel
     {
         public RegisterViewModel()
         {
-            Roles = new List<IdentityRole>(); 
+            Roles = new List<IdentityRole>();
         }
 
         [Required(ErrorMessage = "Full Name is required.")]
@@ -15,7 +16,7 @@ namespace Graduation_Project.ViewModels
         [RegularExpression(@"^[a-zA-Z\s]{3,30}$", ErrorMessage = "Full Name must contain only letters and be between 3 and 30 characters.")]
         public string FullName { get; set; }
 
-        
+
         [Required(ErrorMessage = "Email is required.")]
         [DataType(DataType.EmailAddress, ErrorMessage = "Invalid Email Address")]
         public string Email { get; set; }
@@ -32,7 +33,7 @@ namespace Graduation_Project.ViewModels
         [DataType(DataType.Password)]
         [Display(Name = "Confirm Password")]
         public string ConfirmPassword { get; set; }
-        
+
 
         [Required(ErrorMessage = "Phone Number is required.")]
         [Display(Name = "Phone Number")]
@@ -42,8 +43,8 @@ namespace Graduation_Project.ViewModels
 
 
         [Required(ErrorMessage = "Please select a role.")]
-        [Display(Name ="Role")]
-        public string  SelectedRole { get; set; }
-        public List<IdentityRole> Roles { get; set; } 
+        [Display(Name = "Role")]
+        public string SelectedRole { get; set; }
+        public List<IdentityRole> Roles { get; set; }
     }
 }

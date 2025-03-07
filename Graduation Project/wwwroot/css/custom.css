@@ -98,7 +98,7 @@ hr {
     border-radius: 2px;
 }
 
-.rec-result-style {
+.rec-result {
     margin-top: 20px;
     padding: 20px;
     border: 1px solid #ccc;
@@ -118,4 +118,38 @@ hr {
 }
 .user-card p {
     margin: 5px 0;
+}
+
+.feedback-container {
+    text-align: center;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.emoji-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.emoji {
+    font-size: 40px;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    filter: grayscale(100%); /* Make emojis gray by default */
+}
+
+.emoji:hover {
+    transform: scale(1.5); /* Enlarge on hover */
+    filter: grayscale(0%); /* Add color on hover */
+}
+
+input[type="radio"] {
+    display: none; /* Hide the radio buttons */
+}
+
+input[type="radio"]:checked + .emoji {
+    filter: grayscale(0%); /* Keep color when selected */
 }

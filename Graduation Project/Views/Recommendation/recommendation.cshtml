@@ -1,6 +1,6 @@
 @model RecommendationViewModel
 
-<!doctype html>
+<!DOCTYPE html>
 <!--[if IE 9]> <html class="no-js ie9 fixed-layout" lang="en"> <![endif]-->
 <!--[if gt IE 9]><!-->
 <html class="no-js " lang="en"> <!--<![endif]-->
@@ -48,25 +48,76 @@
                         <div class="col-md-6 col-md-offset-3">
                             <div class="section-title text-center">
                                 <h2>Choose Your Track Now!</h2>
-                                <p>Enter your skills down below, and get a tack recommendation based on your skills.</p>
+                                <p>Enter your skills down below, and get a track recommendation based on your skills.
+                                </p>
                             </div><!-- end title -->
 
-                            <div class="form-group">
-                                <div class="big-contact-form">
-                                    <input class="form-control"
+                            <form class="big-contact-form" asp-action="CreateRecommendation" method="post">
+                                <div class="form-group">
+                                    <span asp-validation-for="Skills" class="text-danger"></span>
+                                    <input asp-for="Skills" class="form-control"
                                         placeholder="Enter your skills separated by a comma. &#10;e.g. Python, Analysis, Math..."></input>
-                                    <button onclick="recommend()" type="submit"
-                                        class="btn btn-primary">Recommend</button>
                                 </div>
 
-                                <div class="rec-result"></div>
-                            </div>
+                                <button type="submit" class="btn btn-primary">Recommend</button>
+                            </form>
+
+                            @if (Model.FirstName != null)
+                            {
+                                <hr>
+                                <div class="user-card wow slideInUp rec-result">
+                                    <h3>@Model.FirstName</h3>
+
+                                    <div class="feedback-container">
+                                        @if (Model.FeedBack == null) {
+                                            <h2>We would like to get your feedback!</h2>
+                                            <p>How satisfied are you with this recommendation?</p>
+                                            <br>
+                                            <p>Let us know so we can continue improving the experience!</p>
+
+                                            <form asp-action="CreateFeedBack" method="post">
+                                                <div class="emoji-container">
+                                                    <input type="hidden" asp-for="ID" value="@Model.ID"/>
+                                                    <input type="hidden" asp-for="Track" value="@Model.Track"/>
+                                                    <input type="hidden" asp-for="FirstName" value="@Model.FirstName"/>
+                                                    <input type="hidden" asp-for="Skills" value="@Model.Skills"/>
+
+                                                    <label>
+                                                        <input type="radio" asp-for="FeedBack" value="1" />
+                                                        <div class="emoji">😠</div>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" asp-for="FeedBack" value="2" />
+                                                        <div class="emoji">😞</div>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" asp-for="FeedBack" value="3" />
+                                                        <div class="emoji">😐</div>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" asp-for="FeedBack" value="4" />
+                                                        <div class="emoji">😊</div>
+                                                    </label>
+                                                    <label>
+                                                        <input type="radio" asp-for="FeedBack" value="5" />
+                                                        <div class="emoji">😍</div>
+                                                    </label>
+                                                </div>
+
+                                                <button type="submit" class="btn btn-primary">Submit</button>
+                                            </form>
+                                        } else {
+                                            <h2>Thank You for your feedback! 🙂</h2>
+                                        }
+                                    </div>
+                                </div>
+                            }
                         </div><!-- end col -->
                     </div><!-- end row -->
 
                     <hr>
 
-                    <div id="map" class="wow slideInUp"></div>
+                    @* <div id="map" class="wow slideInUp"></div> *@
 
                     <div class="row contactv2 text-center">
                         <div class="col-md-4">
@@ -197,43 +248,35 @@
     <script src="~/js/bootstrap.min.js"></script>
     <script src="~/js/animate.js"></script>
     <script src="~/js/custom.js"></script>
+
     <!-- VIDEO BG PLUGINS -->
-    <script
-        src="https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyAkADq7R0xf6ami9YirAM1N-yl7hdnYBhM "></script>
+    @* <script
+        src="https://maps.googleapis.com/maps/api/js?libraries=places&key=AIzaSyAkADq7R0xf6ami9YirAM1N-yl7hdnYBhM "></script> *@
+
     <!-- MAP & CONTACT -->
-    <script src="~/js/map.js"></script>
+    @* <script src="~/js/map.js"></script> *@
 
     <script>
-        async function recommend() {
-            const resultDiv = document.querySelector('.rec-result');
-            resultDiv.classList.add('rec-result-style');
+        function submitFeedback() {
+            // Find the element with the class "feedback-container"
+            const feedbackContainer = document.querySelector(".feedback-container");
 
-            try {
-                const apiUrl = 'https://randomuser.me/api/';
-                const response = await fetch(apiUrl);
+            // Check if the element exists
+            if (feedbackContainer) {
+                // Clear all existing content
+                feedbackContainer.innerHTML = "";
 
-                if (!response.ok) {
-                    resultDiv.innerHTML = '<p>Failed to fetch recommendations. Please try again later.</p>';
-                    return;
-                }
+                // Create a new element for the message
+                const thankYouMessage = document.createElement("h2");
+                thankYouMessage.textContent = "Thank You for your feedback";
 
-                const data = await response.json();
+                // Append the message to the container
+                feedbackContainer.appendChild(thankYouMessage);
 
-                const user = data.results[0];
-                const userHtml = `
-                    <div class="user-card wow slideInUp">
-                        <img src="${user.picture.large}" alt="User Picture">
-                        <h3>${user.name.first} ${user.name.last}</h3>
-                        <p>Email: ${user.email}</p>
-                        <p>Location: ${user.location.city}, ${user.location.country}</p>
-                    </div>
-                `;
-
-                resultDiv.innerHTML = userHtml;
-            } catch (error) {
-                console.error('Error fetching data:', error);
-                resultDiv.innerHTML = '<p>Failed to fetch recommendations. Please try again later.</p>';
+                return;
             }
+
+            console.error("Element with class 'feedback-container' not found.");
         }
     </script>
 

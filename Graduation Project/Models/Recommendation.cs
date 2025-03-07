@@ -8,8 +8,8 @@ namespace Graduation_Project.Models
         [Key]
         public int ID { get; set; }
 
-        [Required]
-        public string TrackName { get; set; }
+        [ForeignKey("Track")]
+        public int TrackID { get; set; }
 
         [Required]
         public string Skills { get; set; }
@@ -23,6 +23,7 @@ namespace Graduation_Project.Models
 
 
         // Navigation Property
+        public Track Track { get; set; }
         public ApplicationUser Student { get; set; }
     }
 }

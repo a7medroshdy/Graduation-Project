@@ -389,13 +389,14 @@ namespace Graduation_Project.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("TrackName")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("TrackID")
+                        .HasColumnType("int");
 
                     b.HasKey("ID");
 
                     b.HasIndex("StudentID");
+
+                    b.HasIndex("TrackID");
 
                     b.ToTable("Recommendations");
                 });
@@ -704,7 +705,15 @@ namespace Graduation_Project.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Graduation_Project.Models.Track", "Track")
+                        .WithMany()
+                        .HasForeignKey("TrackID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Student");
+
+                    b.Navigation("Track");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
