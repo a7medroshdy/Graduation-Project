@@ -14,15 +14,11 @@ namespace Graduation_Project.Models
         [Required]
         public DateTime AttemptDate { get; set; }
 
-
-        // Foreign Keys
-
         [ForeignKey("ApplicationUser")]
         public string StudentID { get; set; }
 
         [ForeignKey("Quiz")]
         public int QuizID { get; set; }
-
 
         // Navigation Properties
         public Quiz Quiz { get; set; }

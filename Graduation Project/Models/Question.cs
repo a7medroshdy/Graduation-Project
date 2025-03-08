@@ -21,7 +21,6 @@ namespace Graduation_Project.Models
         [ForeignKey("Quiz")]
         public int QuizID { get; set; }
 
-
         // Navigation Property
         public Quiz Quiz { get; set; }
     }

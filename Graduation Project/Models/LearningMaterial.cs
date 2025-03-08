@@ -18,10 +18,7 @@ namespace Graduation_Project.Models
         [Required]
         public string Url { get; set; }
 
-       
-
         // Navigation Properties
-        
         public ICollection<CourseMaterial> CourseMaterials { get; set; } = new List<CourseMaterial>();
         public ICollection<CompletedMaterial> CompletedMaterials { get; set; } = new List<CompletedMaterial>();
     }

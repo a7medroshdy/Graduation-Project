@@ -10,9 +10,7 @@ namespace Graduation_Project.Models
         [Required]
         public string Name { get; set; }
 
-
         // Navigation Property
         public ICollection<CourseTrack> CourseTracks { get; set; } = new List<CourseTrack>();
-        
     }
 }
