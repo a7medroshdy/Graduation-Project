@@ -1,10 +1,10 @@
 import joblib
 
 # Load the saved model
-model = joblib.load("C:\\Users\\DELL\\Desktop\\PYthon_TESts\\random_forest\\random_forest_model(m3).joblib")
+model = joblib.load("./random_forest_model(m3).joblib")
 
 # Load the vectorizer used during training (if saved separately, else you need to redefine it)
-vectorizer = joblib.load("C:\\Users\\DELL\\Desktop\\PYthon_TESts\\random_forest\\vectorizer.joblib")
+vectorizer = joblib.load("./vectorizer.joblib")
 
 # Function to interact with the model
 def predict_career(skill_input):
