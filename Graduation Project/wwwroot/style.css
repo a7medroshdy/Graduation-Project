@@ -314,7 +314,7 @@ HEADER
 }
 
 .navbar-brand img {
-    margin: 0 !important;
+    margin: 12px ;
 }
 
 .social a {
@@ -443,7 +443,7 @@ MEGA MENU
 .yamm .collapse,
 .yamm .dropup,
 .yamm .dropdown {
-    position: static;
+    /*position: static;*/
 }
 
 .yamm .dropdown.yamm-fw {
@@ -460,6 +460,7 @@ MEGA MENU
     margin-bottom: 35%;
     margin-left: 20%;
     margin-right: 20%;
+    /*font-size: 20px;*/
 }
 
 /* .yamm .dropdown.yamm-fw .dropdown-menu {} */

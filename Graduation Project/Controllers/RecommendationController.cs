@@ -29,7 +29,7 @@ namespace Graduation_Project.Controllers
         public IActionResult Recommend()
         {
             RecommendationViewModel obj = new RecommendationViewModel();
-            return View("Recommendation", obj);
+            return View("Recommendation",obj);
         }
 
         [HttpPost]

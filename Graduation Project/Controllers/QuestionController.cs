@@ -60,7 +60,7 @@ namespace Graduation_Project.Controllers
             };
             ViewBag.CourseName = CourseName;
 
-            Quiz quiz = await quizRepo.GetByName(QuizName);
+            Quiz quiz = await quizRepo.GetByNameAsync(QuizName);
             ViewBag.QuizID = quiz.ID;
             return View("Add", model);
         }
@@ -108,7 +108,7 @@ namespace Graduation_Project.Controllers
             ViewBag.QuestionId = QuestionId;
             ViewBag.CourseName = CourseName;
 
-            Quiz quiz = await quizRepo.GetByName(QuizName);
+            Quiz quiz = await quizRepo.GetByNameAsync(QuizName);
             ViewBag.QuizID = quiz.ID;
             return View("Edit", model);
         }

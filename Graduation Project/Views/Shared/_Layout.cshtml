@@ -40,54 +40,7 @@
     <!-- END LOADER -->
 
     <div id="wrapper">
-        <!-- BEGIN # MODAL LOGIN -->
-        <div class="modal fade" id="login-modal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <!-- Begin # DIV Form -->
-                    <div id="div-forms">
-                        <form id="login-form">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span class="flaticon-add" aria-hidden="true"></span>
-                            </button>
-                            <div class="modal-body">
-                                <input class="form-control" type="text" placeholder="What you are looking for?"
-                                    required>
-                            </div>
-                        </form><!-- End # Login Form -->
-                    </div><!-- End # DIV Form -->
-                </div>
-            </div>
-        </div>
-        <!-- END # MODAL LOGIN -->
-
         <header class="header affix">
-            <div class="topbar clearfix">
-                <div class="container">
-                    <div class="row-fluid">
-                        <div class="col-md-6 col-sm-6 text-left">
-                            <p>
-                                <strong><i class="fa fa-phone"></i></strong> +90 543 123 45 67 &nbsp;&nbsp;
-                                <strong><i class="fa fa-envelope"></i></strong> <a href="mailto:#">info@yoursite.com</a>
-                            </p>
-                        </div><!-- end left -->
-                        <div class="col-md-6 col-sm-6 hidden-xs text-right">
-                            <div class="social">
-                                <a class="facebook" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Facebook"><i class="fa fa-facebook"></i></a>
-                                <a class="twitter" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Twitter"><i class="fa fa-twitter"></i></a>
-                                <a class="google" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Google Plus"><i class="fa fa-google-plus"></i></a>
-                                <a class="linkedin" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Linkedin"><i class="fa fa-linkedin"></i></a>
-                                <a class="pinterest" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Pinterest"><i class="fa fa-pinterest"></i></a>
-                            </div><!-- end social -->
-                        </div><!-- end left -->
-                    </div><!-- end row -->
-                </div><!-- end container -->
-            </div><!-- end topbar -->
 
             <div class="container">
                 <nav class="navbar navbar-default yamm">
@@ -105,18 +58,26 @@
                     </div>
 
                     <div id="navbar" class="navbar-collapse collapse" style="padding: 10px;">
-                        <ul class="nav navbar-nav navbar-right">
-                            <li><a href="~/">Home</a></li>
+                        <ul class="nav navbar-nav  navbar-center">
+                            <li><a href="~/#">Home</a></li>
 
-                            <li><a asp-controller="course" asp-action="showall">Courses</a></li>
-                            <li><a asp-controller="track" asp-action="showall">Tracks</a></li>
-                            <li><a asp-controller="recommendation" asp-action="recommend">Choose Track</a></li>
+                            <li><a href="~/#tracks">Tracks</a></li>
+                            <li><a href="~/#courses">Courses</a></li>
+                            @if(User.IsInRole("Instructor"))
+                            {
+                                <li><a asp-controller="Dashboard" asp-action="Instructor">Dashboard</a></li>
+                            }
+                            else
+                            {
+                                <li><a asp-controller="Dashboard" asp-action="Student">Dashboard</a></li>
+                            }
+                            @* <li><a asp-controller="recommendation" asp-action="recommend">Choose Track</a></li> *@
 
                             <li><a href="page-contact.html">Contact</a></li>
-                            <li class="iconitem"><a href="#" data-toggle="modal" data-target="#login-modal"><i
-                                        class="fa fa-search"></i></a></li>
-                            <li class="iconitem"><a class="shopicon" href="shop-cart.html"><i
-                                        class="fa fa-shopping-basket"></i> &nbsp;(0)</a></li>
+                            
+
+                        </ul>
+                        <ul class="nav navbar-nav navbar-right" >
 
                             @if (User.Identity.IsAuthenticated)
                             {
@@ -139,27 +100,6 @@
                     </div>
                 </nav><!-- end navbar -->
             </div><!-- end container -->
-
-            @* <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-                <div class="container-fluid">
-                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Educational_Platform</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home"
-                                    asp-action="Privacy">Privacy</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </nav> *@
         </header>
 
         <div>
@@ -190,7 +130,6 @@
         <script src="~/js/animate.js"></script>
         <script src="~/js/custom.js"></script>
         <!-- VIDEO BG PLUGINS -->
-        <script src="~/js/videobg.js"></script>
 
         <!-- Validation Scripts -->
         <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>

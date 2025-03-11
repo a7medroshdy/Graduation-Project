@@ -113,7 +113,7 @@ namespace Graduation_Project.Controllers
                     return View("Edit", model);
                 }
 
-                Quiz quizExist = await repo.GetByName(model.Title);
+                Quiz quizExist = await repo.GetByNameAsync(model.Title);
 
                 if (quizExist != null && quizExist.ID != ID)
                 {

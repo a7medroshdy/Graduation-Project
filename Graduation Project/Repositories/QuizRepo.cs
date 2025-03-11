@@ -16,10 +16,10 @@ namespace Graduation_Project.Repositories
             this.courseRepo = courseRepo;
         }
 
-        public async Task<Quiz?> GetByName(string Title)
-        {
-            return await context.Quizzes.FirstOrDefaultAsync(q => q.Title == Title);
-        }
+        //public async Task<Quiz?> GetByNameAsync(string Title)
+        //{
+        //    return await context.Quizzes.FirstOrDefaultAsync(q => q.Title == Title);
+        //}
 
         public async Task<List<Quiz>> GetByCourseName(string CourseName)
         {

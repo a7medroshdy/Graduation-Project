@@ -153,3 +153,22 @@ input[type="radio"] {
 input[type="radio"]:checked + .emoji {
     filter: grayscale(0%); /* Keep color when selected */
 }
+
+
+
+
+.navbar-nav {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    font-size:17px;
+    font-weight : bold
+}
+
+.navbar-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+}
