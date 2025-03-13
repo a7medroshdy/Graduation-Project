@@ -1089,6 +1089,7 @@ SECTIONS
 }
 
 .home-message {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     display: table-cell;
     height: 100%;
     vertical-align: middle;
@@ -1096,16 +1097,16 @@ SECTIONS
 
 .home-message p {
     font-size: 54px;
-    color: #ffffff;
+    color: var(--background-color);
     padding: 0;
     margin: 0;
     font-weight: 700;
 }
 
 .home-message small {
-    font-size: 16px;
-    font-family: 'Droid Serif', sans-serif;
-    font-style: italic;
+    color: var(--background-color);
+    font-size: 15px;
+    font-family: sans-serif;
     display: block;
     padding: 20px 0 35px;
     margin: 0;
@@ -1266,7 +1267,7 @@ COURSE MODULES
     right: 0;
     opacity: 0;
     top: 0;
-    background-color: rgba(1, 186, 207, 0.8);
+    background-color: var(--secondary-color);
     -webkit-transition: visibility 0.35s ease-in-out, opacity 0.35s ease-in-out, top 0.35s ease-in-out, bottom 0.35s ease-in-out, left 0.35s ease-in-out, right 0.35s ease-in-out;
     -moz-transition: visibility 0.35s ease-in-out, opacity 0.35s ease-in-out, top 0.35s ease-in-out, bottom 0.35s ease-in-out, left 0.35s ease-in-out, right 0.35s ease-in-out;
     -o-transition: visibility 0.35s ease-in-out, opacity 0.35s ease-in-out, top 0.35s ease-in-out, bottom 0.35s ease-in-out, left 0.35s ease-in-out, right 0.35s ease-in-out;
@@ -2179,8 +2180,8 @@ mark,
 .image-wrap:before,
 .image-wrap:after,
 .btn-primary {
-    border-color: #01bacf;
-    background-color: #01bacf;
+    border-color: var(--secondary-color);
+    background-color: var(--secondary-color);
     box-shadow: inset 0 0 0 0 #00a8bd;
     -webkit-transition: all ease 0.5s;
     -moz-transition: all ease 0.5s;

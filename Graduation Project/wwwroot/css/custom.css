@@ -9,6 +9,10 @@
     --secondary-color: #4A90E2;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 /* General Background */
 body {
     background-color: #F8F9FA; /* Soft White Background */
@@ -16,7 +20,7 @@ body {
 }
 
 .affix-top, .affix {
-    background-color: #163A70D0 !important;
+    background-color: #163A70A0 !important;
 }
 
 /* Navbar */
@@ -35,14 +39,19 @@ body {
 
 /* Buttons */
 .btn-primary {
-    background-color: #4A90E2 !important; /* Bright Blue */
-    border-color: #4A90E2 !important;
-    color: #FFFFFF !important;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    transition: background 0.3s, transform 0.2s;
 }
 
 .btn-primary:hover {
-    background-color: var(--primary-color) !important; /* Dark Blue */
-    border-color: var(--primary-color) !important;
+    background: #4A90E2;
+    transform: scale(1.03);
 }
 
 /* Secondary Buttons */
@@ -52,9 +61,13 @@ body {
     color: #1C1C1C !important;
 }
 
-    .btn-secondary:hover {
-        background-color: #D99100 !important; /* Darker Yellow */
-    }
+.btn-secondary:hover {
+    background-color: #D99100 !important; /* Darker Yellow */
+}
+
+.owl-next .owl-prev:hover {
+    background-color: var(--secondary-color) !important;
+}
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
@@ -69,7 +82,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Links */
 a {
-    color: #4A90E2;
+    color: var(--background-color);
 }
 
 /* a:hover {
@@ -82,13 +95,13 @@ a {
     color: #F5F5F5 !important;
 }
 
-    .footer a {
-        color: #4A90E2 !important;
-    }
+.footer a {
+    color: var(--background-color) !important;
+}
 
-        .footer a:hover {
-            color: #FFB300 !important;
-        }
+.footer a:hover {
+    color: #FFB300 !important;
+}
 
 hr {
     border: 0;

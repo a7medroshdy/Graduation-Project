@@ -33,6 +33,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> CreateRecommendation(RecommendationViewModel obj)
         {
             try
@@ -73,6 +74,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         public async Task<IActionResult> CreateFeedBack(RecommendationViewModel obj)
         {
             // Recommendation rec = await _recRepo.GetByIdAsync(obj.ID);
