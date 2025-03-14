@@ -97,16 +97,10 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                var trackExist = await _trackRepo.GetByNameAsync(viewModel.Name);
-
-                if (trackExist != null && trackExist.ID != viewModel.ID)
-                {
-                    ModelState.AddModelError("Name", "A track with this name already exists.");
-                    return View("Edit", viewModel);
-                }
-
                 var track = await _trackRepo.GetByIdAsync(viewModel.ID);
                 track.Name = viewModel.Name;
+                track.ImageURL = viewModel.ImageURL;
+                track.Description = viewModel.Description;
                 await _trackRepo.UpdateAsync(track);
                 return RedirectToAction("ShowAll");
             }

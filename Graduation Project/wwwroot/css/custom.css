@@ -66,7 +66,7 @@ body {
 }
 
 .btn-primary:hover {
-    background: #4A90E2;
+    background: var(--secondary-color);
     transform: scale(1.03);
 }
 
@@ -190,7 +190,10 @@ input[type="radio"]:checked + .emoji {
     filter: grayscale(0%); /* Keep color when selected */
 }
 
-
+.small-desc {
+    color: #666;
+    opacity: 0.8;
+}
 
 
 .navbar-nav {
@@ -211,4 +214,22 @@ input[type="radio"]:checked + .emoji {
 
 .list-inline a {
     margin: 5px;
+}
+
+.image-container {
+    cursor: pointer;
+    display: inline-block;
+    overflow: hidden; /* Ensures the image doesn't overflow its container */
+    transition: transform 0.3s ease; /* Smooth transition */
+}
+
+.image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.3s ease; /* Smooth transition */
+}
+
+.image-container:hover img {
+    transform: scale(1.1); /* Slightly enlarge the image */
 }

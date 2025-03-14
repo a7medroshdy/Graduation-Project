@@ -1208,7 +1208,7 @@ COURSE MODULES
 }
 
 .course-details {
-    padding: 3rem 2rem;
+    padding: 0rem 1.5rem;
 }
 
 .course-details h4 {
@@ -2144,7 +2144,6 @@ blockquote:after,
 .stat-count h3,
 .blog-desc h4:hover a,
 .post-meta li:after,
-.course-box small,
 .course-details h4:hover a,
 .course-footer i,
 a:hover,

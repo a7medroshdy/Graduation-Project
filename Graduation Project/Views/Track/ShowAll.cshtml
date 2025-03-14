@@ -37,18 +37,13 @@
 
                 <div class="row blog-grid shop-grid owl-theme owl-theme-01">
                     @foreach (var track in Model) {
-                        <div class="col-md-3 course-box">
-                            <div class="image-wrap entry">
+                        <div class="course-box" style="width: 273.75px; margin: 15px">
+                            <div class="image-wrap entry image-container">
                                 <img src="~/images/@track.ImageURL" alt="" class="img-responsive">
-                                <div class="magnifier">
-                                    <a asp-action="courses" title=""><i class="flaticon-add"></i></a>
-                                </div>
                             </div><!-- end image-wrap -->
                             <div class="course-details">
-                                <h4>
-                                    <p>@track.Name</p>
-                                </h4>
-                                <p>@track.Description</p>
+                                <h2>@track.Name</h2>
+                                <small class="small-desc">@track.Description</small>
                             </div><!-- end details -->
 
                             <div class="course-footer clearfix">
