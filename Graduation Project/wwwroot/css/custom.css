@@ -7,6 +7,7 @@
     --error-color: #dc3545; /* Bootstrap's text-danger color */
     --primary-color: #163A70;
     --secondary-color: #4A90E2;
+    --yellow: #FFB300;
 }
 
 html {
@@ -49,21 +50,43 @@ body {
     transition: background 0.3s, transform 0.2s;
 }
 
+.btn-danger {
+    background: var(--error-color);
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-danger:hover {
+    transform: scale(1.03);
+}
+
 .btn-primary:hover {
     background: #4A90E2;
     transform: scale(1.03);
 }
 
-/* Secondary Buttons */
-.btn-secondary {
-    background-color: #FFB300 !important; /* Warm Yellow */
-    border-color: #FFB300 !important;
-    color: #1C1C1C !important;
-}
-
 .btn-secondary:hover {
     background-color: #D99100 !important; /* Darker Yellow */
+    transform: scale(1.03);
 }
+
+/* Secondary Buttons */
+.btn-secondary {
+    background: var(--yellow);
+    border: none;
+    border-radius: 8px;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    transition: background 0.3s, transform 0.2s;
+}
+
 
 .owl-next .owl-prev:hover {
     background-color: var(--secondary-color) !important;
@@ -184,4 +207,8 @@ input[type="radio"]:checked + .emoji {
     transform: translateX(-50%);
     display: flex;
     justify-content: center;
+}
+
+.list-inline a {
+    margin: 5px;
 }

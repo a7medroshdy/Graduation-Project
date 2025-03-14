@@ -4,22 +4,45 @@ using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 namespace Graduation_Project.Controllers
 {
     public class TrackController : Controller
     {
-
         private readonly ITrackRepo _trackRepo;
+        private readonly IEnrollmentRepo _enRepo;
 
-        public TrackController(ITrackRepo trackRepo)
+        public TrackController(ITrackRepo trackRepo, IEnrollmentRepo enRepo)
         {
             _trackRepo = trackRepo;
+            _enRepo = enRepo;
         }
 
         public async Task<IActionResult> ShowAll()
         {
-            return View("ShowAll", await _trackRepo.GetAllWithCoursesAsync());
+            List<TrackViewModel> obj = new List<TrackViewModel>();
+            foreach (var track in await _trackRepo.GetAllWithCoursesAsync())
+            {
+                int sCount = 0;
+                foreach (var course in track.Courses)
+                {
+                    sCount += (await _enRepo.GetByCourseIDAsync(course.ID)).Count();
+                }
+
+                obj.Add(new TrackViewModel
+                {
+                    ID = track.ID,
+                    Name = track.Name,
+                    Description = track.Description,
+                    ImageURL = track.ImageURL,
+                    StudentCount = sCount,
+                    CourseCount = track.Courses.Count()
+                }
+                );
+            }
+
+            return View("ShowAll", obj);
         }
 
         public IActionResult Add()
@@ -44,6 +67,8 @@ namespace Graduation_Project.Controllers
                 Track newTrack = new Track()
                 {
                     Name = viewModel.Name,
+                    Description = viewModel.Description,
+                    ImageURL = viewModel.ImageURL
                 };
 
                 await _trackRepo.CreateAsync(newTrack);
@@ -60,6 +85,8 @@ namespace Graduation_Project.Controllers
             {
                 ID = track.ID,
                 Name = track.Name,
+                Description = track.Description,
+                ImageURL = track.ImageURL
             };
 
             return View("Edit", viewModel);
@@ -90,7 +117,6 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Delete(int Id)
         {
             var track = await _trackRepo.GetByIdWithCoursesAsync(Id);
-
             return View("Delete", track);
         }
 
@@ -100,6 +126,12 @@ namespace Graduation_Project.Controllers
             var track = await _trackRepo.GetByIdAsync(ID);
             await _trackRepo.DeleteAsync(track);
             return RedirectToAction("ShowAll");
+        }
+
+        public async Task<IActionResult> Courses(int ID)
+        {
+            List<Course> courses = await _trackRepo.GetCoursesAsync(ID);
+            return View("ShowByTrackID", courses);
         }
     }
 }

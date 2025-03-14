@@ -103,7 +103,7 @@ namespace Graduation_Project.Controllers
                 Description = course.Description,
                 DifficultyLevel = course.DifficultyLevel,
                 AvailableTracks = await _trackRepo.GetAllAsync(),
-                SelectedTrackIds = course.CourseTracks?.Select(ct => ct.TrackID).ToList() ?? new List<int>()
+                SelectedTrackIds = course.Tracks?.Select(t => t.ID).ToList() ?? new List<int>()
             };
 
             return View("Edit", viewModel);

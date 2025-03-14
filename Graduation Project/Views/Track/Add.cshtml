@@ -1,30 +1,36 @@
 ﻿@model TrackViewModel
 
 @{
-    ViewData["Title"] = "Add New Track";
+    ViewData["Title"] = "Add Track";
+    Layout = "~/Views/Shared/_Layout_form.cshtml";
 }
 
-<h1>Add New Track</h1>
+<div class="login-container">
+    <h2>Add new track</h2>
+    <p class="text-muted">Please fill out the form.</p>
+    <form asp-action="SaveAdd" method="post">
+        <div class="form-group">
+            <label asp-for="Name" class="control-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
 
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="SaveAdd" method="post">
-            <div class="form-group">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
-            </div>
+        <div class="form-group">
+            <label asp-for="Description" class="control-label"></label>
+            <input asp-for="Description" class="form-control" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
 
-            <div class="form-group">
-                <input type="submit" value="Add" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+        <div class="form-group">
+            <label asp-for="ImageURL" class="control-label"></label>
+            <input asp-for="ImageURL" class="form-control" />
+            <span asp-validation-for="ImageURL" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-login">Add</button>
+
+        <p class="mt-3">
+            <a asp-action="showall" class="secondary-link">Cancel</a>
+        </p>
+    </form>
 </div>
-
-<a asp-action="ShowAll">Cancel</a>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}

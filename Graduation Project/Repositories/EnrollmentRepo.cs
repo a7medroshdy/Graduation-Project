@@ -1,6 +1,7 @@
 ﻿using Graduation_Project.Data;
 using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Graduation_Project.Repositories
 {
@@ -25,6 +26,10 @@ namespace Graduation_Project.Repositories
         public bool IsStudentEnrolledInCourse(int ID, string StudentID)
         {
             return _context.Enrollments.Any(e => e.ID == ID && e.StudentID == StudentID);
+        }
+
+        public async Task<List<Enrollment>> GetByCourseIDAsync(int ID) {
+            return await _context.Enrollments.Where(e => e.CourseID == ID).ToListAsync();
         }
     }
 }

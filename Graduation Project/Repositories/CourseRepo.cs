@@ -12,14 +12,14 @@ namespace Graduation_Project.Repositories
         public async Task<Course> GetByIdWithTracksAsync(int id)
         {
             return await _context.Courses
-                .Include(c => c.CourseTracks) 
+                .Include(c => c.Tracks)
                 .FirstOrDefaultAsync(c => c.ID == id);
         }
 
         public async Task<ICollection<Course>> GetByTrackIdAsync(int TrackID)
         {
             return await _context.Courses
-                        .Where(c => c.CourseTracks.Any(ct => ct.TrackID == TrackID))
+                        .Where(c => c.Tracks.Any(t => t.ID == TrackID))
                         .ToListAsync();
         }
 

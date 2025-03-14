@@ -25,7 +25,7 @@ namespace Graduation_Project.Models
         public ICollection<Quiz> Quizzes { get; set; } = new List<Quiz>();
         public ICollection<Project> Projects { get; set; } = new List<Project>();
         public ICollection<Enrollment> Enrollments { get; set; } = new List<Enrollment>();
-        public ICollection<CourseTrack> CourseTracks { get; set; } = new List<CourseTrack>();
-        public ICollection<CourseMaterial> CourseMaterials { get; set; } = new List<CourseMaterial>();
+        public ICollection<Track> Tracks { get; set; } = new List<Track>();
+        public ICollection<LearningMaterial> Materials { get; set; } = new List<LearningMaterial>();
     }
 }
