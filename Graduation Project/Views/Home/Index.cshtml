@@ -5,6 +5,7 @@
 <!--<![endif]-->
 
 <body>
+
     <section id="home" class="video-section js-height-full">
         @* <div class="overlay"></div> *@
         <div class="home-text-wrapper relative container">
@@ -28,13 +29,147 @@
 
             </div>
         </div>
+
         <div class="slider-bottom">
             <span>Explore <i class="fa fa-angle-down"></i></span>
         </div>
+
         <div style="z-index: -1; position: absolute; inset: 0px; overflow: hidden;">
             <img width="1920" height="1200" style="filter: blur(5px)" src="~/images/img1.jpg" alt="a" />
         </div>
+
     </section>
+
+
+
+    <section class="section" id="tracks" style="box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08); padding: 60px 0; margin-bottom: 40px; background-color: #ffffff; border-radius: 12px;">
+        <div class="container">
+            <header class="section-header text-center mb-5">
+                <h2 class="section-title">🚀 Discover Your Learning Path</h2>
+                <p class="section-description">Whether you're just starting out or looking to specialize, we’ll help you find the perfect track.</p>
+            </header>
+
+            <div class="row track-grid">
+                <div class="track-layout">
+
+                    <div class="track-item recommendation">
+                        <div class="track-content">
+                            <div>
+                                <h3>🤔 Not sure which learning track suits you best?</h3>
+                                <p class="track-description">
+                                    Just describe your skills and interests, and our smart recommendation system will guide you to the most suitable path. It's a simple way to get started with confidence and clarity.<br><br>
+                                    <strong>Find your perfect learning path based on your interests and skills.</strong>
+                                </p>
+                            </div>
+                            <div class="btn-wrapper">
+                                <a asp-action="recommend" asp-controller="recommendation" class="btn btn-primary">Discover My Track</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vertical-divider"></div>
+
+                    <div class="track-item all-tracks">
+                        <div class="track-content">
+                            <div>
+                                <h3>🧭 Explore Courses in Your Track</h3>
+                                <p class="track-description">
+                                    Dive into courses in your chosen field.<br><br>
+                                    <strong>Explore courses and start learning.</strong>
+                                </p>
+                                <ul class="track-list">
+                                    <li>👨‍💻 <strong>Web Development</strong> – Build modern websites.</li>
+                                    <li>🎨 <strong>Graphic Design</strong> – Create stunning visuals.</li>
+                                    <li>📊 <strong>Data Science</strong> – Analyze data insights.</li>
+                                    <li>💼 <strong>Cybersecurity</strong> – Protect digital systems.</li>
+                                    <li>📱 <strong>UI/UX Design</strong> – Design user-friendly apps.</li>
+                                </ul>
+                            </div>
+                            <div class="btn-wrapper">
+                                <a asp-action="showall" asp-controller="track" class="btn btn-primary">View All Tracks</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="courses" style="box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08); padding: 60px 0; background-color: #ffffff; border-radius: 12px;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <header class="section-header text-center mb-5" style="margin-bottom: 40px;">
+                <h2 class="section-title" style="font-size: 2.8rem; font-weight: 700; color: #333;">📚 Explore Our Courses</h2>
+                <p class="section-description" style="font-size: 1.7rem; color: #666; line-height: 1.8;">Dive into our comprehensive courses and start your learning journey.</p>
+            </header>
+
+            <div class="row course-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+
+                <div class="course-item" style="flex: 1; min-width: 300px; display: flex; flex-direction: column;">
+                    <div class="course-content shadow rounded" style="padding: 30px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); background-color: #ffffff; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="font-size: 2rem; font-weight: 600; color: #333; margin-bottom: 20px;">Web Development Fundamentals</h3>
+                            <p class="course-description" style="margin-top: 10px; line-height: 1.7; color: #555;">
+                                Learn the basics of HTML, CSS, and JavaScript to build interactive websites.
+                            </p>
+                            <ul class="course-details" style="list-style: none; padding-left: 0; line-height: 1.7; color: #555; margin-top: 20px;">
+                                <li style="margin-bottom: 10px;">📅 Duration: 8 weeks</li>
+                                <li style="margin-bottom: 10px;">🎓 Level: Beginner</li>
+                                <li style="margin-bottom: 10px;">🛠️ Tools: VS Code, Chrome</li>
+                            </ul>
+                        </div>
+                        <div class="btn-wrapper" style="text-align: center;">
+                            <a href="/course/web-dev" class="btn btn-primary" style="background-color: #FFB300; color: white; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none;">View Course</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-item" style="flex: 1; min-width: 300px; display: flex; flex-direction: column;">
+                    <div class="course-content shadow rounded" style="padding: 30px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); background-color: #ffffff; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="font-size: 2rem; font-weight: 600; color: #333; margin-bottom: 20px;">Advanced Graphic Design</h3>
+                            <p class="course-description" style="margin-top: 10px; line-height: 1.7; color: #555;">
+                                Master advanced techniques in Photoshop, Illustrator, and Figma.
+                            </p>
+                            <ul class="course-details" style="list-style: none; padding-left: 0; line-height: 1.7; color: #555; margin-top: 20px;">
+                                <li style="margin-bottom: 10px;">📅 Duration: 10 weeks</li>
+                                <li style="margin-bottom: 10px;">🎓 Level: Intermediate</li>
+                                <li style="margin-bottom: 10px;">🛠️ Tools: Adobe Suite, Figma</li>
+                            </ul>
+                        </div>
+                        <div class="btn-wrapper" style="text-align: center;">
+                            <a href="/course/graphic-design" class="btn btn-primary" style="background-color: #FFB300; color: white; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none;">View Course</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="course-item" style="flex: 1; min-width: 300px; display: flex; flex-direction: column;">
+                    <div class="course-content shadow rounded" style="padding: 30px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); background-color: #ffffff; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <h3 style="font-size: 2rem; font-weight: 600; color: #333; margin-bottom: 20px;">Data Science with Python</h3>
+                            <p class="course-description" style="margin-top: 10px; line-height: 1.7; color: #555;">
+                                Learn to analyze and visualize data using Python libraries like Pandas and Matplotlib.
+                            </p>
+                            <ul class="course-details" style="list-style: none; padding-left: 0; line-height: 1.7; color: #555; margin-top: 20px;">
+                                <li style="margin-bottom: 10px;">📅 Duration: 12 weeks</li>
+                                <li style="margin-bottom: 10px;">🎓 Level: Intermediate</li>
+                                <li style="margin-bottom: 10px;">🛠️ Tools: Jupyter Notebook, Pandas</li>
+                            </ul>
+                        </div>
+                        <div class="btn-wrapper" style="text-align: center;">
+                            <a href="/course/data-science" class="btn btn-primary" style="background-color: #FFB300; color: white; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none;">View Course</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="btn-wrapper">
+                <a asp-action="showall" asp-controller="course" class="btn btn-primary">View All Courses</a>
+            </div>
+        </div>
+    </section>
+    
+
+
 
     <section class="section" id="tracks">
         <div class="container">
@@ -100,185 +235,9 @@
         </div><!-- end container -->
     </section>
 
-    <section class="section gb" id="courses">
-        <div class="container">
-            <div class="section-title text-center">
-                <h3>Popular Courses</h3>
-                <p>Maecenas sit amet tristique turpis. Quisque porttitor eros quis leo pulvinar, at hendrerit sapien
-                    iaculis. Donec consectetur accumsan arcu, sit amet fringilla ex ultricies.</p>
-            </div><!-- end title -->
 
-            <div id="owl-01" class="owl-carousel owl-theme owl-theme-01">
-                <div class="caro-item">
-                    <div class="course-box">
-                        <div class="image-wrap entry">
-                            <img src="~/upload/course_01.jpg" alt="" class="img-responsive">
-                            <div class="magnifier">
-                                <a href="#" title=""><i class="flaticon-add"></i></a>
-                            </div>
-                        </div><!-- end image-wrap -->
-                        <div class="course-details">
-                            <h4>
-                                <small>Javascript</small>
-                                <a href="#" title="">Modern JavaScript Linting With ESLint</a>
-                            </h4>
-                            <p>Fusce interdum, elit sit amet vehicula malesuada, eros libero elementum orci.</p>
-                        </div><!-- end details -->
-                        <div class="course-footer clearfix">
-                            <div class="pull-left">
-                                <ul class="list-inline">
-                                    <li><a href="#"><i class="fa fa-user"></i> 21</a></li>
-                                    <li><a href="#"><i class="fa fa-clock-o"></i> 15 Min.</a></li>
-                                </ul>
-                            </div><!-- end left -->
 
-                            <div class="pull-right">
-                                <ul class="list-inline">
-                                    <li><a href="#">$22.00</a></li>
-                                </ul>
-                            </div><!-- end left -->
-                        </div><!-- end footer -->
-                    </div><!-- end box -->
-                </div><!-- end col -->
-
-                <div class="caro-item">
-                    <div class="course-box">
-                        <div class="image-wrap entry">
-                            <img src="~/upload/course_02.jpg" alt="" class="img-responsive">
-                            <div class="magnifier">
-                                <a href="#" title=""><i class="flaticon-add"></i></a>
-                            </div>
-                        </div><!-- end image-wrap -->
-                        <div class="course-details">
-                            <h4>
-                                <small>Design</small>
-                                <a href="#" title="">Designing Game UI Assets in Adobe Illustrator</a>
-                            </h4>
-                            <p>Curabitur condimentum velit non odio mattis tristique. Nam vitae orci aliquam. </p>
-                        </div><!-- end details -->
-                        <div class="course-footer clearfix">
-                            <div class="pull-left">
-                                <ul class="list-inline">
-                                    <li><a href="#"><i class="fa fa-user"></i> 41</a></li>
-                                    <li><a href="#"><i class="fa fa-clock-o"></i> 33 Min.</a></li>
-                                </ul>
-                            </div><!-- end left -->
-
-                            <div class="pull-right">
-                                <ul class="list-inline">
-                                    <li><a href="#">$55.00</a></li>
-                                </ul>
-                            </div><!-- end left -->
-                        </div><!-- end footer -->
-                    </div><!-- end box -->
-                </div><!-- end col -->
-
-                <div class="caro-item">
-                    <div class="course-box">
-                        <div class="image-wrap entry">
-                            <img src="~/upload/course_03.jpg" alt="" class="img-responsive">
-                            <div class="magnifier">
-                                <a href="#" title=""><i class="flaticon-add"></i></a>
-                            </div>
-                        </div><!-- end image-wrap -->
-                        <div class="course-details">
-                            <h4>
-                                <small>PHP Coding</small>
-                                <a href="#" title="">How to Become a Web Developer: Learn PHP</a>
-                            </h4>
-                            <p>Donec auctor nec nibh sit amet pulvinar. Mauris nulla elit, lacinia ac facilisis
-                                mattis.</p>
-                        </div><!-- end details -->
-                        <div class="course-footer clearfix">
-                            <div class="pull-left">
-                                <ul class="list-inline">
-                                    <li><a href="#"><i class="fa fa-user"></i> 35</a></li>
-                                    <li><a href="#"><i class="fa fa-clock-o"></i> 1 Hrs.</a></li>
-                                </ul>
-                            </div><!-- end left -->
-
-                            <div class="pull-right">
-                                <ul class="list-inline">
-                                    <li><a href="#">$51.00</a></li>
-                                </ul>
-                            </div><!-- end left -->
-                        </div><!-- end footer -->
-                    </div><!-- end box -->
-                </div><!-- end col -->
-
-                <div class="caro-item">
-                    <div class="course-box">
-                        <div class="image-wrap entry">
-                            <img src="~/upload/course_04.jpg" alt="" class="img-responsive">
-                            <div class="magnifier">
-                                <a href="#" title=""><i class="flaticon-add"></i></a>
-                            </div>
-                        </div><!-- end image-wrap -->
-                        <div class="course-details">
-                            <h4>
-                                <small>PHP Coding</small>
-                                <a href="#" title="">How to Build a Custom Theme for Drupal 8</a>
-                            </h4>
-                            <p>Pellentesque ut enim dictum, interdum lorem eget, vulputate eros sed felis euismod.
-                            </p>
-                        </div><!-- end details -->
-                        <div class="course-footer clearfix">
-                            <div class="pull-left">
-                                <ul class="list-inline">
-                                    <li><a href="#"><i class="fa fa-user"></i> 35</a></li>
-                                    <li><a href="#"><i class="fa fa-clock-o"></i> 45 Min.</a></li>
-                                </ul>
-                            </div><!-- end left -->
-
-                            <div class="pull-right">
-                                <ul class="list-inline">
-                                    <li><a href="#">$51.00</a></li>
-                                </ul>
-                            </div><!-- end left -->
-                        </div><!-- end footer -->
-                    </div><!-- end box -->
-                </div><!-- end col -->
-
-                <div class="caro-item">
-                    <div class="course-box">
-                        <div class="image-wrap entry">
-                            <img src="~/upload/course_01.jpg" alt="" class="img-responsive">
-                            <div class="magnifier">
-                                <a href="#" title=""><i class="flaticon-add"></i></a>
-                            </div>
-                        </div><!-- end image-wrap -->
-                        <div class="course-details">
-                            <h4>
-                                <small>Javascript</small>
-                                <a href="#" title="">Modern JavaScript Linting With ESLint</a>
-                            </h4>
-                            <p>Fusce interdum, elit sit amet vehicula malesuada, eros libero elementum orci.</p>
-                        </div><!-- end details -->
-                        <div class="course-footer clearfix">
-                            <div class="pull-left">
-                                <ul class="list-inline">
-                                    <li><a href="#"><i class="fa fa-user"></i> 21</a></li>
-                                    <li><a href="#"><i class="fa fa-clock-o"></i> 15 Min.</a></li>
-                                </ul>
-                            </div><!-- end left -->
-
-                            <div class="pull-right">
-                                <ul class="list-inline">
-                                    <li><a href="#">$22.00</a></li>
-                                </ul>
-                            </div><!-- end left -->
-                        </div><!-- end footer -->
-                    </div><!-- end box -->
-                </div><!-- end col -->
-            </div><!-- end row -->
-
-            <hr class="invis">
-
-            <div class="section-button text-center">
-                <a href="#" class="btn btn-primary">View All Courses</a>
-            </div>
-        </div><!-- end container -->
-    </section>
+    
 
     <section class="section db p120" id="features">
         <div class="container">

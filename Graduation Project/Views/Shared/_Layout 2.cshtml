@@ -40,93 +40,18 @@
     <!-- END LOADER -->
 
     <div id="wrapper">
-        <!-- BEGIN # MODAL LOGIN -->
-        @* <div class="modal fade" id="login-modal" tabindex="-1" role="dialog" aria-hidden="true" style="display: none;">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <!-- Begin # DIV Form -->
-                    <div id="div-forms">
-                        <form id="login-form">
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span class="flaticon-add" aria-hidden="true"></span>
-                            </button>
-                            <div class="modal-body">
-                                <input class="form-control" type="text" placeholder="What you are looking for?"
-                                    required>
-                            </div>
-                        </form><!-- End # Login Form -->
-                    </div><!-- End # DIV Form -->
-                </div>
-            </div>
-        </div> *@
-        <!-- END # MODAL LOGIN -->
-
+        
         <header class="header affix">
-            @* <div class="topbar clearfix">
-                <div class="container">
-                    <div class="row-fluid">
-                        <div class="col-md-6 col-sm-6 text-left">
-                            <p>
-                                <strong><i class="fa fa-phone"></i></strong> +90 543 123 45 67 &nbsp;&nbsp;
-                                <strong><i class="fa fa-envelope"></i></strong> <a href="mailto:#">info@yoursite.com</a>
-                            </p>
-                        </div><!-- end left -->
-                        <div class="col-md-6 col-sm-6 hidden-xs text-right">
-                            <div class="social">
-                                <a class="facebook" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Facebook"><i class="fa fa-facebook"></i></a>
-                                <a class="twitter" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Twitter"><i class="fa fa-twitter"></i></a>
-                                <a class="google" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Google Plus"><i class="fa fa-google-plus"></i></a>
-                                <a class="linkedin" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Linkedin"><i class="fa fa-linkedin"></i></a>
-                                <a class="pinterest" href="#" data-tooltip="tooltip" data-placement="bottom"
-                                    title="Pinterest"><i class="fa fa-pinterest"></i></a>
-                            </div><!-- end social -->
-                        </div><!-- end left -->
-                    </div><!-- end row -->
-                </div><!-- end container -->
-            </div><!-- end topbar --> *@
-
-            
-
-            @* <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-                <div class="container-fluid">
-                    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Educational_Platform</a>
-                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
-                        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                        <span class="navbar-toggler-icon"></span>
-                    </button>
-                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                        <ul class="navbar-nav flex-grow-1">
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Home"
-                                    asp-action="Privacy">Privacy</a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </nav> *@
+           
         </header>
 
         <div>
             @RenderBody()
         </div>
 
-        @* <footer class="border-top footer text-muted">
-            <div>
-                &copy; 2024 - Educational_Platform - <a asp-area="" asp-controller="Home"
-                    asp-action="Privacy">Privacy</a>
-            </div>
-        </footer> *@
+        
 
-        <!-- jQuery and Bootstrap Scripts -->
-        <script src="~/lib/jquery/dist/jquery.min.js"></script>
-        <script src="~/js/bootstrap.min.js"></script>
+        
 
         <!-- Additional Template Scripts -->
         <script src="~/js/animate.js"></script>
@@ -143,9 +68,10 @@
         <!-- VIDEO BG PLUGINS -->
         <script src="~/js/videobg.js"></script>
 
-        <!-- Validation Scripts -->
-        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
-        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <!-- jQuery and jQuery Validation Scripts -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/jquery.validate.unobtrusive.min.js"></script>
 
 
         @await RenderSectionAsync("Scripts", required: false)

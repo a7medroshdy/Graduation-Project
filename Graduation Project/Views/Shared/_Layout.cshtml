@@ -30,14 +30,129 @@
     <link rel="stylesheet" href="~/style.css" />
     <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true">
 
+
+
+    <style>
+      
+        /* Section styles */
+        #tracks {
+            padding: 40px 0;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .section-description {
+            font-size: 1.7rem;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Track Grid */
+        .track-grid {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px;
+        }
+
+        .track-layout {
+            display: flex;
+            gap: 30px;
+            width: 100%;
+        }
+
+        /* Track Item */
+        .track-item {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .recommendation {
+            flex: 1.4;
+        }
+
+        .all-tracks {
+            flex: 1.5;
+        }
+
+        /* Track Content */
+        .track-content {
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            background-color: #ffffff;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Track Description */
+        .track-description {
+            margin-top: 10px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* Buttons */
+        .btn-wrapper {
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #163A70;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        /* Vertical Divider */
+        .vertical-divider {
+            width: 1.6px;
+            background-color: #163A70;
+            margin: 0 30px;
+        }
+
+        /* Track List */
+        .track-list {
+            list-style: none;
+            padding-left: 0;
+            line-height: 1.7;
+            color: #555;
+            margin-top: 20px;
+        }
+
+            .track-list li {
+                margin-bottom: 10px;
+            }
+
+      
+    </style>
+
 </head>
 
 <body>
-    <!-- LOADER -->
-    @* <div id="preloader">
-        <img class="preloader" src="~/images/loader.gif" alt="">
-    </div><!-- end loader --> *@
-    <!-- END LOADER -->
+    
 
     <div id="wrapper">
         <header class="header affix">
@@ -82,9 +197,7 @@
                             @if (User.Identity.IsAuthenticated)
                             {
                                 <li>
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="account"
-                                        asp-action="logout">Log
-                                        Out</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="account" asp-action="logout">LogOut</a>
                                 </li>
                             }
                             else
@@ -113,10 +226,7 @@
             </div>
         </footer>
 
-        <!-- jQuery and Bootstrap Scripts -->
-        <script src="~/lib/jquery/dist/jquery.min.js"></script>
-        <script src="~/js/bootstrap.min.js"></script>
-
+        
         <!-- Additional Template Scripts -->
         <script src="~/js/animate.js"></script>
         <script src="~/js/carousel.js"></script>
@@ -131,9 +241,10 @@
         <script src="~/js/custom.js"></script>
         <!-- VIDEO BG PLUGINS -->
 
-        <!-- Validation Scripts -->
-        <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
-        <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+        <!-- jQuery and jQuery Validation Scripts -->
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/jquery.validate.unobtrusive.min.js"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
     </div>

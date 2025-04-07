@@ -101,7 +101,7 @@ namespace Graduation_Project.Controllers
                         return RedirectToAction("Index", "Home");
                     }
                 }
-                ModelState.AddModelError("", "Email or Password is wrong");
+                ModelState.AddModelError("Password", "Email or Password is wrong");
             }
             return View("Login", model);
         }
