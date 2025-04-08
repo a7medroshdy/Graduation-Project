@@ -120,9 +120,9 @@
         .btn-primary {
             background-color: #163A70;
             color: white;
-            padding: 10px 20px;
+            padding: 12px 20px;
             border: none;
-            border-radius: 5px;
+            border-radius: 10px;
             text-decoration: none;
         }
 
@@ -142,9 +142,192 @@
             margin-top: 20px;
         }
 
-            .track-list li {
-                margin-bottom: 10px;
+        .track-list li {
+            margin-bottom: 10px;
+        }
+
+
+
+        /* css related to courses section */
+
+        .courses-section {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+            padding: 70px 0;
+            background-color: #f9f9f9;
+            border-radius: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            font-size: 1.8rem;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .course-slider-wrapper {
+            position: relative;
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1.2rem;
+            color: #555;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .slider-button-prev {
+            left: -60px;
+        }
+
+        .slider-button-next {
+            right: -60px;
+        }
+
+        .course-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 30px;
+            padding: 0 20px 20px 20px;
+            scrollbar-width: none; /* Firefox */
+        }
+
+            .course-slider::-webkit-scrollbar {
+                display: none; /* Chrome, Safari, Opera */
             }
+
+        .course-card {
+            min-width: 320px;
+            max-width: 320px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease-in-out;
+            border: 1px solid #ddd;
+        }
+
+            .course-card a {
+                text-decoration: none;
+                color: inherit;
+                display: block; /* Make the entire card clickable */
+            }
+
+            .course-card img {
+                width: 100%;
+                border-radius: 12px;
+                margin-bottom: 18px;
+                display: block;
+            }
+
+            .course-card h3 {
+                font-size: 1.6rem;
+                font-weight: 600;
+                margin-bottom: 10px;
+                color: #333;
+            }
+
+            .course-card p {
+                color: #666;
+                line-height: 1.6;
+            }
+
+        .course-details {
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #777;
+        }
+
+        .course-level {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .course-actions {
+            margin-top: 20px;
+        }
+
+        .explore-btn {
+            background-color: #FFC107; 
+            color: #fff;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+        }
+
+            .explore-btn svg {
+                margin-left: 6px;
+                vertical-align: middle;
+            }
+
+            .explore-btn:hover {
+                background-color: #E0A800; /* Darker shade for hover */
+            }
+
+        /* .btn-wrapper {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-primary {
+            background-color: #FFC107; 
+            color: white;
+            padding: 14px 28px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+        } 
+
+        .btn-primary svg {
+            margin-left: 8px;
+            vertical-align: middle;
+        }
+
+        .btn-primary:hover {
+            background-color: #E0A800; 
+        }
+ */
 
       
     </style>

@@ -95,78 +95,152 @@
         </div>
     </section>
 
-    <section class="section" id="courses" style="box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08); padding: 60px 0; background-color: #ffffff; border-radius: 12px;">
-        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-            <header class="section-header text-center mb-5" style="margin-bottom: 40px;">
-                <h2 class="section-title" style="font-size: 2.8rem; font-weight: 700; color: #333;">📚 Explore Our Courses</h2>
-                <p class="section-description" style="font-size: 1.7rem; color: #666; line-height: 1.8;">Dive into our comprehensive courses and start your learning journey.</p>
+
+
+
+    <section class="section courses-section" id="courses">
+        <div class="container">
+            <header class="section-header text-center">
+                <h2 class="section-title">📚 Explore Our Expert Courses</h2>
+                <p class="section-description">Unlock your potential with our carefully curated and comprehensive learning paths.</p>
             </header>
 
-            <div class="row course-grid" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px;">
+            <div class="course-slider-wrapper">
+                <button onclick="scrollSlider(-1)" class="slider-button slider-button-prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6" /></svg>
+                </button>
 
-                <div class="course-item" style="flex: 1; min-width: 300px; display: flex; flex-direction: column;">
-                    <div class="course-content shadow rounded" style="padding: 30px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); background-color: #ffffff; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <h3 style="font-size: 2rem; font-weight: 600; color: #333; margin-bottom: 20px;">Web Development Fundamentals</h3>
-                            <p class="course-description" style="margin-top: 10px; line-height: 1.7; color: #555;">
-                                Learn the basics of HTML, CSS, and JavaScript to build interactive websites.
-                            </p>
-                            <ul class="course-details" style="list-style: none; padding-left: 0; line-height: 1.7; color: #555; margin-top: 20px;">
-                                <li style="margin-bottom: 10px;">📅 Duration: 8 weeks</li>
-                                <li style="margin-bottom: 10px;">🎓 Level: Beginner</li>
-                                <li style="margin-bottom: 10px;">🛠️ Tools: VS Code, Chrome</li>
-                            </ul>
-                        </div>
-                        <div class="btn-wrapper" style="text-align: center;">
-                            <a href="/course/web-dev" class="btn btn-primary" style="background-color: #FFB300; color: white; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none;">View Course</a>
-                        </div>
+                <div id="courseSlider" class="course-slider">
+                    <div class="course-card">
+                        <a href="/course/web-dev">
+                            <img src="/images/course1.jpg" alt="Web Development Fundamentals">
+                            <h3>Web Development Fundamentals</h3>
+                            <p>Dive into the core technologies of the web: HTML, CSS, and JavaScript. Build your first interactive websites.</p>
+                            <div class="course-details">
+                                <span>📅 <strong>Duration:</strong> 8 Weeks</span><br>
+                                <span>🎓 <strong>Level:</strong> <span class="course-level">Beginner</span></span><br> <span>🛠️ <strong>Tools:</strong> VS Code</span>
+                            </div>
+                            <div class="course-actions">
+                                <button class="explore-btn">
+                                    Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                                </button>
+                            </div>
+                        </a>
                     </div>
+
+                    <div class="course-card">
+                        <a href="/course/data-science">
+                            <img src="/images/course3.jpg" alt="Data Science Essentials">
+                            <h3>Data Science Essentials</h3>
+                            <p>Learn the fundamentals of data analysis, machine learning, and statistical modeling with Python.</p>
+                            <div class="course-details">
+                                <span>📅 <strong>Duration:</strong> 12 Weeks</span><br>
+                                <span>🎓 <strong>Level:</strong> <span class="course-level">Intermediate</span></span><br> <span>🛠️ <strong>Tools:</strong> Python, Pandas, Scikit-learn</span>
+                            </div>
+                            <div class="course-actions">
+                                <button class="explore-btn">
+                                    Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="course-card">
+                        <a href="/course/mobile-dev">
+                            <img src="/images/course4.jpg" alt="Mobile App Development">
+                            <h3>Mobile App Development</h3>
+                            <p>Build native iOS and Android applications using React Native. Learn UI/UX principles for mobile.</p>
+                            <div class="course-details">
+                                <span>📅 <strong>Duration:</strong> 14 Weeks</span><br>
+                                <span>🎓 <strong>Level:</strong> <span class="course-level">Advanced</span></span><br> <span>🛠️ <strong>Tools:</strong> React Native, Expo</span>
+                            </div>
+                            <div class="course-actions">
+                                <button class="explore-btn">
+                                    Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="course-card">
+                        <a href="/course/graphic-design">
+                            <img src="/images/course2.jpg" alt="Graphic Design Mastery">
+                            <h3>Graphic Design Mastery</h3>
+                            <p>Unlock your creative potential by mastering industry-standard tools like Photoshop, Illustrator, and Figma.</p>
+                            <div class="course-details">
+                                <span>📅 <strong>Duration:</strong> 10 Weeks</span><br>
+                                <span>🎓 <strong>Level:</strong> <span class="course-level">Intermediate</span></span>
+                            </div>
+                            <div class="course-actions">
+                                <button class="explore-btn">
+                                    Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                                </button>
+                            </div>
+                        </a>
+                    </div>
+
                 </div>
 
-                <div class="course-item" style="flex: 1; min-width: 300px; display: flex; flex-direction: column;">
-                    <div class="course-content shadow rounded" style="padding: 30px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); background-color: #ffffff; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <h3 style="font-size: 2rem; font-weight: 600; color: #333; margin-bottom: 20px;">Advanced Graphic Design</h3>
-                            <p class="course-description" style="margin-top: 10px; line-height: 1.7; color: #555;">
-                                Master advanced techniques in Photoshop, Illustrator, and Figma.
-                            </p>
-                            <ul class="course-details" style="list-style: none; padding-left: 0; line-height: 1.7; color: #555; margin-top: 20px;">
-                                <li style="margin-bottom: 10px;">📅 Duration: 10 weeks</li>
-                                <li style="margin-bottom: 10px;">🎓 Level: Intermediate</li>
-                                <li style="margin-bottom: 10px;">🛠️ Tools: Adobe Suite, Figma</li>
-                            </ul>
-                        </div>
-                        <div class="btn-wrapper" style="text-align: center;">
-                            <a href="/course/graphic-design" class="btn btn-primary" style="background-color: #FFB300; color: white; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none;">View Course</a>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="course-item" style="flex: 1; min-width: 300px; display: flex; flex-direction: column;">
-                    <div class="course-content shadow rounded" style="padding: 30px; border: 1px solid #ddd; border-radius: 10px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05); background-color: #ffffff; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between;">
-                        <div>
-                            <h3 style="font-size: 2rem; font-weight: 600; color: #333; margin-bottom: 20px;">Data Science with Python</h3>
-                            <p class="course-description" style="margin-top: 10px; line-height: 1.7; color: #555;">
-                                Learn to analyze and visualize data using Python libraries like Pandas and Matplotlib.
-                            </p>
-                            <ul class="course-details" style="list-style: none; padding-left: 0; line-height: 1.7; color: #555; margin-top: 20px;">
-                                <li style="margin-bottom: 10px;">📅 Duration: 12 weeks</li>
-                                <li style="margin-bottom: 10px;">🎓 Level: Intermediate</li>
-                                <li style="margin-bottom: 10px;">🛠️ Tools: Jupyter Notebook, Pandas</li>
-                            </ul>
-                        </div>
-                        <div class="btn-wrapper" style="text-align: center;">
-                            <a href="/course/data-science" class="btn btn-primary" style="background-color: #FFB300; color: white; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none;">View Course</a>
-                        </div>
-                    </div>
-                </div>
+                <button onclick="scrollSlider(1)" class="slider-button slider-button-next">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6" /></svg>
+                </button>
             </div>
-            <br />
+
             <div class="btn-wrapper">
-                <a asp-action="showall" asp-controller="course" class="btn btn-primary">View All Courses</a>
+                <a asp-action="showall" asp-controller="course" class="btn btn-primary">View All Course</a>
             </div>
         </div>
     </section>
+
+    <script>
+        const courseSlider = document.getElementById('courseSlider');
+        const courseCards = document.querySelectorAll('.course-card');
+        const exploreButtons = document.querySelectorAll('.explore-btn');
+
+        function scrollSlider(direction) {
+            const scrollAmount = 350; // Adjust as needed for smoother scrolling
+            courseSlider.scrollBy({
+                left: direction * scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+
+        // Fix for item moving above and disappearing
+        courseCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px)'; // Increased translateY for a bigger lift
+                card.style.boxShadow = '0 12px 24px rgba(0,0,0,0.15)'; // Increased boxShadow for more emphasis
+                card.style.zIndex = '5'; // Ensure the hovered card stays above others
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = '0 6px 16px rgba(0,0,0,0.08)';
+                card.style.zIndex = 'auto'; // Reset z-index
+            });
+        });
+
+        // Optional: Add hover effect to buttons (including the new explore buttons)
+        const buttons = document.querySelectorAll('button[onclick^="scrollSlider"], .btn-wrapper .btn-primary, .explore-btn');
+        buttons.forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                const originalBg = window.getComputedStyle(button).backgroundColor;
+                button.setAttribute('data-original-bg', originalBg);
+                button.style.backgroundColor = '#E0A800'; // Slightly darker shade for hover
+                button.style.boxShadow = '0 3px 8px rgba(0,0,0,0.15)';
+            });
+            button.addEventListener('mouseleave', () => {
+                const originalBg = button.getAttribute('data-original-bg');
+                button.style.backgroundColor = originalBg;
+                button.style.boxShadow = '0 4px 10px rgba(0,0,0,0.1)';
+                button.removeAttribute('data-original-bg');
+            });
+        });
+    </script>
+
+
+
+   
+
     
 
 
@@ -447,3 +521,7 @@
 </body>
 
 </html>
+
+
+
+
