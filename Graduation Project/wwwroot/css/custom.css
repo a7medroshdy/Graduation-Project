@@ -233,3 +233,22 @@ input[type="radio"]:checked + .emoji {
 .image-container:hover img {
     transform: scale(1.1); /* Slightly enlarge the image */
 }
+
+.course-box {
+    margin: 5px;
+    width: 320px;
+}
+
+.course-box .image-wrap {
+    width: 100%;
+    height: 180px; /* Fixed crop height */
+    overflow: hidden; /* Crop the excess */
+    position: relative; /* For absolute positioning if needed */
+}
+
+.course-box .image-wrap img {
+    width: 100%; /* Maintain original width */
+    height: 100%; /* Keep original aspect ratio */
+    display: block; /* Remove extra space under image */
+    object-fit: cover;
+}

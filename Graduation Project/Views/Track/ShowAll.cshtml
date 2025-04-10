@@ -35,16 +35,18 @@
                     </div>
                 </div>
 
-                <div class="row blog-grid shop-grid owl-theme owl-theme-01">
-                    @foreach (var track in Model) {
-                        <div class="course-box" style="width: 273.75px; margin: 15px">
+                <div class="tracks-container" style="display: flex; flex-wrap: wrap; gap: 15px;">
+                    @foreach (var track in Model)
+                    {
+                        <div class="course-box">
                             <div class="image-wrap entry image-container">
-                                <img src="~/images/@track.ImageURL" alt="" class="img-responsive">
-                            </div><!-- end image-wrap -->
+                                <img src="~/images/@track.ImageURL" alt="@track.Name" class="img-responsive">
+                            </div>
+
                             <div class="course-details">
                                 <h2>@track.Name</h2>
                                 <small class="small-desc">@track.Description</small>
-                            </div><!-- end details -->
+                            </div>
 
                             <div class="course-footer clearfix">
                                 <div class="pull-left">
@@ -57,19 +59,21 @@
 
                             <div class="course-footer clearfix">
                                 <ul class="list-inline">
-                                    <a style="width: 100%" asp-action="ShowByTrackID" asp-controller="Course" asp-route-TrackID="@track.ID"
-                                        class="btn btn-secondary">View Courses</a>
+                                    <a style="width: 100%" asp-action="ShowByTrackID" asp-controller="Course"
+                                        asp-route-TrackID="@track.ID" class="btn btn-secondary">View Courses</a>
 
                                     @if (User.IsInRole("Admin"))
                                     {
-                                        <a style="width: 100%" asp-action="Edit" class="btn btn-primary" asp-route-id="@track.ID">Edit</a>
-                                        <a style="width: 100%" asp-action="Delete" class="btn btn-danger" asp-route-Id="@track.ID">Delete</a>
+                                        <a style="width: 100%" asp-action="Edit" class="btn btn-primary"
+                                            asp-route-id="@track.ID">Edit</a>
+                                        <a style="width: 100%" asp-action="Delete" class="btn btn-danger"
+                                            asp-route-Id="@track.ID">Delete</a>
                                     }
                                 </ul>
                             </div>
-                        </div><!-- end box -->
+                        </div>
                     }
-                </div><!-- end row -->
+                </div>
 
                 <hr class="invis">
 
@@ -96,11 +100,13 @@
                     <div class="widget clearfix">
                         <h3 class="widget-title">Subscribe Our Newsletter</h3>
                         <div class="newsletter-widget">
-                            <p>You can opt out of our newsletters at any time.<br> See our <a href="#">privacy policy</a>.</p>
+                            <p>You can opt out of our newsletters at any time.<br> See our <a href="#">privacy
+                                    policy</a>.</p>
                             <form class="form-inline" role="search">
                                 <div class="form-1">
                                     <input type="text" class="form-control" placeholder="Enter email here..">
-                                    <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane-o"></i></button>
+                                    <button type="submit" class="btn btn-primary"><i
+                                            class="fa fa-paper-plane-o"></i></button>
                                 </div>
                             </form>
                             <img src="~/images/payments.png" alt="" class="img-responsive">
@@ -119,7 +125,7 @@
                 <div class="col-lg-3 col-md-3">
                     <div class="widget clearfix">
                         <h3 class="widget-title">Popular Tags</h3>
-                        <div class="tags-widget">   
+                        <div class="tags-widget">
                             <ul class="list-inline">
                                 <li><a href="#">course</a></li>
                                 <li><a href="#">web design</a></li>
@@ -139,7 +145,7 @@
                 <div class="col-lg-2 col-md-2">
                     <div class="widget clearfix">
                         <h3 class="widget-title">Support</h3>
-                        <div class="list-widget">   
+                        <div class="list-widget">
                             <ul>
                                 <li><a href="#">Terms of Use</a></li>
                                 <li><a href="#">Copyrights</a></li>
