@@ -12,42 +12,85 @@ namespace Graduation_Project.Controllers
     {
         private readonly ITrackRepo _trackRepo;
         private readonly ICourseRepo _courseRepo;
+        private readonly IEnrollmentRepo _enrollmentRepo;
         private readonly ICourseTrackRepo _courseTrackRepo;
         private readonly UserManager<ApplicationUser> _userManager;
 
-        public CourseController(ICourseRepo courseRepo, ITrackRepo trackRepo, ICourseTrackRepo courseTrackRepo,
+        public CourseController(ICourseRepo courseRepo,IEnrollmentRepo enrollmentRepo , ITrackRepo trackRepo, ICourseTrackRepo courseTrackRepo,
             UserManager<ApplicationUser> userManager)
         {
             _trackRepo = trackRepo;
             _courseRepo = courseRepo;
             _userManager = userManager;
+            _enrollmentRepo = enrollmentRepo;
             _courseTrackRepo = courseTrackRepo;
         }
 
         [AllowAnonymous]
         public async Task<IActionResult> ShowAll()
         {
-            return View("ShowAll", await _courseRepo.GetAllAsync());
+            var obj = new List<ShowAllCourseViewModel>();
+            
+            foreach(var course in await _courseRepo.GetAllWithEnrollmentsAsync())
+            {
+                var Instructor = await _userManager.FindByIdAsync(course.InstructorID);
+
+
+                obj.Add(new ShowAllCourseViewModel
+                {
+                    Title = course.Title,
+                    Duration = course.Duration,
+                    ImagePath = course.ImagePath,
+                    Description = course.Description,
+                    InstructorName = Instructor.FullName,
+                    DifficultyLevel = course.DifficultyLevel,
+                    EnrolledCount = course.Enrollments.Count
+                }
+                );
+
+            }
+            return View("ShowAll", obj);
         }
 
         public async Task<IActionResult> ShowByTrackID(int TrackID)
         {
-            var courses = await _courseRepo.GetByTrackIdAsync(TrackID);
-            return View("ShowByTrackID", courses);
+            var obj = new List<ShowAllCourseViewModel>();
+
+            foreach (var course in await _courseRepo.GetByTrackIdAsync(TrackID))
+            {
+                var Instructor = await _userManager.FindByIdAsync(course.InstructorID);
+
+
+                obj.Add(new ShowAllCourseViewModel
+                {
+                    Title = course.Title,
+                    Duration = course.Duration,
+                    ImagePath = course.ImagePath,
+                    Description = course.Description,
+                    InstructorName = Instructor.FullName,
+                    DifficultyLevel = course.DifficultyLevel,
+                    EnrolledCount = course.Enrollments.Count
+                }
+                );
+            }
+            var track = await _trackRepo.GetByIdAsync( TrackID );
+            ViewBag.trackname = track.Name;
+            return View("ShowByTrackID", obj);
         }
 
         public async Task<IActionResult> Add()
         {
-            var viewModel = new CourseViewModel()
+            var viewModel = new CourseFormViewModel()
             {
                 AvailableTracks = await _trackRepo.GetAllAsync()
             };
             return View("Add", viewModel);
         }
 
+
         [HttpPost]
         [Authorize(Roles = "Admin,Instructor")]
-        public async Task<IActionResult> SaveAdd(CourseViewModel viewModel)
+        public async Task<IActionResult> SaveAdd(CourseFormViewModel viewModel)
         {
             if (ModelState.IsValid)
             {
@@ -62,12 +105,35 @@ namespace Graduation_Project.Controllers
 
                 var user = await _userManager.GetUserAsync(User);
 
+                // Handle image saving
+                string uniqueFileName = null;
+
+                if (viewModel.CourseImageFile != null && viewModel.CourseImageFile.Length > 0)
+                {
+                    var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "courses");
+                    
+                    Directory.CreateDirectory(uploadsFolder); // ensure the folder exists
+
+                    var fileExtension = Path.GetExtension(viewModel.CourseImageFile.FileName);
+                    
+                    uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
+                    
+                    var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await viewModel.CourseImageFile.CopyToAsync(stream);
+                    }
+                }
+
                 Course course = new Course()
                 {
                     InstructorID = user.Id,
                     Title = viewModel.Title,
                     Description = viewModel.Description,
                     DifficultyLevel = viewModel.DifficultyLevel,
+                    Duration = viewModel.Duration,
+                    ImagePath = $"/images/courses/{uniqueFileName}" // Save path relative to wwwroot
                 };
 
                 await _courseRepo.CreateAsync(course);
@@ -76,8 +142,8 @@ namespace Graduation_Project.Controllers
                 {
                     CourseTrack courseTrack = new CourseTrack()
                     {
-                        CourseID = course.ID,
                         TrackID = id,
+                        CourseID = course.ID
                     };
 
                     await _courseTrackRepo.CreateAsync(courseTrack);
@@ -91,19 +157,20 @@ namespace Graduation_Project.Controllers
         }
 
 
+
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Edit(int Id)
         {
             Course course = await _courseRepo.GetByIdWithTracksAsync(Id);
 
-            var viewModel = new CourseViewModel()
+            var viewModel = new CourseFormViewModel()
             {
                 ID = Id,
                 Title = course.Title,
                 Description = course.Description,
                 DifficultyLevel = course.DifficultyLevel,
                 AvailableTracks = await _trackRepo.GetAllAsync(),
-                SelectedTrackIds = course.Tracks?.Select(t => t.ID).ToList() ?? new List<int>()
+                SelectedTrackIds = course.CourseTracks?.Select(t => t.ID).ToList() ?? new List<int>()
             };
 
             return View("Edit", viewModel);
@@ -111,7 +178,7 @@ namespace Graduation_Project.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin,Instructor")]
-        public async Task<IActionResult> SaveEdit(CourseViewModel viewModel)
+        public async Task<IActionResult> SaveEdit(CourseFormViewModel viewModel)
         {
             if (ModelState.IsValid)
             {

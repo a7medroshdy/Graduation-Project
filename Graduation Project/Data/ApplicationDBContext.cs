@@ -47,41 +47,45 @@ namespace Graduation_Project.Data
 
 
 
-            // CourseMaterial Relationships (Many-to-Many between LearningMaterial & Course)
+            //CourseMaterials Relationships(Many-to - Many between LearningMaterial &Course)
 
-            // modelBuilder.Entity<CourseMaterial>()
-            //     .HasKey(e => e.ID);
+             modelBuilder.Entity<CourseMaterial>()
+                 .HasKey(e => e.ID);
 
-            // modelBuilder.Entity<CourseMaterial>()
-            //     .HasOne(cm => cm.Course)
-            //     .WithMany(s => s.Materials)
-            //     .HasForeignKey(cm => cm.CourseID)
-            //     .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<CourseMaterial>()
+                .HasOne(cm => cm.Course)
+                .WithMany(s => s.CourseMaterials)
+                .HasForeignKey(cm => cm.CourseID)
+                .OnDelete(DeleteBehavior.Cascade);
 
-            // modelBuilder.Entity<CourseMaterial>()
-            //     .HasOne(cm => cm.LearningMaterial)
-            //     .WithMany(c => c.CourseMaterials)
-            //     .HasForeignKey(cm => cm.MaterialID)
-            //     .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<CourseMaterial>()
+                .HasOne(cm => cm.LearningMaterial)
+                .WithMany(c => c.CourseMaterials)
+                .HasForeignKey(cm => cm.MaterialID)
+                .OnDelete(DeleteBehavior.Cascade);
 
 
 
-            // CourseTrack Relationships (Many-to-Many between Student & Course)
+            //CourseTracks Relationships(Many-to - Many between Course & Track)
 
-            // modelBuilder.Entity<CourseTrack>()
-            //     .HasKey(e => e.ID);
+             modelBuilder.Entity<CourseTrack>()
+                 .HasKey(e => e.ID);
 
-            // modelBuilder.Entity<CourseTrack>()
-            //     .HasOne(ct => ct.Course)
-            //     .WithMany(s => s.CourseTracks)
-            //     .HasForeignKey(ct => ct.CourseID)
-            //     .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<CourseTrack>()
+                .HasIndex(ct => new { ct.CourseID, ct.TrackID })
+                .IsUnique();
 
-            // modelBuilder.Entity<CourseTrack>()
-            //     .HasOne(ct => ct.Track)
-            //     .WithMany(c => c.CourseTracks)
-            //     .HasForeignKey(ct => ct.TrackID)
-            //     .OnDelete(DeleteBehavior.Cascade);
+            modelBuilder.Entity<CourseTrack>()
+                .HasOne(ct => ct.Course)
+                .WithMany(c => c.CourseTracks)
+                .HasForeignKey(ct => ct.CourseID)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<CourseTrack>()
+                .HasOne(ct => ct.Track)
+                .WithMany(t => t.CourseTracks)
+                .HasForeignKey(ct => ct.TrackID)
+                .OnDelete(DeleteBehavior.Cascade);
 
 
             // Instructor - Course Relationship
@@ -91,13 +95,13 @@ namespace Graduation_Project.Data
                 .HasForeignKey(c => c.InstructorID)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Course>()
-                .HasMany(c => c.Tracks)
-                .WithMany(t => t.Courses);
+            //modelBuilder.Entity<Course>()
+            //    .HasMany(c => c.CourseTracks)
+            //    .WithMany(t => t.CourseTracks);
 
-            modelBuilder.Entity<Course>()
-                .HasMany(c => c.Materials)
-                .WithMany(m => m.Courses);
+            //modelBuilder.Entity<Course>()
+            //    .HasMany(c => c.CourseMaterials)
+            //    .WithMany(m => m.CourseTracks);
 
 
             // Course - Quiz Relationship

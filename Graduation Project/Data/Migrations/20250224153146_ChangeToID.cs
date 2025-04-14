@@ -12,7 +12,7 @@ namespace Graduation_Project.Migrations
         {
             migrationBuilder.RenameColumn(
                 name: "ID",
-                table: "Tracks",
+                table: "CourseTracks",
                 newName: "ID");
         }
 
@@ -21,7 +21,7 @@ namespace Graduation_Project.Migrations
         {
             migrationBuilder.RenameColumn(
                 name: "ID",
-                table: "Tracks",
+                table: "CourseTracks",
                 newName: "ID");
         }
     }

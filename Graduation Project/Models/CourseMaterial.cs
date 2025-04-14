@@ -8,11 +8,16 @@ namespace Graduation_Project.Models
         [Key]
         public int ID { get; set; }
 
+
         [ForeignKey("Course")]
         public int CourseID { get; set; }
 
+
+
         [ForeignKey("LearningMaterial")]
         public int MaterialID { get; set; }
+
+
 
         // Navigation
         public Course Course { get; set; }

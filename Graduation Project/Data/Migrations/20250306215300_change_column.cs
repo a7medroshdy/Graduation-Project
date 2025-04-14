@@ -41,7 +41,7 @@ namespace Graduation_Project.Migrations
 
             migrationBuilder.AlterColumn<string>(
                 name: "Title",
-                table: "Courses",
+                table: "CourseTracks",
                 type: "nvarchar(max)",
                 nullable: false,
                 oldClrType: typeof(string),
@@ -83,7 +83,7 @@ namespace Graduation_Project.Migrations
 
             migrationBuilder.AlterColumn<string>(
                 name: "Title",
-                table: "Courses",
+                table: "CourseTracks",
                 type: "nvarchar(200)",
                 maxLength: 200,
                 nullable: false,

@@ -21,11 +21,13 @@ namespace Graduation_Project.Controllers
 
         public async Task<IActionResult> ShowAll()
         {
+
             List<TrackViewModel> obj = new List<TrackViewModel>();
+
             foreach (var track in await _trackRepo.GetAllWithCoursesAsync())
             {
                 int sCount = 0;
-                foreach (var course in track.Courses)
+                foreach (var course in track.CourseTracks)
                 {
                     sCount += (await _enRepo.GetByCourseIDAsync(course.ID)).Count();
                 }
@@ -37,7 +39,7 @@ namespace Graduation_Project.Controllers
                     Description = track.Description,
                     ImageURL = track.ImageURL,
                     StudentCount = sCount,
-                    CourseCount = track.Courses.Count()
+                    CourseCount = track.CourseTracks.Count()
                 }
                 );
             }

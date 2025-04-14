@@ -17,6 +17,6 @@ namespace Graduation_Project.Models
         public string Description { get; set; }
 
         // Navigation Property
-        public ICollection<Course> Courses { get; set; } = new List<Course>();
+        public ICollection<CourseTrack> CourseTracks { get; set; } = new List<CourseTrack>();
     }
 }

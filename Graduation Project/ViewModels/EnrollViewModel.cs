@@ -16,6 +16,6 @@ namespace Graduation_Project.ViewModels
         //[Required]
         //[ForeignKey("Course")]
         //[Display(Name = "Course ID")]
-        //public IEnumerable<Course> Courses { get; set; } = new List<Course>();
+        //public IEnumerable<Course> CourseTracks { get; set; } = new List<Course>();
     }
 }

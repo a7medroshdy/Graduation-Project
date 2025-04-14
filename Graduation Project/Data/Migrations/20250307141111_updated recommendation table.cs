@@ -30,7 +30,7 @@ namespace Graduation_Project.Migrations
                 name: "FK_Recommendations_Tracks_TrackID",
                 table: "Recommendations",
                 column: "TrackID",
-                principalTable: "Tracks",
+                principalTable: "CourseTracks",
                 principalColumn: "ID",
                 onDelete: ReferentialAction.Cascade);
         }

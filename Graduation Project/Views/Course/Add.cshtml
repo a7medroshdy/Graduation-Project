@@ -1,60 +1,319 @@
 ﻿@using Graduation_Project.ViewModels.Course
-@model CourseViewModel
+@model CourseFormViewModel
 
 @{
     ViewData["Title"] = "Add Course";
+    Layout = "~/Views/Shared/_Layout_form.cshtml";
 }
 
-<h1>Add Course</h1>
+<style>
+    .form-container {
+        max-width: 600px;
+        margin: 50px auto;
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
 
-<h4>Course Details</h4>
-<hr />
-<div class="row">
-    <div class="col-md-6">
-        <form asp-action="SaveAdd" method="post">
-            <div class="form-group">
-                <label asp-for="Title" class="control-label"></label>
-                <input asp-for="Title" class="form-control" />
-                <span asp-validation-for="Title" class="text-danger"></span>
+        .form-container h2 {
+            text-align: center;
+            color: #163A70;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-container p {
+            text-align: center;
+            color: #555;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #1C1C1C;
+        margin-bottom: 5px;
+    }
+
+    .form-group {
+        margin-bottom: 33px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #E3EAF5;
+        padding: 12px;
+        background: #F8F9FA;
+        color: #1C1C1C;
+        font-size: 16px;
+    }
+
+        .form-control:focus {
+            border-color: #4A90E2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+        }
+
+    .btn-submit {
+        background: #163A70;
+        border: none;
+        border-radius: 8px;
+        padding: 12px;
+        font-weight: 600;
+        font-size: 16px;
+        width: 100%;
+        color: white;
+        transition: background 0.3s, transform 0.2s;
+        margin-bottom: 10px;
+    }
+
+        .btn-submit:hover {
+            background: #FFB300;
+            transform: scale(1.03);
+        }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+        padding: 12px;
+        font-size: 16px;
+        border-radius: 8px;
+        width: 100%;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+    .text-danger {
+        font-size: 0.9rem;
+        margin-top: -10px;
+        margin-bottom: 12px;
+        display: block;
+    }
+
+    .custom-select-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .custom-select {
+        position: relative;
+    }
+
+    .custom-select-trigger {
+        padding: 10px 12px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        background: #fff;
+        cursor: pointer;
+        font-size: 1rem;
+        color: #495057;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .custom-select-trigger:after {
+            content: "▼";
+            font-size: 12px;
+            color: #6c757d;
+            transition: transform 0.2s;
+        }
+
+    .custom-select.open .custom-select-trigger:after {
+        transform: rotate(180deg);
+    }
+
+    .custom-options {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        border: 1px solid #ced4da;
+        border-top: none;
+        border-radius: 0 0 4px 4px;
+        background: #fff;
+        z-index: 10;
+        max-height: 200px;
+        overflow-y: auto;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .custom-select.open .custom-options {
+        display: block;
+    }
+
+    .custom-option {
+        padding: 10px 12px;
+        font-size: 1rem;
+        color: #495057;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: block;
+        width: 100%;
+    }
+
+        .custom-option:hover {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .custom-option.selected {
+            background-color: #e8f0fe;
+            color: #007bff;
+        }
+
+    .original-select {
+        display: none;
+    }
+
+    input.input-validation-error,
+    textarea.input-validation-error,
+    select.input-validation-error {
+        border-color: #e3342f; /* red */
+        box-shadow: none;
+    }
+
+    .field-validation-error {
+        color: #e3342f;
+        font-size: 0.875rem;
+        margin-top: 0.25rem;
+    }
+
+    select[multiple] option:checked {
+        background-color: #007bff; /* same as hover/select blue */
+        color: white;
+    }
+
+    .form-container {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-container:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+
+</style>
+
+<div class="form-container">
+    <h2>Add New Course</h2>
+    <p>Fill in the course information below</p>
+
+    <form asp-action="SaveAdd" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label asp-for="Title" class="form-label">Course Title</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description" class="form-label">Description</label>
+            <textarea asp-for="Description" class="form-control"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CourseImageFile" class="form-label">Upload Course Image</label>
+            <input type="file" asp-for="CourseImageFile" class="form-control" accept="image/*" />
+            <span asp-validation-for="CourseImageFile" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DifficultyLevel" class="form-label">Difficulty Level</label>
+            <select asp-for="DifficultyLevel" class="form-control original-select">
+                <option value="">Select Difficulty</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+
+            <div class="custom-select-wrapper">
+                <div class="custom-select" id="difficultySelect">
+                    <span class="custom-select-trigger">Select Difficulty</span>
+                    <div class="custom-options">
+                        <span class="custom-option" data-value="Beginner">Beginner</span>
+                        <span class="custom-option" data-value="Intermediate">Intermediate</span>
+                        <span class="custom-option" data-value="Advanced">Advanced</span>
+                    </div>
+                </div>
+                <input type="hidden" asp-for="DifficultyLevel" id="DifficultyLevel" />
             </div>
 
-            <div class="form-group">
-                <label asp-for="Description" class="control-label"></label>
-                <textarea asp-for="Description" class="form-control"></textarea>
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
+            <span asp-validation-for="DifficultyLevel" class="text-danger"></span>
+        </div>
 
-            <div class="form-group">
-                <label asp-for="DifficultyLevel" class="control-label"></label>
-                <select asp-for="DifficultyLevel" class="form-control">
-                    <option value="">Select Difficulty</option>
-                    <option value="Beginner">Beginner</option>
-                    <option value="Intermediate">Intermediate</option>
-                    <option value="Advanced">Advanced</option>
-                </select>
-                <span asp-validation-for="DifficultyLevel" class="text-danger"></span>
-            </div>
+        <div class="form-group">
+            <label asp-for="Duration" class="form-label">Duration</label>
+            <input asp-for="Duration" class="form-control" placeholder="e.g. 4h 30m" />
+            <span asp-validation-for="Duration" class="text-danger"></span>
+        </div>
 
-            <div class="form-group">
-                <label asp-for="SelectedTrackIds" class="control-label"></label>
-                <select asp-for="SelectedTrackIds" class="form-control" multiple>
-                    @foreach (var track in Model.AvailableTracks)
-                    {
-                        <option value="@track.ID">@track.Name</option>
-                    }
-                </select>
-                <span asp-validation-for="SelectedTrackIds" class="text-danger"></span>
-                <small class="text-muted">Hold Ctrl (Windows) or Command (Mac) to select multiple tracks.</small>
-            </div>
+        <div class="form-group">
+            <label asp-for="SelectedTrackIds" class="form-label">Assign to Tracks</label>
+            <select asp-for="SelectedTrackIds" class="form-control" multiple>
+                @foreach (var track in Model.AvailableTracks)
+                {
+                    <option value="@track.ID">@track.Name</option>
+                }
+            </select>
+            <span asp-validation-for="SelectedTrackIds" class="text-danger"></span>
+            <small class="text-muted">Hold Ctrl (Windows) or Command (Mac) to select multiple tracks.</small>
+        </div>
 
-            <div class="form-group mt-3">
-                <button type="submit" class="btn btn-primary">Create</button>
-                <a asp-action="ShowAll" class="btn btn-secondary">Cancel</a>
-            </div>
-        </form>
-    </div>
+        <button type="submit" class="btn btn-submit">Create Course</button>
+        <a asp-action="ShowAll" class="btn btn-secondary">Cancel</a>
+    </form>
 </div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const originalSelect = document.querySelector('select[name="DifficultyLevel"]');
+            const customSelect = document.getElementById('difficultySelect');
+            const customSelectTrigger = customSelect.querySelector('.custom-select-trigger');
+            const customOptions = customSelect.querySelector('.custom-options');
+            const hiddenInput = document.getElementById('DifficultyLevel');
+            const customOptionItems = customSelect.querySelectorAll('.custom-option');
+
+            if (originalSelect.value) {
+                const selectedOption = originalSelect.querySelector(`option[value="${originalSelect.value}"]`);
+                if (selectedOption) {
+                    customSelectTrigger.textContent = selectedOption.textContent;
+                }
+            }
+
+            customSelectTrigger.addEventListener('click', function (e) {
+                e.stopPropagation();
+                customSelect.classList.toggle('open');
+            });
+
+            customOptionItems.forEach(option => {
+                option.addEventListener('click', function () {
+                    customOptionItems.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                    customSelectTrigger.textContent = this.textContent;
+                    hiddenInput.value = this.getAttribute('data-value');
+                    originalSelect.value = this.getAttribute('data-value');
+                    customSelect.classList.remove('open');
+                });
+            });
+
+            document.addEventListener('click', function () {
+                customSelect.classList.remove('open');
+            });
+
+            customOptions.addEventListener('click', function (e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
 }

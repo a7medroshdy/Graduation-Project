@@ -53,7 +53,7 @@ namespace Graduation_Project.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Tracks",
+                name: "CourseTracks",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -172,7 +172,7 @@ namespace Graduation_Project.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Courses",
+                name: "CourseTracks",
                 columns: table => new
                 {
                     ID = table.Column<int>(type: "int", nullable: false)
@@ -230,13 +230,13 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_CourseTracks_Courses_CourseID",
                         column: x => x.CourseID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_CourseTracks_Tracks_TrackID",
                         column: x => x.TrackID,
-                        principalTable: "Tracks",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -263,7 +263,7 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_Enrollments_Courses_CourseID",
                         column: x => x.CourseID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -285,7 +285,7 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_LearningMaterials_Courses_CourseID",
                         column: x => x.CourseID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID");
                 });
 
@@ -306,7 +306,7 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_Projects_Courses_CourseID",
                         column: x => x.CourseID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -327,7 +327,7 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_Quizzes_Courses_CourseID",
                         column: x => x.CourseID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -373,7 +373,7 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_CourseMaterials_Courses_CourseID",
                         column: x => x.CourseID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -495,7 +495,7 @@ namespace Graduation_Project.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_Courses_InstructorID",
-                table: "Courses",
+                table: "CourseTracks",
                 column: "InstructorID");
 
             migrationBuilder.CreateIndex(
@@ -603,13 +603,13 @@ namespace Graduation_Project.Migrations
                 name: "LearningMaterials");
 
             migrationBuilder.DropTable(
-                name: "Tracks");
+                name: "CourseTracks");
 
             migrationBuilder.DropTable(
                 name: "Quizzes");
 
             migrationBuilder.DropTable(
-                name: "Courses");
+                name: "CourseTracks");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");

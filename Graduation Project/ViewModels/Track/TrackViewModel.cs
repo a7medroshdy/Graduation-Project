@@ -10,12 +10,15 @@ namespace Graduation_Project.ViewModels
         [Required(ErrorMessage = "Track name is required.")]
         public string Name { get; set; }
 
+
         [Required(ErrorMessage = "Track description is required.")]
         public string Description { get; set; }
 
+        
         [Display(Name = "Image")]
-        [Required(ErrorMessage = "Image URL is required.")]
+        [Required(ErrorMessage = "Image is required.")]
         public string ImageURL { get; set; }
+
 
         public int StudentCount { get; set; }
 

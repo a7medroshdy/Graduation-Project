@@ -24,14 +24,14 @@ namespace Graduation_Project.Migrations
 
             migrationBuilder.AddColumn<string>(
                 name: "Description",
-                table: "Tracks",
+                table: "CourseTracks",
                 type: "nvarchar(max)",
                 nullable: false,
                 defaultValue: "");
 
             migrationBuilder.AddColumn<string>(
                 name: "ImageURL",
-                table: "Tracks",
+                table: "CourseTracks",
                 type: "nvarchar(max)",
                 nullable: false,
                 defaultValue: "");
@@ -49,7 +49,7 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_CourseLearningMaterial_Courses_CoursesID",
                         column: x => x.CoursesID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -61,7 +61,7 @@ namespace Graduation_Project.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CourseTrack",
+                name: "CourseTracks",
                 columns: table => new
                 {
                     CoursesID = table.Column<int>(type: "int", nullable: false),
@@ -73,13 +73,13 @@ namespace Graduation_Project.Migrations
                     table.ForeignKey(
                         name: "FK_CourseTrack_Courses_CoursesID",
                         column: x => x.CoursesID,
-                        principalTable: "Courses",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_CourseTrack_Tracks_TracksID",
                         column: x => x.TracksID,
-                        principalTable: "Tracks",
+                        principalTable: "CourseTracks",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -91,7 +91,7 @@ namespace Graduation_Project.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_CourseTrack_TracksID",
-                table: "CourseTrack",
+                table: "CourseTracks",
                 column: "TracksID");
         }
 
@@ -102,15 +102,15 @@ namespace Graduation_Project.Migrations
                 name: "CourseLearningMaterial");
 
             migrationBuilder.DropTable(
-                name: "CourseTrack");
+                name: "CourseTracks");
 
             migrationBuilder.DropColumn(
                 name: "Description",
-                table: "Tracks");
+                table: "CourseTracks");
 
             migrationBuilder.DropColumn(
                 name: "ImageURL",
-                table: "Tracks");
+                table: "CourseTracks");
 
             migrationBuilder.AddColumn<int>(
                 name: "CourseID",
@@ -127,7 +127,7 @@ namespace Graduation_Project.Migrations
                 name: "FK_LearningMaterials_Courses_CourseID",
                 table: "LearningMaterials",
                 column: "CourseID",
-                principalTable: "Courses",
+                principalTable: "CourseTracks",
                 principalColumn: "ID");
         }
     }
