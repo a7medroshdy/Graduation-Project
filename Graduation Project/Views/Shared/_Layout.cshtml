@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>@ViewData["Title"] - Learning Platform</title>
+    <title>@ViewData["Title"] - Edulogy Platform</title>
     <meta name="keywords" content="">
     <meta name="description" content="">
     <meta name="author" content="">
@@ -30,10 +30,7 @@
     <link rel="stylesheet" href="~/style.css" />
     <link rel="stylesheet" href="~/css/custom.css" asp-append-version="true">
 
-
-
     <style>
-      
         /* Section styles */
         #tracks {
             padding: 40px 0;
@@ -218,12 +215,14 @@
             scroll-behavior: smooth;
             gap: 30px;
             padding: 0 20px 20px 20px;
-            scrollbar-width: none; /* Firefox */
+            scrollbar-width: none;
+            /* Firefox */
         }
 
-            .course-slider::-webkit-scrollbar {
-                display: none; /* Chrome, Safari, Opera */
-            }
+        .course-slider::-webkit-scrollbar {
+            display: none;
+            /* Chrome, Safari, Opera */
+        }
 
         .course-card {
             min-width: 320px;
@@ -236,30 +235,31 @@
             border: 1px solid #ddd;
         }
 
-            .course-card a {
-                text-decoration: none;
-                color: inherit;
-                display: block; /* Make the entire card clickable */
-            }
+        .course-card a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            /* Make the entire card clickable */
+        }
 
-            .course-card img {
-                width: 100%;
-                border-radius: 12px;
-                margin-bottom: 18px;
-                display: block;
-            }
+        .course-card img {
+            width: 100%;
+            border-radius: 12px;
+            margin-bottom: 18px;
+            display: block;
+        }
 
-            .course-card h3 {
-                font-size: 1.6rem;
-                font-weight: 600;
-                margin-bottom: 10px;
-                color: #333;
-            }
+        .course-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+        }
 
-            .course-card p {
-                color: #666;
-                line-height: 1.6;
-            }
+        .course-card p {
+            color: #666;
+            line-height: 1.6;
+        }
 
         .course-details {
             margin-top: 15px;
@@ -277,7 +277,7 @@
         }
 
         .explore-btn {
-            background-color: #FFC107; 
+            background-color: #FFC107;
             color: #fff;
             padding: 10px 16px;
             border: none;
@@ -291,14 +291,15 @@
             align-items: center;
         }
 
-            .explore-btn svg {
-                margin-left: 6px;
-                vertical-align: middle;
-            }
+        .explore-btn svg {
+            margin-left: 6px;
+            vertical-align: middle;
+        }
 
-            .explore-btn:hover {
-                background-color: #E0A800; /* Darker shade for hover */
-            }
+        .explore-btn:hover {
+            background-color: #E0A800;
+            /* Darker shade for hover */
+        }
 
         /* .btn-wrapper {
             text-align: center;
@@ -328,14 +329,12 @@
             background-color: #E0A800; 
         }
  */
-
-      
     </style>
 
 </head>
 
 <body>
-    
+
 
     <div id="wrapper">
         <header class="header affix">
@@ -361,26 +360,18 @@
 
                             <li><a href="~/#tracks">Tracks</a></li>
                             <li><a href="~/#courses">Courses</a></li>
-                            @if(User.IsInRole("Instructor"))
-                            {
-                                <li><a asp-controller="Dashboard" asp-action="Instructor">Dashboard</a></li>
-                            }
-                            else
-                            {
-                                <li><a asp-controller="Dashboard" asp-action="Student">Dashboard</a></li>
-                            }
+                            <li><a asp-controller="dashboard" asp-action="index">Dashboard</a></li>
                             @* <li><a asp-controller="recommendation" asp-action="recommend">Choose Track</a></li> *@
 
                             <li><a href="page-contact.html">Contact</a></li>
-                            
-
                         </ul>
-                        <ul class="nav navbar-nav navbar-right" >
+                        <ul class="nav navbar-nav navbar-right">
 
                             @if (User.Identity.IsAuthenticated)
                             {
                                 <li>
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="account" asp-action="logout">Log Out</a>
+                                    <a class="nav-link text-dark" asp-area="" asp-controller="account"
+                                        asp-action="logout">Log Out</a>
                                 </li>
                             }
                             else
@@ -402,14 +393,14 @@
             @RenderBody()
         </div>
 
-        <footer class="border-top footer text-muted">
-            <div>
-                &copy; 2024 - Educational_Platform - <a asp-area="" asp-controller="Home"
-                    asp-action="Privacy">Privacy</a>
-            </div>
-        </footer>
+        @* <footer class="border-top footer text-muted">
+        <div>
+        &copy; 2024 - Educational_Platform - <a asp-area="" asp-controller="Home"
+        asp-action="Privacy">Privacy</a>
+        </div>
+        </footer> *@
 
-        
+
         <!-- Additional Template Scripts -->
         <script src="~/js/animate.js"></script>
         <script src="~/js/carousel.js"></script>
@@ -427,7 +418,8 @@
         <!-- jQuery and jQuery Validation Scripts -->
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/jquery.validate.unobtrusive.min.js"></script>
+        <script
+            src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/jquery.validate.unobtrusive.min.js"></script>
 
         @await RenderSectionAsync("Scripts", required: false)
     </div>
