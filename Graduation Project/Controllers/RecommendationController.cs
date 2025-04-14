@@ -26,10 +26,10 @@ namespace Graduation_Project.Controllers
             _userManager = userManager;
         }
 
-        public IActionResult Index()
+        public IActionResult Recommend()
         {
             RecommendationViewModel obj = new RecommendationViewModel();
-            return View("Index", obj);
+            return View("Recommendation",obj);
         }
 
         [HttpPost]
@@ -65,7 +65,7 @@ namespace Graduation_Project.Controllers
                 obj.ID = 1; // recommendation.ID
                 obj.FirstName = root.GetProperty("results")[0].GetProperty("name").GetProperty("first").GetString();
 
-                return View("Index", obj);
+                return View("Recommendation", obj);
             }
             catch (HttpRequestException ex)
             {
@@ -80,7 +80,7 @@ namespace Graduation_Project.Controllers
             // Recommendation rec = await _recRepo.GetByIdAsync(obj.ID);
             // rec.Feedback = obj.FeedBack - '0';
             // await _recRepo.UpdateAsync(rec);
-            return View("Index", obj);
+            return View("Recommendation", obj);
         }
     }
 }
