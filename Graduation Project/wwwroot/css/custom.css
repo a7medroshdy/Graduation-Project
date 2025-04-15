@@ -20,17 +20,66 @@ body {
     color: #1C1C1C;
 }
 
-.affix-top,
-.affix {
-    background-color: #163A70A0 !important;
+.c-navbar {
+    background-color: var(--primary-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    /* border-bottom: 1px solid var(--border-color); */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: wrap;
 }
 
-.navbar a {
-    color: #FFFFFF !important;
+.c-navbar-left,
+.c-navbar-right,
+.c-navbar-center {
+    display: flex;
+    align-items: center;
 }
 
-.navbar a:hover {
-    color: #FFB300 !important;
+.c-navbar-center {
+    gap: 3rem;
+    flex: 1;
+    justify-content: center;
+}
+
+.c-navbar-right {
+    gap: 3rem;
+}
+
+.c-nav-link {
+    font-size: large;
+    color: var(--background-color);
+    text-decoration: none;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.c-nav-link:hover {
+    color: var(--yellow);
+}
+
+.c-nav-link.active {
+    color: var(--primary-color);
+    font-weight: 600;
+    position: relative;
+}
+
+.c-nav-link.active::after,
+.c-nav-link:hover::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--yellow);
+    border-radius: 1px;
 }
 
 /* Buttons */
@@ -186,23 +235,6 @@ input[type="radio"]:checked+.emoji {
 .small-desc {
     color: #666;
     opacity: 0.8;
-}
-
-
-.navbar-nav {
-    display: flex;
-    justify-content: center;
-    flex: 1;
-    font-size: 17px;
-    font-weight: bold
-}
-
-.navbar-center {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    justify-content: center;
 }
 
 .list-inline a {
@@ -501,7 +533,7 @@ select.input-validation-error {
 
 .field-validation-error {
     color: #e3342f;
-    font-size: 0.875rem;
+    font-size: 0.9em;
     margin-top: 0.25rem;
 }
 
