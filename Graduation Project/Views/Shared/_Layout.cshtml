@@ -400,7 +400,6 @@
         </div>
         </footer> *@
 
-
         <!-- Additional Template Scripts -->
         <script src="~/js/animate.js"></script>
         <script src="~/js/carousel.js"></script>
@@ -424,5 +423,9 @@
         @await RenderSectionAsync("Scripts", required: false)
     </div>
 </body>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
 
 </html>

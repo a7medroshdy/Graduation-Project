@@ -15,8 +15,10 @@ namespace Graduation_Project.ViewModels
         public string Description { get; set; }
 
         
-        [Display(Name = "Image")]
-        [Required(ErrorMessage = "Image is required.")]
+        [Display(Name = "Track Poster")]
+        [Required(ErrorMessage = "Please upload an image for the track.")]
+        public IFormFile TrackImageFile { get; set; }
+
         public string ImageURL { get; set; }
 
 

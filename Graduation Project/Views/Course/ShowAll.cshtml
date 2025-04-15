@@ -2,150 +2,9 @@
 @model IEnumerable<ShowAllCourseViewModel>
 
 @{
-    ViewData["Title"] = "All CourseTracks";
+    ViewData["Title"] = "Courses";
 }
 
-<style>
-    /* Scoped styles for the All Courses page */
-    .all-courses-section {
-        padding: 60px 0;
-        background-color: #f9f9f9;
-    }
-
-    .all-courses-container {
-        max-width: 1300px;
-        margin: 0 auto;
-        padding: 0 20px;
-    }
-
-    .all-courses-intro-section {
-        text-align: center;
-        margin-bottom: 60px;
-    }
-
-    .all-courses-intro-title {
-        font-size: 3.2rem;
-        font-weight: 700;
-        color: #163A70;
-        margin-bottom: 20px;
-    }
-
-    .all-courses-intro-text {
-        font-size: 1.8rem;
-        color: #555;
-        line-height: 1.7;
-    }
-
-    .all-courses-search-container {
-        display: flex;
-        justify-content: center;
-        margin-bottom: 40px;
-    }
-
-    .all-courses-search-bar {
-        width: 500px;
-        padding: 14px 24px;
-        border: 1px solid #ddd;
-        border-radius: 10px;
-        font-size: 1.2rem;
-        outline: none;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease;
-        background-color: #fff;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    }
-
-        .all-courses-search-bar:focus {
-            border-color: #163A70;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-        }
-
-    .all-courses-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 30px;
-        justify-content: center;
-    }
-
-    .all-courses-card {
-        width: 100%;
-        max-width: 340px;
-        border: none;
-        border-radius: 16px;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-        overflow: hidden;
-        background: #fff;
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-        .all-courses-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
-        }
-
-        .all-courses-card img {
-            width: 100%;
-            height: 220px;
-            object-fit: cover;
-            border-top-left-radius: 16px;
-            border-top-right-radius: 16px;
-        }
-
-    .all-courses-card-body {
-        padding: 25px;
-    }
-
-    .all-courses-card-title {
-        color: #163A70;
-        font-weight: 700;
-        font-size: 2.2rem;
-        margin-bottom: 15px;
-        line-height: 1.3;
-    }
-
-    .all-courses-card-text {
-        line-height: 1.7;
-        font-size: 1.3rem;
-        color: #666;
-        margin-bottom: 20px;
-    }
-
-    .all-courses-details {
-        margin-top: 20px;
-        font-size: 1.2rem;
-        color: #1C1C1C;
-        text-align: left;
-        padding-top: 15px;
-        border-top: 1px solid #eee;
-    }
-
-        .all-courses-details p {
-            margin-bottom: 10px;
-        }
-
-    .all-courses-btn {
-        margin-top: 25px;
-        background-color: #163A70;
-        color: white;
-        padding: 14px 28px;
-        border-radius: 10px;
-        font-weight: 700;
-        display: block;
-        text-align: center;
-        text-decoration: none;
-        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-        font-size: 1.3rem;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-    }
-
-        .all-courses-btn:hover {
-            background-color: #FFB300;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-            transform: translateY(-2px);
-            color: white;
-        }
-</style>
-
-@* Main content of the All Courses page  *@
 <section class="all-courses-section">
     <div class="all-courses-container">
         <div class="all-courses-intro-section">
@@ -158,10 +17,8 @@
         </div>
 
         <div class="all-courses-search-container">
-            <input type="text"
-                   id="courseSearch"
-                   class="all-courses-search-bar"
-                   placeholder="Search courses by title..." />
+            <input type="text" id="courseSearch" class="all-courses-search-bar"
+                placeholder="Search courses by title..." />
         </div>
 
         <div class="all-courses-row" id="coursesContainer">
@@ -178,7 +35,7 @@
                             <p><strong>🎓 Level:</strong> @course.DifficultyLevel</p>
                             <p><strong>⭐ Enrolled:</strong> @course.EnrolledCount</p>
                         </div>
-                        <a href="#" class="all-courses-btn">View Course</a>
+                        <a href="#" class="btn btn-primary">View Course</a>
                     </div>
                 </div>
             }

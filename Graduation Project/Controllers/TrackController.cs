@@ -2,6 +2,7 @@
 using Graduation_Project.Repositories;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
@@ -56,27 +57,44 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> SaveAdd(TrackViewModel viewModel)
         {
-            if (ModelState.IsValid)
+            var trackExists = await _trackRepo.GetByNameAsync(viewModel.Name, "Name");
+
+            if (trackExists != null)
             {
-                Track trackExist = await _trackRepo.GetByNameAsync(viewModel.Name);
-
-                if (trackExist != null)
-                {
-                    ModelState.AddModelError("Name", "A track with this name already exists.");
-                    return View("Add", viewModel);
-                }
-
-                Track newTrack = new Track()
-                {
-                    Name = viewModel.Name,
-                    Description = viewModel.Description,
-                    ImageURL = viewModel.ImageURL
-                };
-
-                await _trackRepo.CreateAsync(newTrack);
-                return RedirectToAction("ShowAll");
+                ModelState.AddModelError("Name", "A course with this title already exists.");
+                return View("Add", viewModel);
             }
-            return View("Add", viewModel);
+
+            // Handle image saving
+            string uniqueFileName = null;
+
+            if (viewModel.TrackImageFile != null && viewModel.TrackImageFile.Length > 0)
+            {
+                var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "tracks");
+
+                Directory.CreateDirectory(uploadsFolder); // ensure the folder exists
+
+                var fileExtension = Path.GetExtension(viewModel.TrackImageFile.FileName);
+
+                uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
+
+                var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await viewModel.TrackImageFile.CopyToAsync(stream);
+                }
+            }
+
+            Track track = new Track()
+            {
+                Name = viewModel.Name,
+                Description = viewModel.Description,
+                ImageURL = $"/images/tracks/{uniqueFileName}" // Save path relative to wwwroot
+            };
+
+            await _trackRepo.CreateAsync(track);
+            return RedirectToAction("ShowAll");
         }
 
         public async Task<IActionResult> Edit(int Id)
