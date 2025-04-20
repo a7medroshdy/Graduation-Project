@@ -189,7 +189,6 @@ hr {
 }
 
 .user-card h3 {
-    margin: 0;
     font-size: 1.5em;
 }
 
@@ -735,4 +734,8 @@ select[multiple] option:checked {
     border: 1px solid #ccc;
     border-radius: 8px;
     background-color: #f9f9f9;
+}
+
+.rec-track {
+    margin: 10px;
 }

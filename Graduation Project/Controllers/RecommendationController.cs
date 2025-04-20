@@ -36,10 +36,11 @@ namespace Graduation_Project.Controllers
         [Authorize]
         public async Task<IActionResult> CreateRecommendation(RecommendationViewModel obj)
         {
+            obj.Skills.Replace(' ', '$');
             try
             {
                 // Step 1: Fetch data from the Random User API
-                var apiUrl = "https://randomuser.me/api/";
+                var apiUrl = "http://127.0.0.1:5000/" + obj.Skills;
                 var response = await _httpClient.GetAsync(apiUrl);
 
                 // Step 2: Ensure the request was successful
@@ -53,7 +54,7 @@ namespace Graduation_Project.Controllers
 
                 var user = await _userManager.GetUserAsync(User);
 
-                // obj.Track = await _repo.GetByNameAsync(root.GetProperty("results")[0].GetString());
+                obj.Track = await _trackRepo.GetByNameAsync(root.GetProperty("track").GetString());
                 // Recommendation recommendation = new Recommendation {
                 //     TrackID = obj.Track.ID,
                 //     StudentID = user.Id,
@@ -63,7 +64,7 @@ namespace Graduation_Project.Controllers
                 // await _recRepo.CreateAsync(recommendation);
 
                 obj.ID = 1; // recommendation.ID
-                obj.FirstName = root.GetProperty("results")[0].GetProperty("name").GetProperty("first").GetString();
+                // obj.FirstName = root.GetProperty("results")[0].GetProperty("name").GetProperty("first").GetString();
 
                 return View("Index", obj);
             }

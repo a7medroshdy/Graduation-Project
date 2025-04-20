@@ -115,17 +115,11 @@ namespace Graduation_Project.Controllers
         [HttpPost]
         public async Task<IActionResult> SaveEdit(TrackViewModel viewModel)
         {
-            if (ModelState.IsValid)
-            {
-                var track = await _trackRepo.GetByIdAsync(viewModel.ID);
-                track.Name = viewModel.Name;
-                track.ImageURL = viewModel.ImageURL;
-                track.Description = viewModel.Description;
-                await _trackRepo.UpdateAsync(track);
-                return RedirectToAction("ShowAll");
-            }
-
-            return View("Edit", viewModel);
+            var track = await _trackRepo.GetByIdAsync(viewModel.ID);
+            track.Name = viewModel.Name;
+            track.Description = viewModel.Description;
+            await _trackRepo.UpdateAsync(track);
+            return RedirectToAction("ShowAll");
         }
 
         public async Task<IActionResult> Delete(int Id)

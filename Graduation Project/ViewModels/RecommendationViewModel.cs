@@ -12,7 +12,7 @@ namespace Graduation_Project.ViewModels
 
         public Track? Track;
 
-        [Required(ErrorMessage = "Please enter your skills below.")]
+        [Required(ErrorMessage = "Please enter your skills/interests separated by a comma below.")]
         [RegularExpression(@"^\s*[A-Za-z]+(?:\s+[A-Za-z]+)*(?:\s*,\s*[A-Za-z]+(?:\s+[A-Za-z]+)*)*\s*,?\s*$", ErrorMessage = "Please enter your skills as alphabetic characters and separate every two skills with a \", \"")]
         public string Skills { get; set; }
 

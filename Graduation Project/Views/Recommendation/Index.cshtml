@@ -23,11 +23,11 @@
                 <button type="submit" class="btn-primary rec-btn">Recommend</button>
             </form>
 
-            @if (Model.FirstName != null)
+            @if (Model.Track != null)
             {
                 <hr>
                 <div class="user-card wow slideInUp rec-result">
-                    <h3>@Model.FirstName</h3>
+                    <h3 class="rec-track">@Model.Track.Name</h3>
 
                     <div class="feedback-container">
                         @if (Model.FeedBack == null)
