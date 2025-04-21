@@ -4,37 +4,36 @@
     ViewData["Title"] = "Dashboard";
 }
 
-<div class="block"></div>
-<div class="dashboard-container container">
-    <!-- Stats Section -->
-    <div class="stats-section section">
+<div class="my-box">
+    <div class="stats-section">
         <div class="stat-card">
-            <p>Total Courses Enrolled</p>
-            <h3>5</h3>
+            <h4 class="section-title">Total Courses Enrolled</h4>
+            <h3 class="stat-number">5</h3>
         </div>
         <div class="stat-card">
-            <p>Quizzes Attempted</p>
-            <h3>12</h3>
+            <h4 class="section-title">Quizzes Attempted</h4>
+            <h3 class="stat-number">12</h3>
         </div>
     </div>
-
-    <!-- Career Track -->
-    <div class="career-section section">
-        <h2>Your Recommended Career Track</h2>
+    <hr>
+    <div class="career-section">
+        <h2 class="section-title">Your Recommended Career Track</h2>
         <div class="career-card">
-            <h3>Data Scientist</h3>
-            <p>Based on your interests and course activity, Data Scientist is a great path for you. Keep up the
-                progress!</p>
+            <h3 class="career-title">Data Science</h3>
+            <p class="career-description">
+                Based on your interests and course activity, <strong>Data Science</strong> is a great path for you.
+                Keep up the progress!
+            </p>
         </div>
     </div>
 
-    <!-- Enrolled Courses -->
-    <div class="courses-section section">
-        <h2>Your Courses</h2>
+    <hr>
+    <h2 class="section-title">Your Courses</h2>
+    <div class="course-section">
 
         <div class="course-card">
-            <div>
-                <strong>Python for Beginners</strong>
+            <div class="course-info">
+                <strong class="course-title">Python for Beginners</strong>
                 <div class="progress-bar">
                     <div class="progress-fill" style="width: 80%;"></div>
                 </div>
