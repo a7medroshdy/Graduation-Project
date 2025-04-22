@@ -95,7 +95,7 @@ namespace Graduation_Project.Controllers
         }
 
 
-        [Authorize(Roles = "Student")]
+        //[Authorize(Roles = "Student")]
         public async Task<IActionResult> DeleteEnrollment(int id)
         {
             var user = await userManager.GetUserAsync(User);
@@ -119,3 +119,11 @@ namespace Graduation_Project.Controllers
         }
     }
 }
+
+
+
+//Home page ( Front --> ba2et el sections )
+//Dashboard ( Front )
+
+//Edit , delete for Course ( back , front )
+//Edit , delete for Track ( back , front )

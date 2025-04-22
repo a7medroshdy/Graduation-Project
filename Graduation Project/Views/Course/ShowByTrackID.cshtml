@@ -92,28 +92,26 @@
             margin-bottom: 10px;
         }
 
-    .all-courses-btn {
-        margin-top: 25px;
-        background-color: #163A70;
-        color: white;
-        padding: 14px 28px;
+    .btn-back-to-tracks {
+        background-color: #6c757d;
+        color: #fff;
+        padding: 12px 28px;
+        font-size: 1.5rem;
+        font-weight: 600;
         border-radius: 10px;
-        font-weight: 700;
-        display: block;
-        text-align: center;
         text-decoration: none;
-        transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
-        font-size: 1.3rem;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: background-color 0.3s ease, transform 0.2s ease;
     }
 
-        .all-courses-btn:hover {
-            background-color: #FFB300;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        .btn-back-to-tracks:hover {
+            background-color: #5a6268;
             transform: translateY(-2px);
             color: white;
         }
 </style>
+
 
 <section class="all-courses-section">
     <div class="all-courses-container">
@@ -139,8 +137,8 @@
                            placeholder="Search courses by title..." />
                 </div>
             </div>
-            
-            <div class="all-courses-row">
+
+            <div class="all-courses-row" id="coursesContainer">
                 @foreach (var course in Model)
                 {
                     <div class="all-courses-card">
@@ -162,7 +160,10 @@
         }
 
         <div style="text-align: center; margin-top: 40px;">
-            <a asp-action="ShowAll" asp-controller="Track" class="btn btn-secondary" style="padding: 12px 24px; border-radius: 8px; font-weight: 600;">Back to All Tracks</a>
+            <a asp-action="ShowAll" asp-controller="Track"
+               class="btn-back-to-tracks">
+                ← Back to All Tracks
+            </a>
         </div>
     </div>
 </section>
@@ -181,9 +182,9 @@
             const title = titleElement.textContent.toLowerCase();
 
             if (title.includes(searchTerm)) {
-                card.style.display = '';
+                card.style.display = ''; // Show the card
             } else {
-                card.style.display = 'none';
+                card.style.display = 'none'; // Hide the card
             }
         });
     });

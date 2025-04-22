@@ -23,7 +23,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> ShowAll()
         {
 
-            List<TrackViewModel> obj = new List<TrackViewModel>();
+            List<ShowAllTrackViewModel> obj = new List<ShowAllTrackViewModel>();
 
             foreach (var track in await _trackRepo.GetAllWithCoursesAsync())
             {
@@ -33,7 +33,7 @@ namespace Graduation_Project.Controllers
                     sCount += (await _enRepo.GetByCourseIDAsync(course.ID)).Count();
                 }
 
-                obj.Add(new TrackViewModel
+                obj.Add(new ShowAllTrackViewModel
                 {
                     ID = track.ID,
                     Name = track.Name,
@@ -61,7 +61,7 @@ namespace Graduation_Project.Controllers
 
             if (trackExists != null)
             {
-                ModelState.AddModelError("Name", "A course with this title already exists.");
+                ModelState.AddModelError("Name", "A track with this title already exists.");
                 return View("Add", viewModel);
             }
 
@@ -97,9 +97,9 @@ namespace Graduation_Project.Controllers
             return RedirectToAction("ShowAll");
         }
 
-        public async Task<IActionResult> Edit(int Id)
+        public async Task<IActionResult> Edit(int id)
         {
-            Track track = await _trackRepo.GetByIdAsync(Id);
+            Track track = await _trackRepo.GetByIdAsync(id);
 
             TrackViewModel viewModel = new TrackViewModel()
             {
@@ -115,12 +115,56 @@ namespace Graduation_Project.Controllers
         [HttpPost]
         public async Task<IActionResult> SaveEdit(TrackViewModel viewModel)
         {
-            var track = await _trackRepo.GetByIdAsync(viewModel.ID);
-            track.Name = viewModel.Name;
-            track.Description = viewModel.Description;
-            await _trackRepo.UpdateAsync(track);
-            return RedirectToAction("ShowAll");
+            if (ModelState.IsValid)
+            {
+                //var existingTrackWithSameName = await _trackRepo.GetByNameAsync(viewModel.Name);
+
+                //if (existingTrackWithSameName != null && existingTrackWithSameName.ID != viewModel.ID)
+                //{
+                //    ModelState.AddModelError("Name", "A track with this title already exists.");
+                //    return View("Edit", viewModel);
+                //}
+
+                var track = await _trackRepo.GetByIdAsync(viewModel.ID);
+
+                track.Name = viewModel.Name;
+                track.Description = viewModel.Description;
+
+                // Handle updated image if a new one is provided
+                if (viewModel.TrackImageFile != null && viewModel.TrackImageFile.Length > 0)
+                {
+                    var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "tracks");
+
+                    Directory.CreateDirectory(uploadsFolder); // ensure folder exists
+
+                    var fileExtension = Path.GetExtension(viewModel.TrackImageFile.FileName);
+                    var uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
+                    var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await viewModel.TrackImageFile.CopyToAsync(stream);
+                    }
+
+                    // Optional: Delete the old image file if needed
+                    if (!string.IsNullOrEmpty(track.ImageURL))
+                    {
+                        var oldImagePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", track.ImageURL.TrimStart('/'));
+                        if (System.IO.File.Exists(oldImagePath))
+                        {
+                            System.IO.File.Delete(oldImagePath);
+                        }
+                    }
+
+                    track.ImageURL = $"/images/tracks/{uniqueFileName}";
+                }
+                await _trackRepo.UpdateAsync(track);
+                return RedirectToAction("ShowAll");
+            }
+
+            return View("Edit", viewModel);
         }
+
 
         public async Task<IActionResult> Delete(int Id)
         {
