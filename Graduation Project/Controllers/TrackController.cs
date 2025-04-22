@@ -54,7 +54,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = "Admin")]
+        //[Authorize(Roles = "Admin")]
         public async Task<IActionResult> SaveAdd(TrackViewModel viewModel)
         {
             var trackExists = await _trackRepo.GetByNameAsync(viewModel.Name, "Name");

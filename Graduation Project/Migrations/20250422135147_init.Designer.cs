@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Graduation_Project.Migrations
 {
     [DbContext(typeof(ApplicationDBContext))]
-    [Migration("20250413160012_UpdateOnNavigationProps")]
-    partial class UpdateOnNavigationProps
+    [Migration("20250422135147_init")]
+    partial class init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
