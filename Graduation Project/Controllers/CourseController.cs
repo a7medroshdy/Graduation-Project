@@ -16,7 +16,7 @@ namespace Graduation_Project.Controllers
         private readonly ICourseTrackRepo _courseTrackRepo;
         private readonly UserManager<ApplicationUser> _userManager;
 
-        public CourseController(ICourseRepo courseRepo,IEnrollmentRepo enrollmentRepo , ITrackRepo trackRepo, ICourseTrackRepo courseTrackRepo,
+        public CourseController(ICourseRepo courseRepo, IEnrollmentRepo enrollmentRepo, ITrackRepo trackRepo, ICourseTrackRepo courseTrackRepo,
             UserManager<ApplicationUser> userManager)
         {
             _trackRepo = trackRepo;
@@ -30,8 +30,8 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> ShowAll()
         {
             var obj = new List<ShowAllCourseViewModel>();
-            
-            foreach(var course in await _courseRepo.GetAllWithEnrollmentsAsync())
+
+            foreach (var course in await _courseRepo.GetAllWithEnrollmentsAsync())
             {
                 var Instructor = await _userManager.FindByIdAsync(course.InstructorID);
 
@@ -73,7 +73,7 @@ namespace Graduation_Project.Controllers
                 }
                 );
             }
-            var track = await _trackRepo.GetByIdAsync( TrackID );
+            var track = await _trackRepo.GetByIdAsync(TrackID);
             ViewBag.trackname = track.Name;
             return View("ShowByTrackID", obj);
         }
@@ -111,13 +111,13 @@ namespace Graduation_Project.Controllers
                 if (viewModel.CourseImageFile != null && viewModel.CourseImageFile.Length > 0)
                 {
                     var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "courses");
-                    
+
                     Directory.CreateDirectory(uploadsFolder); // ensure the folder exists
 
                     var fileExtension = Path.GetExtension(viewModel.CourseImageFile.FileName);
-                    
+
                     uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
-                    
+
                     var filePath = Path.Combine(uploadsFolder, uniqueFileName);
 
                     using (var stream = new FileStream(filePath, FileMode.Create))

@@ -72,7 +72,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> DisplayEnrolledCourses()
         {
             var user = await userManager.GetUserAsync(User);
-            var Courses = enrollmentRepo.GetByStudentID(user.Id);
+            var Courses = await enrollmentRepo.GetCoursesByStudentID(user.Id);
 
             List<EnrolledCoursesViewModel> enrolledCourses = new List<EnrolledCoursesViewModel>();
 

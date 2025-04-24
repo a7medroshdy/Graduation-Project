@@ -32,6 +32,8 @@ namespace Graduation_Project
             builder.Services.AddScoped<ICourseTrackRepo, CourseTrackRepo>();
             builder.Services.AddScoped<IRecommendationRepo, RecommendationRepo>();
             builder.Services.AddScoped<ILearningMaterialRepo, LearningMaterialRepo>();
+            builder.Services.AddScoped<ICourseMaterialRepo, CourseMaterialRepo>();
+            builder.Services.AddScoped<ICompletedMaterialRepo, CompletedMaterialRepo>();
 
             var app = builder.Build();
 
