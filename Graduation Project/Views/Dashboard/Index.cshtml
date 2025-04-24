@@ -5,12 +5,25 @@
 }
 
 <div class="my-box">
+    <div class="stats-section">
+        <div class="stat-card">
+            <h4 class="section-title">Total Courses Enrolled</h4>
+            <h3 class="stat-number">5</h3>
+        </div>
+        <div class="stat-card">
+            <h4 class="section-title">Quizzes Attempted</h4>
+            <h3 class="stat-number">12</h3>
+        </div>
+    </div>
+
+    <hr>
     <div class="career-section">
         <h2 class="section-title">Your Recommended Career Track</h2>
         <div class="career-card">
-            <h3 class="career-title">@Model.LastRecommendation.Track.Name</h3>
+            <h3 class="career-title">Data Science</h3>
             <p class="career-description">
-                Based on your interests and skills, <strong>@Model.LastRecommendation.Track.Name</strong> is a great path for you.
+                Based on your interests and course activity, <strong>Data Science</strong> is a great path for you.
+                Keep up the progress!
             </p>
         </div>
     </div>
