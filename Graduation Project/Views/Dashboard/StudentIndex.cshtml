@@ -15,13 +15,16 @@
                     recommended track for you.
                 </p>
             } else {
-                <p class="career-description">You haven't been recommended a track before</p>
-                <a asp-action="index" asp-controller="recommendation" class="btn btn-primary">Get a track recommendation</a>
+                <p class="career-description cent-p">You haven't been recommended a track before</p>
+                <div class="btn-wrapper">
+                    <a asp-action="index" asp-controller="recommendation" class="btn btn-primary">Get a track recommendation</a>
+                </div>
             }
         </div>
     </div>
 
     <hr>
+
     <h2 class="section-title">Your Courses</h2>
     <div class="all-courses-row" id="coursesContainer">
         @if (Model.CoursesProgress != null) {
@@ -41,12 +44,14 @@
                         <div class="progress-container">
                             <div class="progress-bar" style="width: @progress"></div>
                         </div>
-                        <a href="#" class="all-courses-btn">View Course</a>
+                        <div class="btn-wrapper">
+                            <a href="#" class="all-courses-btn">View Course</a>
+                        </div>
                     </div>
                 </div>
             }
         } else {
-            <h3>You are currently not enrolled in any course.</h3>
+            <p>You are currently not enrolled in any course.</p>
         }
     </div>
 </div>

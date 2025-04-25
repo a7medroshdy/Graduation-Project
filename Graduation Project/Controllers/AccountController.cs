@@ -20,10 +20,10 @@ namespace Graduation_Project.Controllers
             this.roleManager = roleManager;
         }
 
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
             RegisterViewModel model = new RegisterViewModel();
-            var roles = roleManager.Roles.ToList();
+            var roles = await roleManager.Roles.ToListAsync();
 
             foreach (var item in roles)
             {

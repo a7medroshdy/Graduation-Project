@@ -32,8 +32,19 @@ namespace Graduation_Project.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Course?> GetWithEnrollments(int ID) {
+        public async Task<Course?> GetWithEnrollments(int ID)
+        {
             return await _context.Courses.Include(c => c.Enrollments).Where(c => c.ID == ID).FirstOrDefaultAsync();
+        }
+
+        public async Task<List<Course>?> GetByInstructorIDAsync(string ID, bool WithEnrollments)
+        {
+            if (WithEnrollments)
+            {
+                return await _context.Courses.Include(c => c.Enrollments).Where(c => c.InstructorID == ID).ToListAsync();
+            }
+
+            return await _context.Courses.Where(c => c.InstructorID == ID).ToListAsync();
         }
     }
 }

@@ -9,6 +9,6 @@ namespace Graduation_Project.Repositories.Interfaces
         public Task<List<Course>?> GetCoursesByStudentID(string StudentID);
         public bool IsStudentEnrolledInCourse(int ID, string StudentID);
         public Enrollment GetByIDAndStudentID(int ID, string StudentID);
-        public Task<List<Enrollment>?> GetByStudentIDAsync(string StudentID);
+        public Task<List<Enrollment>> GetByStudentIDAsync(string StudentID);
     }
 }

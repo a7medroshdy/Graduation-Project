@@ -17,9 +17,11 @@ namespace Graduation_Project.Controllers
         private readonly IRecommendationRepo recRepo;
         private readonly ICourseRepo courseRepo;
         private readonly UserManager<ApplicationUser> _userManager;
+        public readonly RoleManager<IdentityRole> roleManager;
 
-        public DashboardController(UserManager<ApplicationUser> userManager, IEnrollmentRepo e, ICourseRepo cr, ICompletedMaterialRepo cmpr, ICourseMaterialRepo cmr, IRecommendationRepo rr)
+        public DashboardController(RoleManager<IdentityRole> rm, UserManager<ApplicationUser> userManager, IEnrollmentRepo e, ICourseRepo cr, ICompletedMaterialRepo cmpr, ICourseMaterialRepo cmr, IRecommendationRepo rr)
         {
+            roleManager = rm;
             recRepo = rr;
             compRepo = cmpr;
             cmRepo = cmr;
@@ -32,27 +34,55 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Index()
         {
             DashboardViewModel obj = new DashboardViewModel();
-
             var user = await _userManager.GetUserAsync(User);
-            List<Enrollment>? enrollments = await enRepo.GetByStudentIDAsync(user.Id);
-            obj.LastRecommendation = await recRepo.GetLastRecommendationAsync(user.Id);
 
-            if (enrollments != null)
+            if (User.IsInRole("Student") || User.IsInRole("Admin"))
             {
-                obj.CoursesProgress = new List<Tuple<ShowAllCourseViewModel, int>>();
+                List<Enrollment>? enrollments = await enRepo.GetByStudentIDAsync(user.Id);
+                obj.LastRecommendation = await recRepo.GetLastRecommendationAsync(user.Id);
 
-                foreach (var enr in enrollments)
+                if (enrollments.Count != 0)
                 {
-                    Course course = await courseRepo.GetWithEnrollments(enr.CourseID);
-                    List<LearningMaterial>? materials = await cmRepo.GetByCourseIDAsync(course.ID);
+                    obj.CoursesProgress = new List<Tuple<ShowAllCourseViewModel, int>>();
 
-                    int total = materials.Count, completed = 0;
-                    foreach (var material in materials)
+                    foreach (var enr in enrollments)
                     {
-                        completed += (await compRepo.CheckIfCompletedAsync(enr.ID, material.ID)) ? 1 : 0;
-                    }
+                        Course course = await courseRepo.GetWithEnrollments(enr.CourseID);
+                        List<LearningMaterial>? materials = await cmRepo.GetByCourseIDAsync(course.ID);
 
-                    ShowAllCourseViewModel ViewModel = new ShowAllCourseViewModel()
+                        int total = materials.Count, completed = 0;
+                        foreach (var material in materials)
+                        {
+                            completed += (await compRepo.CheckIfCompletedAsync(enr.ID, material.ID)) ? 1 : 0;
+                        }
+
+                        ShowAllCourseViewModel ViewModel = new ShowAllCourseViewModel()
+                        {
+                            Title = course.Title,
+                            Duration = course.Duration,
+                            ImagePath = course.ImagePath,
+                            Description = course.Description,
+                            InstructorName = course.Instructor.FullName,
+                            DifficultyLevel = course.DifficultyLevel,
+                            EnrolledCount = course.Enrollments.Count
+                        };
+
+                        int percentage = (int)Math.Round((float)completed / total);
+                        obj.CoursesProgress.Add(new Tuple<ShowAllCourseViewModel, int>(ViewModel, percentage));
+                    }
+                }
+
+                return View("StudentIndex", obj);
+            }
+
+            List<Course> Courses = await courseRepo.GetByInstructorIDAsync(user.Id, true);
+
+            if (Courses.Count != 0)
+            {
+                obj.Courses = new List<ShowAllCourseViewModel>();
+                foreach (var course in Courses)
+                {
+                    obj.Courses.Add(new ShowAllCourseViewModel()
                     {
                         Title = course.Title,
                         Duration = course.Duration,
@@ -61,14 +91,11 @@ namespace Graduation_Project.Controllers
                         InstructorName = course.Instructor.FullName,
                         DifficultyLevel = course.DifficultyLevel,
                         EnrolledCount = course.Enrollments.Count
-                    };
-
-                    int percentage = (int)Math.Round((float)completed / total);
-                    obj.CoursesProgress.Add(new Tuple<ShowAllCourseViewModel, int>(ViewModel, percentage));
+                    });
                 }
             }
 
-            return View(obj);
+            return View("InstructorIndex", obj);
         }
     }
 }

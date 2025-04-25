@@ -4,6 +4,7 @@ namespace Graduation_Project.ViewModels.Course
 {
     public class ShowAllCourseViewModel
     {
+        public int ID { get; set; }
 
         public string Title { get; set; }
 

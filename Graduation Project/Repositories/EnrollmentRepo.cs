@@ -24,7 +24,7 @@ namespace Graduation_Project.Repositories
                         .ToListAsync();
         }
 
-        public async Task<List<Enrollment>?> GetByStudentIDAsync(string StudentID)
+        public async Task<List<Enrollment>> GetByStudentIDAsync(string StudentID)
         {
             return await _context.Enrollments.Where(e => e.StudentID == StudentID).ToListAsync();
         }

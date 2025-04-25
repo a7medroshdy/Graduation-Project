@@ -10,5 +10,6 @@ namespace Graduation_Project.Repositories.Interfaces
         public Task<ICollection<Course>> GetAllWithEnrollmentsAsync();
         public Task<ICollection<Course>> GetByTrackIdAsync(int TrackID);
         public Task<Course?> GetWithEnrollments(int ID);
+        public Task<List<Course>?> GetByInstructorIDAsync(string ID, bool WithEnrollments);
     }
 }
