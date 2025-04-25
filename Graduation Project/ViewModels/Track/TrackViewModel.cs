@@ -18,7 +18,7 @@ namespace Graduation_Project.ViewModels
         [Display(Name = "Track Poster")]
         public IFormFile? TrackImageFile { get; set; }
 
-        public string ImageURL { get; set; }
+        public string? ImageURL { get; set; }
 
 
     }

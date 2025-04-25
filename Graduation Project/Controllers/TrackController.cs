@@ -57,7 +57,7 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> SaveAdd(TrackViewModel viewModel)
         {
-            var trackExists = await _trackRepo.GetByNameAsync(viewModel.Name, "Name");
+            var trackExists = await _trackRepo.GetByNameAsync(viewModel.Name);
 
             if (trackExists != null)
             {
@@ -130,7 +130,6 @@ namespace Graduation_Project.Controllers
                 track.Name = viewModel.Name;
                 track.Description = viewModel.Description;
 
-                // Handle updated image if a new one is provided
                 if (viewModel.TrackImageFile != null && viewModel.TrackImageFile.Length > 0)
                 {
                     var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "tracks");
@@ -158,6 +157,12 @@ namespace Graduation_Project.Controllers
 
                     track.ImageURL = $"/images/tracks/{uniqueFileName}";
                 }
+                else
+                {
+                    // ⚠️ Ensure the ImageURL is preserved if no new image is uploaded
+                    track.ImageURL = viewModel.ImageURL;
+                }
+
                 await _trackRepo.UpdateAsync(track);
                 return RedirectToAction("ShowAll");
             }
