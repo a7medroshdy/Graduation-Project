@@ -36,7 +36,7 @@ namespace Graduation_Project.Controllers
             DashboardViewModel obj = new DashboardViewModel();
             var user = await _userManager.GetUserAsync(User);
 
-            if (User.IsInRole("Student") || User.IsInRole("Admin"))
+            if (User.IsInRole("Student") )
             {
                 List<Enrollment>? enrollments = await enRepo.GetByStudentIDAsync(user.Id);
                 obj.LastRecommendation = await recRepo.GetLastRecommendationAsync(user.Id);

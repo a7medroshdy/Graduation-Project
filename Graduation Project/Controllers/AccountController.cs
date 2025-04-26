@@ -72,7 +72,7 @@ namespace Graduation_Project.Controllers
                 }
                 foreach (var item in result.Errors)
                 {
-                    ModelState.AddModelError("", item.Description);
+                    ModelState.AddModelError("Password", item.Description);
                 }
             }
             return View("Register", model);
