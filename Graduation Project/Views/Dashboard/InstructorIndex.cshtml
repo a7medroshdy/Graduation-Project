@@ -6,7 +6,8 @@
 
 <div class="my-box">
     <h2 class="section-title">Your Courses</h2>
-    @if (Model.Courses != null) {
+    @if (Model.Courses != null)
+    {
         <div class="all-courses-row" id="coursesContainer">
             @foreach (var course in Model.Courses)
             {
@@ -20,14 +21,16 @@
                             <p><strong>🎓 Level:</strong> @course.DifficultyLevel</p>
                             <p><strong>⭐ Enrolled:</strong> @course.EnrolledCount</p>
                         </div>
-                        <a href="#" class="all-courses-btn">View Course</a>
-                        <a asp-action="edit" asp-controller="course" asp-route-ID=@course.ID class="btn btn-primary">Edit Course</a>
-                        <a asp-action="delete" asp-controller="course" asp-route-ID=@course.ID class="btn btn-danger">Delete Course</a>
+                        <a style="width: 100%" href="#" class="btn btn-primary">View Course</a>
+                        <a style="width: 100%" asp-action="edit" asp-controller="course" class="btn btn-secondary" asp-route-id="@course.ID">Edit</a>
+                        <a style="width: 100%" asp-action="delete" asp-controller="course" class="btn btn-danger" asp-route-Id="@course.ID">Delete</a>
                     </div>
                 </div>
             }
         </div>
-    } else {
+    }
+    else
+    {
         <p class="cent-p">You currently have no courses on this platform.</p>
 
         <div class="btn-wrapper">

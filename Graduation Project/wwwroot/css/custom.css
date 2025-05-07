@@ -807,3 +807,7 @@ select[multiple] option:checked {
 .cent-p {
     text-align: center;
 }
+
+.hei {
+    height: 400px;
+}
