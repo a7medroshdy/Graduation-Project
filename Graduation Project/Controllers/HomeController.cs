@@ -1,5 +1,6 @@
 using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
+using Graduation_Project.ViewModels;
 using Graduation_Project.ViewModels.Course;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
@@ -10,9 +11,11 @@ namespace Graduation_Project.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private readonly ICourseRepo _courseRepo;
+        private readonly ITrackRepo _trepo;
 
-        public HomeController(ILogger<HomeController> logger , ICourseRepo courseRepo)
+        public HomeController(ILogger<HomeController> logger , ICourseRepo courseRepo, ITrackRepo tr)
         {
+            _trepo = tr;
             _logger = logger;
             _courseRepo = courseRepo;
         }
@@ -32,7 +35,16 @@ namespace Graduation_Project.Controllers
                 EnrolledCount = course.Enrollments?.Count() ?? 0
             }).ToList();
 
-            return View(viewModelCourses);
+            int TrackCnt = (await _trepo.GetAllAsync()).Count;
+
+            HomeViewModel obj = new HomeViewModel() {
+                courses = viewModelCourses,
+                CourseCount = courses.Count,
+                TrackCount = TrackCnt,
+                StudentCount = 7382
+            };
+
+            return View(obj);
         }
 
 

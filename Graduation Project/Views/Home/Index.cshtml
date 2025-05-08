@@ -1,6 +1,4 @@
-﻿@using Graduation_Project.ViewModels.Course
-
-@model IEnumerable<ShowAllCourseViewModel>
+﻿@model HomeViewModel
 
 <!doctype html>
 <!--[if IE 9]> <html class="no-js ie9 fixed-layout" lang="en"> <![endif]-->
@@ -9,7 +7,6 @@
 <!--<![endif]-->
 
 <body>
-
     <section id="home" class="video-section js-height-full">
         @* <div class="overlay"></div> *@
         <div class="home-text-wrapper relative container">
@@ -30,7 +27,6 @@
 
                     🎓 Start your journey today and take control of your education!
                 </small>
-
             </div>
         </div>
 
@@ -125,7 +121,7 @@
                 </button>
 
                 <div id="courseSlider" class="course-slider">
-                    @foreach (var course in Model)
+                    @foreach (var course in Model.courses)
                     {
                         <div class="course-card">
                             <a href="#">
@@ -221,8 +217,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <div class="tagline-message text-center">
-                        <h3>Howdy, we are Edulogy, we have brought together the best quality services, offers,
-                            projects for you!</h3>
+                        <h3>Personalized Learning, Smarter Choices!</h3>
                     </div>
                 </div><!-- end col -->
             </div><!-- end row -->
@@ -244,8 +239,12 @@
                     <div class="box m30 hei">
                         <i class="flaticon-computer-tool-for-education"></i>
                         <h4>Guided Learning Journeys</h4>
-                        <p>We don't just recommend careers — we provide a step-by-step course roadmap to get you there
-                            confidently.</p>
+                        <p>
+                            Our platform offers a personalized, step-by-step learning experience tailored to each user's
+                            skills and goals. Whether you're just starting out or looking to specialize,
+                            the system recommends the right career paths and breaks them down into manageable learning
+                            stages — helping you stay focused, motivated, and always moving forward.
+                        </p>
                     </div>
                 </div><!-- end col -->
 
@@ -304,26 +303,25 @@
             <div class="row">
                 <div class="col-lg-4 col-md-4">
                     <div class="stat-count">
-                        <h4 class="stat-timer">1230</h4>
-                        <h3><i class="flaticon-black-graduation-cap-tool-of-university-student-for-head"></i> Happy
+                        <h4>@Model.StudentCount</h4>
+                        <h3><i class="flaticon-black-graduation-cap-tool-of-university-student-for-head"></i> Total
                             Students</h3>
-                        <p>Quisque porttitor eros quis leo pulvinar, at hendrerit sapien iaculis. </p>
                     </div><!-- stat-count -->
                 </div><!-- end col -->
 
                 <div class="col-lg-4 col-md-4">
                     <div class="stat-count">
-                        <h4 class="stat-timer">331</h4>
-                        <h3><i class="flaticon-online-course"></i> Course Done</h3>
-                        <p>Quisque porttitor eros quis leo pulvinar, at hendrerit sapien iaculis. </p>
+                        <h4>@Model.CourseCount</h4>
+                        <h3><i class="flaticon-black-graduation-cap-tool-of-university-student-for-head"></i> Total
+                            Courses</h3>
                     </div><!-- stat-count -->
                 </div><!-- end col -->
 
                 <div class="col-lg-4 col-md-4">
                     <div class="stat-count">
-                        <h4 class="stat-timer">8901</h4>
-                        <h3><i class="flaticon-coffee-cup"></i> Ordered Coffe's</h3>
-                        <p>Quisque porttitor eros quis leo pulvinar, at hendrerit sapien iaculis. </p>
+                        <h4>@Model.TrackCount</h4>
+                        <h3><i class="flaticon-black-graduation-cap-tool-of-university-student-for-head"></i> Total
+                            Tracks</h3>
                     </div><!-- stat-count -->
                 </div><!-- end col -->
             </div><!-- end row -->
@@ -420,14 +418,6 @@
         </div><!-- end container -->
     </div><!-- end copy -->
     </div><!-- end wrapper -->
-
-    <!-- jQuery Files -->
-    <script src="js/jquery.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/carousel.js"></script>
-    <script src="js/animate.js"></script>
-    <script src="js/custom.js"></script>
-    <!-- VIDEO BG PLUGINS -->
 
 </body>
 
