@@ -10,16 +10,12 @@ namespace Graduation_Project.ViewModels
         [Required(ErrorMessage = "Track name is required.")]
         public string Name { get; set; }
 
-
         [Required(ErrorMessage = "Track description is required.")]
         public string Description { get; set; }
 
-        
         [Display(Name = "Track Poster")]
         public IFormFile? TrackImageFile { get; set; }
 
         public string? ImageURL { get; set; }
-
-
     }
 }

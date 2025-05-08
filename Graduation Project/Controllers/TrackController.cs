@@ -22,7 +22,6 @@ namespace Graduation_Project.Controllers
 
         public async Task<IActionResult> ShowAll()
         {
-
             List<ShowAllTrackViewModel> obj = new List<ShowAllTrackViewModel>();
 
             foreach (var track in await _trackRepo.GetAllWithCoursesAsync())
@@ -33,16 +32,14 @@ namespace Graduation_Project.Controllers
                     sCount += (await _enRepo.GetByCourseIDAsync(course.ID)).Count();
                 }
 
-                obj.Add(new ShowAllTrackViewModel
-                {
+                obj.Add(new ShowAllTrackViewModel {
                     ID = track.ID,
                     Name = track.Name,
                     Description = track.Description,
                     ImageURL = track.ImageURL,
                     StudentCount = sCount,
                     CourseCount = track.CourseTracks.Count()
-                }
-                );
+                });
             }
 
             return View("ShowAll", obj);
@@ -170,11 +167,17 @@ namespace Graduation_Project.Controllers
             return View("Edit", viewModel);
         }
 
-
         public async Task<IActionResult> Delete(int Id)
         {
             var track = await _trackRepo.GetByIdWithCoursesAsync(Id);
-            return View("Delete", track);
+            TrackViewModel obj = new TrackViewModel() {
+                ID = Id,
+                Name = track.Name,
+                Description = track.Description,
+                ImageURL = track.ImageURL
+            };
+
+            return View("Delete", obj);
         }
 
         [HttpPost]
