@@ -25,6 +25,7 @@ namespace Graduation_Project
                 .AddEntityFrameworkStores<ApplicationDBContext>();
 
             builder.Services.AddScoped<IQuizRepo, QuizRepo>();
+            builder.Services.AddScoped<IProjectRepo, ProjectRepo>();
             builder.Services.AddScoped<ITrackRepo, TrackRepo>();    
             builder.Services.AddScoped<ICourseRepo, CourseRepo>();
             builder.Services.AddScoped<IQuestionRepo, QuestionRepo>();
