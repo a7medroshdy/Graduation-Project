@@ -46,7 +46,7 @@ namespace Graduation_Project.Controllers
             }
 
             TempData["Success"] = "Successfully enrolled in the course!";
-            return RedirectToAction("MyCourses");
+            return RedirectToAction("Details","Course" , new {id=courseId});
         }
 
 
