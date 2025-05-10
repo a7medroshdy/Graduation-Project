@@ -1,7 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Graduation_Project.ViewModels
+namespace Graduation_Project.ViewModels.Project
 {
     public class AddProjectViewModel
     {

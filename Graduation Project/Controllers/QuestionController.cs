@@ -36,7 +36,7 @@ namespace Graduation_Project.Controllers
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
                 //Course course = await courseRepo.GetByNameAsync(CourseName);
-                bool isEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
+                bool isEnrolled = await enrollmentRepo.IsStudentEnrolledAsync(user.Id,course.ID);
 
                 if (!isEnrolled)
                 {

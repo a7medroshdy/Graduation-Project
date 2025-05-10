@@ -14,9 +14,9 @@ namespace Graduation_Project.Repositories
             this.context = context;
         }
 
-        public async Task<List<Project>> GetAllByCourseIDAsync(int CourseID)
+        public async Task<List<Project>> GetByCourseIdAsync(int courseId)
         {
-            return await context.Projects.Where(p => p.CourseID == CourseID).ToListAsync();
+            return await context.Projects.Where(p => p.CourseID == courseId).ToListAsync();
         }
     }
 }

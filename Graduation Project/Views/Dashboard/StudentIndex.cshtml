@@ -1,20 +1,32 @@
+
 @model DashboardViewModel
 
 @{
     ViewData["Title"] = "Dashboard";
 }
 
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-error" role="alert">
+        <span class="alert-icon">⚠️</span>
+        <span class="alert-text">@TempData["Message"]</span>
+        <button type="button" class="alert-close" onclick="this.parentElement.style.display='none';">&times;</button>
+    </div>
+}
 <div class="my-box">
     <div class="career-section">
         <h2 class="section-title">Your Recommended Career Track</h2>
         <div class="career-card">
-            @if (Model.LastRecommendation != null) {
+            @if (Model.LastRecommendation != null)
+            {
                 <h3 class="career-title">@Model.LastRecommendation.Track.Name</h3>
                 <p class="career-description">
                     Based on your interests and skills, <strong>@Model.LastRecommendation.Track.Name</strong> is a
                     recommended track for you.
                 </p>
-            } else {
+            }
+            else
+            {
                 <p class="career-description cent-p">You haven't been recommended a track before</p>
                 <div class="btn-wrapper">
                     <a asp-action="index" asp-controller="recommendation" class="btn btn-primary">Get a track recommendation</a>
@@ -27,9 +39,11 @@
 
     <h2 class="section-title">Your Courses</h2>
     <div class="all-courses-row" id="coursesContainer">
-        @if (Model.CoursesProgress != null) {
-            @foreach (var (course, progress) in Model.CoursesProgress)
+        @if (Model.CoursesProgress != null)
+        {
+            @for (int i = 0; i < Model.CoursesProgress.Count; i++)
             {
+                var (course, progress) = Model.CoursesProgress[i];
                 <div class="all-courses-card">
                     <img src="@course.ImagePath" alt="@course.Title" />
                     <div class="all-courses-card-body">
@@ -42,16 +56,200 @@
                             <p><strong>⭐ Enrolled:</strong> @course.EnrolledCount</p>
                         </div>
                         <div class="progress-container">
-                            <div class="progress-bar" style="width: @progress"></div>
+                            <div class="progress-bar" style="width: @progress%"></div>
                         </div>
                         <div class="btn-wrapper">
-                            <a href="#" class="all-courses-btn">View Course</a>
+                            <a asp-action="Details" asp-controller="Course" asp-route-id="@course.ID" class="all-courses-btn">View Course</a>
+                            <form asp-action="DeleteEnrollment" asp-controller="Enrollment" method="post" style="display:inline;">
+                                <input type="hidden" name="id" value="@ViewBag.EnrollmentIds[i]" />
+                                <button type="submit" class="all-courses-btn btn-unenroll">Unenroll</button>
+                            </form>
                         </div>
                     </div>
                 </div>
             }
-        } else {
+        }
+        else
+        {
             <p>You are currently not enrolled in any course.</p>
         }
     </div>
 </div>
+
+<style>
+    .my-box {
+        padding: 20px;
+        background: #f5f5f5;
+    }
+
+    .career-section {
+        margin-bottom: 30px;
+    }
+
+    .section-title {
+        font-size: 1.8rem;
+        color: #1a2b4b;
+        margin-bottom: 15px;
+    }
+
+    .career-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .career-title {
+        font-size: 1.5rem;
+        color: #1a2b4b;
+        margin-bottom: 10px;
+    }
+
+    .career-description {
+        color: #333;
+        margin-bottom: 15px;
+    }
+
+    .cent-p {
+        text-align: center;
+    }
+
+    .btn-wrapper {
+        text-align: center;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+
+    .btn-primary {
+        background: #d4a017;
+        color: #fff;
+    }
+
+        .btn-primary:hover {
+            background: #b58900;
+        }
+
+    .all-courses-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .all-courses-card {
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        overflow: hidden;
+    }
+
+        .all-courses-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+    .all-courses-card-body {
+        padding: 15px;
+    }
+
+    .all-courses-card-title {
+        font-size: 1.2rem;
+        color: #1a2b4b;
+        margin-bottom: 10px;
+    }
+
+    .all-courses-card-text {
+        color: #333;
+        margin-bottom: 10px;
+    }
+
+    .all-courses-details p {
+        margin: 5px 0;
+        color: #333;
+    }
+
+    .progress-container {
+        height: 10px;
+        background: #e0e0e0;
+        border-radius: 5px;
+        margin: 10px 0;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background: #d4a017;
+        border-radius: 5px;
+        transition: width 0.3s ease;
+    }
+
+    .all-courses-btn {
+        display: inline-block;
+        padding: 8px 15px;
+        margin: 5px 0;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        color: #fff;
+        background: #1a2b4b;
+        transition: background 0.3s ease;
+    }
+
+        .all-courses-btn:hover {
+            background: #0f1c35;
+        }
+
+    .btn-unenroll {
+        background: #a94442;
+        color: #fff;
+        border: none;
+        padding: 8px 15px;
+        margin-left: 5px;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        .btn-unenroll:hover {
+            background: #8a3d3b;
+        }
+
+    .alert {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        background-color: #a94442;
+        color: #fff;
+        font-size: 1rem;
+    }
+
+    .alert-icon {
+        margin-right: 10px;
+    }
+
+    .alert-text {
+        flex-grow: 1;
+    }
+
+    .alert-close {
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: #fff;
+        cursor: pointer;
+        padding: 0 5px;
+    }
+
+        .alert-close:hover {
+            color: #ccc;
+        }
+</style>

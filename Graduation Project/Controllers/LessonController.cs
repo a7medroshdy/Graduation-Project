@@ -34,11 +34,11 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> ShowAll(string CourseName)
         {
             var user = await userManager.GetUserAsync(User);
+            Course course = await courseRepo.GetByNameAsync(CourseName);
 
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                Course course = await courseRepo.GetByNameAsync(CourseName);
-                bool IsEnrolled = enrollmentRepo.IsStudentEnrolledInCourse(course.ID, user.Id);
+                bool IsEnrolled = await enrollmentRepo.IsStudentEnrolledAsync(user.Id,course.ID);
 
                 if (!IsEnrolled)
                 {
@@ -46,7 +46,7 @@ namespace Graduation_Project.Controllers
                 }
 
                 // Get the student's enrollment in this course
-                var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
+                var enrollment = await enrollmentRepo.GetByIdAsync(course.ID);
                 if (enrollment == null)
                 {
                     return Forbid();
@@ -61,7 +61,7 @@ namespace Graduation_Project.Controllers
                 ViewBag.CompletedLessons = CompletedLessons;
             }
 
-            List<LearningMaterial> lessons = await repo.GetByCourseName(CourseName);
+            List<LearningMaterial> lessons = await repo.GetByCourseIdAsync(course.ID);
 
             ViewBag.CourseName = CourseName;
             return View("ShowAll", lessons);

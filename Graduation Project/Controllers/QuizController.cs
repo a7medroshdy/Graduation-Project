@@ -26,12 +26,12 @@ namespace Graduation_Project.Controllers
         [Authorize]
         //public async Task<IActionResult> ShowAll(int CourseID)
         //{
-        //    var user = await userManager.GetUserAsync(User);
+        //    var user = await _userManager.GetUserAsync(User);
         //    //Course course = await courseRepo.GetByNameAsync(CourseName);
 
-        //    if (await userManager.IsInRoleAsync(user, "Student"))
+        //    if (await _userManager.IsInRoleAsync(user, "Student"))
         //    {
-        //        var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
+        //        var enrollment = _enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
 
         //        if (enrollment == null)
         //        {

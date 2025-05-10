@@ -27,8 +27,10 @@ namespace Graduation_Project.ViewModels.Course
         [Required(ErrorMessage = "Course duration is required.")]
         public string Duration { get; set; }
 
-        
-        
+
+        public string? ImageURL { get; set; }
+
+
         [Display(Name = "Course Poster")]
         [Required(ErrorMessage = "Please upload an image for the course.")]
         public IFormFile CourseImageFile { get; set; }

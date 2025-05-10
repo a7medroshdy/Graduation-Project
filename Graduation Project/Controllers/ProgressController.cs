@@ -3,6 +3,7 @@ using Graduation_Project.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using Graduation_Project.Data;
+using Graduation_Project.Repositories;
 
 namespace Graduation_Project.Controllers
 {
@@ -29,7 +30,7 @@ namespace Graduation_Project.Controllers
             var user = await userManager.GetUserAsync(User);
             Course course = await courseRepo.GetByNameAsync(CourseName);
             LearningMaterial material = await lessonRepo.GetByIdAsync(LessonId);
-            Enrollment enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
+            Enrollment enrollment = await enrollmentRepo.GetByIdAsync(course.ID);
 
             CompletedMaterial completedMaterial = new CompletedMaterial()
             {
@@ -42,5 +43,12 @@ namespace Graduation_Project.Controllers
             
             return RedirectToAction("ShowAll", "Lesson", new {CourseName = CourseName}) ;
         }
+        //private async Task<double> CalculateProgressAsync(int courseId, string userId)
+        //{
+        //    var materials = await _learningMaterialRepo.GetByCourseIdAsync(courseId);
+        //    var completedCount = materials.Count(m => m.CompletedMaterials?.Any(cm => cm.Student.UserId == userId) == true);
+        //    var totalCount = materials.Count;
+        //    return totalCount > 0 ? (double)completedCount / totalCount * 100.0 : 0;
+        //}
     }
 }

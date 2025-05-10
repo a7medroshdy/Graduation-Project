@@ -1,21 +1,20 @@
-using Graduation_Project.ViewModels;
 using Graduation_Project.Models;
 using Microsoft.AspNetCore.Mvc;
 using Graduation_Project.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Graduation_Project.ViewModels.Project;
 
 namespace Graduation_Project.Controllers
 {
     public class ProjectController : Controller
     {
-        IProjectRepo repo;
-        ICourseRepo courseRepo;
-        IEnrollmentRepo enrollmentRepo;
-        UserManager<ApplicationUser> userManager;
+        private readonly IProjectRepo repo;
+        private readonly ICourseRepo courseRepo;
+        private readonly IEnrollmentRepo enrollmentRepo;
+        private readonly UserManager<ApplicationUser> userManager;
 
-        public ProjectController(IProjectRepo repo, ICourseRepo courseRepo, UserManager<ApplicationUser> userManager
-            , IEnrollmentRepo enrollmentRepo)
+        public ProjectController(IProjectRepo repo, ICourseRepo courseRepo, UserManager<ApplicationUser> userManager, IEnrollmentRepo enrollmentRepo)
         {
             this.repo = repo;
             this.courseRepo = courseRepo;
@@ -25,8 +24,8 @@ namespace Graduation_Project.Controllers
 
         public async Task<IActionResult> ShowAll(int CourseID)
         {
-            List<Project> projects = await repo.GetAllByCourseIDAsync(CourseID);
-            ViewBag.CourseName = (await courseRepo.GetByIdAsync(CourseID))?.Title ?? "A";
+            List<Project> projects = await repo.GetByCourseIdAsync(CourseID);
+            ViewBag.CourseName = (await courseRepo.GetByIdAsync(CourseID))?.Title ?? "Unknown";
             return View("ShowAll", projects);
         }
 
@@ -35,7 +34,6 @@ namespace Graduation_Project.Controllers
         {
             AddProjectViewModel obj = new AddProjectViewModel();
             obj.CourseID = CourseID;
-            Console.WriteLine(CourseID);
             return View("Add", obj);
         }
 
@@ -63,6 +61,10 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Edit(int ID)
         {
             Project project = await repo.GetByIdAsync(ID);
+            if (project == null)
+            {
+                return NotFound();
+            }
             AddProjectViewModel obj = new AddProjectViewModel()
             {
                 ID = project.ID,
@@ -81,6 +83,10 @@ namespace Graduation_Project.Controllers
             if (ModelState.IsValid)
             {
                 Project project = await repo.GetByIdAsync(obj.ID);
+                if (project == null)
+                {
+                    return NotFound();
+                }
                 project.Title = obj.Title;
                 project.Description = obj.Description;
                 project.DifficultyLevel = obj.DifficultyLevel;
@@ -95,6 +101,10 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Delete(int ID)
         {
             Project project = await repo.GetByIdAsync(ID);
+            if (project == null)
+            {
+                return NotFound();
+            }
             return View("Delete", project);
         }
 
@@ -103,6 +113,10 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> SaveDelete(int ID)
         {
             Project obj = await repo.GetByIdAsync(ID);
+            if (obj == null)
+            {
+                return NotFound();
+            }
             await repo.DeleteAsync(obj);
             return RedirectToAction("ShowAll", new { CourseID = obj.CourseID });
         }

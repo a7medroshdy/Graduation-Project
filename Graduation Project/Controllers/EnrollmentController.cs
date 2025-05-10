@@ -1,129 +1,97 @@
 ﻿using Graduation_Project.Data;
 using Graduation_Project.Models;
+using Graduation_Project.Repositories;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace Graduation_Project.Controllers
 {
     public class EnrollmentController : Controller
     {
-        readonly ApplicationDBContext context;
-        readonly UserManager<ApplicationUser> userManager;
+        
+        readonly UserManager<ApplicationUser> _userManager;
+        readonly ICourseRepo _courseRepo;
+        readonly IEnrollmentRepo _enrollmentRepo;
+        readonly ILearningMaterialRepo _learningMaterialRepo;
+        readonly ICompletedMaterialRepo _completedMaterialRepo;
 
-        readonly ICourseRepo CourseRepo;
-        readonly IEnrollmentRepo enrollmentRepo;
-        readonly ILearningMaterialRepo lessonRepo;
-
-        public EnrollmentController(IEnrollmentRepo enrollmentRepo, ApplicationDBContext context,
-            UserManager<ApplicationUser> userManager, ILearningMaterialRepo lessonRepo, ICourseRepo courseRepo)
+        public EnrollmentController(IEnrollmentRepo enrollmentRepo, UserManager<ApplicationUser> userManager, 
+            ILearningMaterialRepo learningMaterialRepo, ICourseRepo courseRepo, ICompletedMaterialRepo completedMaterialRepo)
         {
-            this.context = context;
-            this.lessonRepo = lessonRepo;
-            this.CourseRepo = courseRepo;
-            this.userManager = userManager;
-            this.enrollmentRepo = enrollmentRepo;
-        }
-
-        [AllowAnonymous]
-        public IActionResult Enrollment(int ID)
-        {
-            return View("Enrollment", ID);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> SaveEnrollment(int id, string StudentEmail)
-        {
-            var user = await userManager.FindByEmailAsync(StudentEmail);
-
-            if (user == null)
-            {
-                TempData["Message"] = "This student is not exist.";
-                return View("Enrollment", id);
-            }
-
-            var isStudent = await userManager.IsInRoleAsync(user, "Student");
-
-            if (!isStudent)
-            {
-                TempData["Message"] = "This user is not a student.";
-                return View("Enrollment", id);
-            }
-
-            if (enrollmentRepo.IsStudentEnrolledInCourse(id, user.Id))
-            {
-                ModelState.AddModelError("", "The student is already enrolled in this course.");
-                return View("Enrollment", id);
-            }
-
-            Enrollment newEnrollment = new Enrollment()
-            {
-                ID = id,
-                StudentID = user.Id
-            };
-
-            await enrollmentRepo.CreateAsync(newEnrollment);
-            return RedirectToAction("DisplayEnrolledCourses");
-        }
-
-        [Authorize(Roles = "Student")]
-        public async Task<IActionResult> DisplayEnrolledCourses()
-        {
-            var user = await userManager.GetUserAsync(User);
-            var Courses = await enrollmentRepo.GetCoursesByStudentID(user.Id);
-
-            List<EnrolledCoursesViewModel> enrolledCourses = new List<EnrolledCoursesViewModel>();
-
-            foreach (var course in Courses)
-            {
-                EnrolledCoursesViewModel model = new EnrolledCoursesViewModel()
-                {
-                    Title = course.Title,
-                };
-
-                var enrollment = enrollmentRepo.GetByIDAndStudentID(course.ID, user.Id);
-                //var completedLessons = enrollment.CompletedLessons;
-                var completedLessons = context.CompletedMaterials.Where(cm => cm.EnrollmentID == enrollment.ID).Count();
-                var TotalLessons = (await lessonRepo.GetByCourseName(course.Title)).Count;
-
-                model.Progress = (TotalLessons > 0) ? ((double)completedLessons / TotalLessons) * 100.0 : 0;
-                enrolledCourses.Add(model);
-            }
-            return View("DisplayEnrolledCourses", enrolledCourses);
+            _courseRepo = courseRepo;
+            _userManager = userManager;
+            _enrollmentRepo = enrollmentRepo;
+            _learningMaterialRepo = learningMaterialRepo;
+            _completedMaterialRepo = completedMaterialRepo;
         }
 
 
         //[Authorize(Roles = "Student")]
+        [HttpPost]
+        public async Task<IActionResult> Enroll(int courseId)
+        {
+            var student = await _userManager.GetUserAsync(User);
+
+            var success = await _enrollmentRepo.EnrollStudentAsync(student.Id, courseId);
+
+            if (!success)
+            {
+                TempData["Error"] = "You are already enrolled in this course.";
+                return RedirectToAction("Details", "Course" , new { id = courseId });
+            }
+
+            TempData["Success"] = "Successfully enrolled in the course!";
+            return RedirectToAction("MyCourses");
+        }
+
+
+        [Authorize(Roles = "Student")]
+        public async Task<IActionResult> DisplayEnrolledCourses()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            var enrollments = await _enrollmentRepo.GetEnrollmentsWithCoursesAndMaterialsAsync(user.Id);
+            var enrolledCourses = new List<EnrolledCoursesViewModel>();
+
+            foreach (var enrollment in enrollments)
+            {
+                var course = enrollment.Course;
+                var completedLessons = enrollment.CompletedMaterials?.Count() ?? 0;
+                var totalLessons = course.CourseMaterials?.Count ?? 0;
+
+                enrolledCourses.Add(new EnrolledCoursesViewModel
+                {
+                    CourseId = course.ID,
+                    Title = course.Title,
+                    ImageUrl = course.ImagePath,
+                    DifficultyLevel = course.DifficultyLevel,
+                    Duration = course.Duration,
+                    Progress = totalLessons > 0 ? (double)completedLessons / totalLessons * 100.0 : 0
+                });
+            }
+
+            return View("DisplayEnrolledCourses", enrolledCourses);
+        }
+
+        [Authorize(Roles = "Student")]
         public async Task<IActionResult> DeleteEnrollment(int id)
         {
-            var user = await userManager.GetUserAsync(User);
-            var enrollment = enrollmentRepo.GetByIDAndStudentID(id, user.Id);
+            var enrollment = await _enrollmentRepo.GetByIdAsync(id);
 
-            await enrollmentRepo.DeleteAsync(enrollment);
+            if (enrollment != null)
+            {
+                await _completedMaterialRepo.DeleteByEnrollmentIdAsync(enrollment.ID);
+                await _enrollmentRepo.DeleteAsync(enrollment);
+            }
 
-            Course course = await CourseRepo.GetByIdAsync(id);
-            var courseLessons = await lessonRepo.GetByCourseName(course.Title);
+            TempData["Message"] = "Enrollment deleted successfully.";
 
-            var completedMaterials = context.CompletedMaterials
-                .Where(cm => cm.EnrollmentID == enrollment.ID &&
-                    courseLessons.Select(l => l.ID).Contains(cm.MaterialID));
-
-            context.CompletedMaterials.RemoveRange(completedMaterials);
-            await context.SaveChangesAsync();
-
-
-            TempData["Message"] = "Enrollment is deleted successfully.";
-            return RedirectToAction("DisplayEnrolledCourses");
+            return RedirectToAction("Index","Dashboard");
         }
+
     }
 }
-
-
-
-//Home page ( Front --> ba2et el sections )
-//Dashboard ( Front )
-
-//Edit , delete for Course ( back , front )
-//Edit , delete for Track ( back , front )

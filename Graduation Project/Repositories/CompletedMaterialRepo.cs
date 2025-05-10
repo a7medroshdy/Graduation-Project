@@ -22,5 +22,13 @@ namespace Graduation_Project.Repositories
 
             return cm != null;
         }
+
+        public async Task DeleteByEnrollmentIdAsync(int enrollmentId)
+        {
+            var completedMaterials = await _context.CompletedMaterials
+                .Where(cm => cm.EnrollmentID == enrollmentId)
+                .ToListAsync();
+            _context.CompletedMaterials.RemoveRange(completedMaterials);
+        }
     }
 }
