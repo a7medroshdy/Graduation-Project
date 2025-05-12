@@ -2,7 +2,7 @@
 @model DashboardViewModel
 
 @{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = "Student Dashboard";
 }
 
 @if (TempData["Message"] != null)
@@ -60,10 +60,7 @@
                         </div>
                         <div class="btn-wrapper">
                             <a asp-action="Details" asp-controller="Course" asp-route-id="@course.ID" class="all-courses-btn">View Course</a>
-                            <form asp-action="DeleteEnrollment" asp-controller="Enrollment" method="post" style="display:inline;">
-                                <input type="hidden" name="id" value="@ViewBag.EnrollmentIds[i]" />
-                                <button type="submit" class="all-courses-btn btn-unenroll">Unenroll</button>
-                            </form>
+                            <a asp-action="DeleteEnrollment" asp-controller="Enrollment" asp-route-id="@ViewBag.EnrollmentIds[i]" class="all-courses-btn">Unenroll</a>
                         </div>
                     </div>
                 </div>
@@ -76,7 +73,7 @@
     </div>
 </div>
 
-<style>
+@* <style>
     .my-box {
         padding: 20px;
         background: #f5f5f5;
@@ -252,4 +249,4 @@
         .alert-close:hover {
             color: #ccc;
         }
-</style>
+</style> *@

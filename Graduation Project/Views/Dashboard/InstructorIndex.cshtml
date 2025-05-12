@@ -1,12 +1,12 @@
 ﻿@model DashboardViewModel
 
 @{
-    ViewData["Title"] = "Dashboard";
+    ViewData["Title"] = "Instructor Dashboard";
 }
 
 <div class="my-box">
     <h2 class="section-title">Your Courses</h2>
-    @if (Model.Courses != null)
+    @if (Model.Courses.Count != 0)
     {
         <div class="all-courses-row" id="coursesContainer">
             @foreach (var course in Model.Courses)
