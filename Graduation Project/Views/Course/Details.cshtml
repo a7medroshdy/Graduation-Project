@@ -123,6 +123,11 @@
         <!-- Projects Section -->
         <div class="course-content-section">
             <h3 class="section-title">Projects</h3>
+            <br>
+            @if (User.IsInRole("Admin") || User.IsInRole("Instructor")) {
+                <a class="btn btn-primary" asp-action="Add" asp-controller="Project" asp-route-CourseID="@Model.Id">Add Project</a>
+            }
+
             @if (Model.Projects.Any())
             {
                 <div class="content-grid">
