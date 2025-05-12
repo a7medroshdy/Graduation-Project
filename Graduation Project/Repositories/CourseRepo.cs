@@ -9,6 +9,10 @@ namespace Graduation_Project.Repositories
     {
         public CourseRepo(ApplicationDBContext context) : base(context) { }
 
+        public async Task<Course?> GetByIDWithQuizzesAsync(int CourseID) {
+            return await _context.Courses.Include(c => c.Quizzes).FirstOrDefaultAsync(c => c.ID == CourseID);
+        }
+
         public async Task<Course> GetByIdWithTracksAsync(int id)
         {
             return await _context.Courses

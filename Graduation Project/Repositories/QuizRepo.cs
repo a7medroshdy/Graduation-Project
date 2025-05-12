@@ -16,9 +16,13 @@ namespace Graduation_Project.Repositories
             this.courseRepo = courseRepo;
         }
 
+        public async Task<Quiz?> GetByIDWithCourse(int ID) {
+            return await context.Quizzes.Include(q => q.Course).FirstOrDefaultAsync(q => q.ID == ID);
+        }
+
         public async Task<List<Quiz>> GetByCourseIdAsync (int courseId)
         {
-            return await context.Quizzes.Where(q => q.ID == courseId).ToListAsync();
+            return await context.Quizzes.Where(q => q.CourseID == courseId).ToListAsync();
         }
 
         public async Task<bool> HasResultAsync(int quizId, string studentId)

@@ -56,7 +56,12 @@
 
         <!-- Materials Section -->
         <div class="course-content-section">
-            <h3 class="section-title">Course Materials</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 class="section-title">Course Materials</h3>
+                @if (User.IsInRole("Admin") || User.IsInRole("Instructor")) {
+                    <a class="btn btn-primary" href="#">Add Course Materials</a>
+                }
+            </div>
             @if (Model.Materials.Any())
             {
                 <div class="content-grid">
@@ -93,7 +98,12 @@
 
         <!-- Quizzes Section -->
         <div class="course-content-section">
-            <h3 class="section-title">Quizzes</h3>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 class="section-title">Quizzes</h3>
+                @if (User.IsInRole("Admin") || User.IsInRole("Instructor")) {
+                    <a class="btn btn-primary" asp-action="Add" asp-controller="Quiz" asp-route-CourseID="@Model.Id">Add Quiz</a>
+                }
+            </div>
             @if (Model.Quizzes.Any())
             {
                 <div class="content-grid">
@@ -122,11 +132,12 @@
 
         <!-- Projects Section -->
         <div class="course-content-section">
-            <h3 class="section-title">Projects</h3>
-            <br>
-            @if (User.IsInRole("Admin") || User.IsInRole("Instructor")) {
-                <a class="btn btn-primary" asp-action="Add" asp-controller="Project" asp-route-CourseID="@Model.Id">Add Project</a>
-            }
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h3 class="section-title">Projects</h3>
+                @if (User.IsInRole("Admin") || User.IsInRole("Instructor")) {
+                    <a class="btn btn-primary" asp-action="Add" asp-controller="Project" asp-route-CourseID="@Model.Id">Add Project</a>
+                }
+            </div>
 
             @if (Model.Projects.Any())
             {

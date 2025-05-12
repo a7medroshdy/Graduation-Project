@@ -95,7 +95,6 @@ namespace Graduation_Project.Controllers
             return View("ShowByTrackID", obj);
         }
 
-
         [Authorize]
         public async Task<IActionResult> Details(int id)
         {
@@ -112,7 +111,6 @@ namespace Graduation_Project.Controllers
             {
                 return NotFound();
             }
-            
 
             var userId = user.Id;
             var isEnrolled = User.IsInRole("Student") && await _enrollmentRepo.IsStudentEnrolledAsync(userId, course.ID);

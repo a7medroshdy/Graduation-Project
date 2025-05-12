@@ -84,6 +84,7 @@ body {
 
 /* Buttons */
 .btn-primary {
+    margin: 5px;
     background: var(--primary-color);
     border: none;
     border-radius: 8px;
@@ -811,4 +812,8 @@ select[multiple] option:checked {
 
 .hei {
     height: 400px;
+}
+
+.throw-right {
+    text-align: right;
 }
