@@ -49,6 +49,7 @@ namespace Graduation_Project.Controllers
         {
             AddQuizViewModel model = new AddQuizViewModel();
             model.CourseID = CourseID;
+            model.course = await courseRepo.GetByIdAsync(CourseID);
 
             return View("Add", model);
         }
@@ -73,6 +74,10 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Edit(int ID)
         {
             Quiz quiz = await repo.GetByIDWithCourse(ID);
+            if (quiz == null)
+            {
+                return NotFound();
+            }
 
             AddQuizViewModel model = new AddQuizViewModel()
             {
@@ -104,6 +109,11 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Delete(int ID)
         {
             Quiz quiz = await repo.GetByIDWithCourse(ID);
+            if (quiz == null)
+            {
+                return NotFound();
+            }
+
             return View("Delete", quiz);
         }
 
