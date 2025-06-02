@@ -14,8 +14,15 @@ namespace Graduation_Project.Repositories
             _context = context;
         }
 
-        public async Task<List<LearningMaterial>?> GetByCourseIDAsync(int ID) {
+        public async Task<List<LearningMaterial>?> GetByCourseIDAsync(int ID)
+        {
             return await _context.CourseMaterials.Where(cm => cm.CourseID == ID).Select(cm => cm.LearningMaterial).ToListAsync();
+        }
+
+        public async Task<Course> GetCourseByMatID(int ID)
+        {
+            CourseMaterial c = await _context.CourseMaterials.Include(cm => cm.Course).FirstOrDefaultAsync(cm => cm.MaterialID == ID);
+            return c.Course;
         }
     }
 }

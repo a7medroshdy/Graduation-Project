@@ -99,7 +99,7 @@ namespace Graduation_Project.Controllers
 
             Quiz quiz = await repo.GetByIDWithCourse(model.ID);
             quiz.Title = model.Title;
-            quiz.DifficultyLevel = quiz.DifficultyLevel;
+            quiz.DifficultyLevel = model.DifficultyLevel;
 
             await repo.UpdateAsync(quiz);
             return RedirectToAction("Details", "Course", new { id = model.CourseID });

@@ -16,6 +16,7 @@ namespace Graduation_Project.ViewModels.Project
         [Required(ErrorMessage = "Project description is required.")]
         public string Description { get; set; }
 
+        [Display(Name = "Difficulty Level")]
         [Required(ErrorMessage = "Project Difficulty level is required.")]
         public string DifficultyLevel { get; set; }
     }

@@ -49,8 +49,8 @@ namespace Graduation_Project.Data
 
             //CourseMaterials Relationships(Many-to - Many between LearningMaterial &Course)
 
-             modelBuilder.Entity<CourseMaterial>()
-                 .HasKey(e => e.ID);
+            modelBuilder.Entity<CourseMaterial>()
+                .HasKey(e => e.ID);
 
             modelBuilder.Entity<CourseMaterial>()
                 .HasOne(cm => cm.Course)
@@ -68,8 +68,8 @@ namespace Graduation_Project.Data
 
             //CourseTracks Relationships(Many-to - Many between Course & Track)
 
-             modelBuilder.Entity<CourseTrack>()
-                 .HasKey(e => e.ID);
+            modelBuilder.Entity<CourseTrack>()
+                .HasKey(e => e.ID);
 
             modelBuilder.Entity<CourseTrack>()
                 .HasIndex(ct => new { ct.CourseID, ct.TrackID })
@@ -171,8 +171,6 @@ namespace Graduation_Project.Data
                 .WithMany(e => e.CompletedMaterials)
                 .HasForeignKey(cm => cm.EnrollmentID)
                 .OnDelete(DeleteBehavior.Cascade); // Changed from Cascade to Restrict
-
-
         }
     }
 }

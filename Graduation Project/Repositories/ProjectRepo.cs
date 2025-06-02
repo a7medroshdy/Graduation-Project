@@ -18,5 +18,10 @@ namespace Graduation_Project.Repositories
         {
             return await context.Projects.Where(p => p.CourseID == courseId).ToListAsync();
         }
+
+        public async Task<Project?> GetByIdWithCourseAsync(int ID)
+        {
+            return await context.Projects.Include(p => p.Course).Where(p => p.ID == ID).FirstOrDefaultAsync();
+        }
     }
 }

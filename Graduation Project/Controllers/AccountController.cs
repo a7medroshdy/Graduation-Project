@@ -78,7 +78,6 @@ namespace Graduation_Project.Controllers
             return View("Register", model);
         }
 
-
         public IActionResult Login()
         {
             return View("Login");

@@ -43,7 +43,7 @@ namespace Graduation_Project.ViewModels
 
 
         [Required(ErrorMessage = "Please select a role.")]
-        [Display(Name = "Role")]
+        [Display(Name = "Register as")]
         public string SelectedRole { get; set; }
         public List<IdentityRole> Roles { get; set; }
     }

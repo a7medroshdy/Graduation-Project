@@ -8,19 +8,18 @@ namespace Graduation_Project.Repositories
     public class QuizRepo : Repository<Quiz>, IQuizRepo
     {
         ApplicationDBContext context;
-        ICourseRepo courseRepo;
 
-        public QuizRepo(ApplicationDBContext context, ICourseRepo courseRepo) : base(context)
+        public QuizRepo(ApplicationDBContext context) : base(context)
         {
             this.context = context;
-            this.courseRepo = courseRepo;
         }
 
-        public async Task<Quiz?> GetByIDWithCourse(int ID) {
+        public async Task<Quiz?> GetByIDWithCourse(int ID)
+        {
             return await context.Quizzes.Include(q => q.Course).FirstOrDefaultAsync(q => q.ID == ID);
         }
 
-        public async Task<List<Quiz>> GetByCourseIdAsync (int courseId)
+        public async Task<List<Quiz>> GetByCourseIdAsync(int courseId)
         {
             return await context.Quizzes.Where(q => q.CourseID == courseId).ToListAsync();
         }
@@ -38,11 +37,5 @@ namespace Graduation_Project.Repositories
                 .Select(qr => qr.QuizID)
                 .ToListAsync();
         }
-
-        //public async Task<Quiz?> GetByNameAsync(string Title)
-        //{
-        //    return await context.Quizzes.FirstOrDefaultAsync(q => q.Title == Title);
-        //}
-
     }
 }

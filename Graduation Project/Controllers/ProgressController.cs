@@ -3,7 +3,6 @@ using Graduation_Project.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using Graduation_Project.Data;
-using Graduation_Project.Repositories;
 
 namespace Graduation_Project.Controllers
 {

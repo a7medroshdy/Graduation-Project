@@ -30,5 +30,12 @@ namespace Graduation_Project.Repositories
                 .ToListAsync();
             _context.CompletedMaterials.RemoveRange(completedMaterials);
         }
+
+        public async Task<CompletedMaterial?> GetByEnrollmentIDAndLMID(int EnrollmentID, int MaterialID)
+        {
+            return await _context.CompletedMaterials.Where(cmp => cmp.EnrollmentID == EnrollmentID)
+                    .Where(cmp => cmp.MaterialID == MaterialID)
+                    .FirstOrDefaultAsync();
+        }
     }
 }

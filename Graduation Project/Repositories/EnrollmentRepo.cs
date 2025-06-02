@@ -72,6 +72,11 @@ namespace Graduation_Project.Repositories
             return await _context.Enrollments.Where(e => e.CourseID == ID).ToListAsync();
         }
 
+        public async Task<Enrollment?> GetByCourseIDAndUserIDAsync(int CourseID, string UserID)
+        {
+            return await _context.Enrollments.Where(e => e.CourseID == CourseID)
+                    .Where(e => e.StudentID == UserID).FirstOrDefaultAsync();
+        }
 
         //public bool IsStudentEnrolledInCourse(int ID, string StudentID)
         //{

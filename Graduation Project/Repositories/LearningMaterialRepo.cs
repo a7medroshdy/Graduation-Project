@@ -8,12 +8,10 @@ namespace Graduation_Project.Repositories
     public class LearningMaterialRepo : Repository<LearningMaterial>, ILearningMaterialRepo
     {
         ApplicationDBContext _context;
-        ICourseRepo courseRepo;
 
-        public LearningMaterialRepo(ApplicationDBContext context, ICourseRepo courseRepo) : base(context)
+        public LearningMaterialRepo(ApplicationDBContext context) : base(context)
         {
             _context = context;
-            this.courseRepo = courseRepo;
         }
 
         public async Task<List<LearningMaterial>> GetByCourseIdAsync(int courseId)

@@ -99,7 +99,7 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Details(int id)
         {
             var user = await _userManager.GetUserAsync(User);
-            
+
             if (user == null)
             {
                 TempData["Error"] = "User not found. Please log in.";
@@ -128,7 +128,8 @@ namespace Graduation_Project.Controllers
                 Title = course.Title,
                 Description = course.Description,
                 ImagePath = course.ImagePath,
-                InstructorName = course.Instructor?.FullName ?? "Unknown",
+                Instructor = course.Instructor,
+                isOwner = course.Instructor.Id == user.Id,
                 Duration = course.Duration,
                 DifficultyLevel = course.DifficultyLevel,
                 EnrolledCount = course.Enrollments?.Count ?? 0,
@@ -147,6 +148,7 @@ namespace Graduation_Project.Controllers
                 {
                     Id = q.ID,
                     Title = q.Title,
+                    DifficultyLevel = q.DifficultyLevel,
                     Status = isEnrolled ? (completedQuizIds.Contains(q.ID) ? "Completed" : "Not Started") : "Locked"
                 }).ToList(),
                 Projects = projects.Select(p => new ProjectViewModel
@@ -154,6 +156,7 @@ namespace Graduation_Project.Controllers
                     Id = p.ID,
                     Title = p.Title,
                     Description = p.Description,
+                    DifficultyLevel = p.DifficultyLevel,
                     Status = isEnrolled ? "Available" : "Locked"
                 }).ToList()
             };

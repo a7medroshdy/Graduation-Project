@@ -37,7 +37,7 @@
         </div>
 
         <button type="submit" class="btn btn-submit">Create Project</button>
-        <a asp-action="ShowAll" asp-route-CourseID="@Model.CourseID" class="btn btn-secondary">Cancel</a>
+        <a asp-action="Details" asp-controller="Course" asp-route-id="@Model.CourseID" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 

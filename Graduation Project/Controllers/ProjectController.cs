@@ -51,7 +51,7 @@ namespace Graduation_Project.Controllers
                 };
 
                 await repo.CreateAsync(project);
-                return RedirectToAction("ShowAll", new { CourseID = obj.CourseID });
+                return RedirectToAction("Details", "Course", new { id = obj.CourseID });
             }
 
             return View("Add", obj);
@@ -91,7 +91,7 @@ namespace Graduation_Project.Controllers
                 project.Description = obj.Description;
                 project.DifficultyLevel = obj.DifficultyLevel;
                 await repo.UpdateAsync(project);
-                return RedirectToAction("ShowAll", new { CourseID = obj.CourseID });
+                return RedirectToAction("Details", "Course", new { id = obj.CourseID });
             }
 
             return View("Edit", obj);
@@ -100,7 +100,7 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Delete(int ID)
         {
-            Project project = await repo.GetByIdAsync(ID);
+            Project? project = await repo.GetByIdWithCourseAsync(ID);
             if (project == null)
             {
                 return NotFound();
@@ -118,7 +118,7 @@ namespace Graduation_Project.Controllers
                 return NotFound();
             }
             await repo.DeleteAsync(obj);
-            return RedirectToAction("ShowAll", new { CourseID = obj.CourseID });
+            return RedirectToAction("Details", "Course", new { id = obj.CourseID });
         }
     }
 }
