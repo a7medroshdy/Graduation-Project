@@ -3,9 +3,25 @@ using Graduation_Project.ViewModels;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using CsvHelper;
+using CsvHelper.Configuration;
+using System.Globalization;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace Graduation_Project.Controllers
 {
+    public class UserModel
+    {
+        public string UserName { get; set; }
+        public string Email { get; set; }
+        public string FullName { get; set; }
+        public string Password { get; set; }
+        public string PhoneNumber { get; set; }
+        public string Role { get; set; }
+    }
+
+
     public class AccountController : Controller
     {
         public readonly UserManager<ApplicationUser> userManager;
@@ -18,6 +34,43 @@ namespace Graduation_Project.Controllers
             this.userManager = userManager;
             this.signInManager = signInManager;
             this.roleManager = roleManager;
+        }
+
+        [Authorize(Roles = "Admin")]
+        public async Task bulkinsert()
+        {
+            string csvFilePath = "D:/VSC/misc/pythonn/users.csv";
+            using var reader = new StreamReader(csvFilePath);
+            using var csv = new CsvReader(reader, new CsvConfiguration(CultureInfo.InvariantCulture)
+            {
+                HasHeaderRecord = true,
+            });
+
+            var users = csv.GetRecords<UserModel>().ToList();
+            foreach (var user in users)
+            {
+                var appUser = new ApplicationUser()
+                {
+                    UserName = user.Email,
+                    Email = user.Email,
+                    FullName = user.FullName,
+                    PhoneNumber = user.PhoneNumber
+                };
+
+                var result = await userManager.CreateAsync(appUser, user.Password);
+
+                if (result.Succeeded)
+                {
+                    await userManager.AddToRoleAsync(appUser, user.Role);
+                }
+                else
+                {
+                    foreach (var error in result.Errors)
+                    {
+                        Console.WriteLine($"Error: {error.Description}");
+                    }
+                }
+            }
         }
 
         public async Task<IActionResult> Register()
