@@ -1,0 +1,251 @@
+ID,Title,Type,Url
+10,Understanding Operating Systems Concepts and Internals,video,https://cp-algorithms.com
+11,Graph Theory and Its Applications in Computing,blog,https://cp-algorithms.com
+12,Building Scalable Systems with Microservices Architecture,book,https://cp-algorithms.com
+13,Object Oriented Programming Principles in Java,video,https://cp-algorithms.com
+14,Understanding Operating Systems Concepts and Internals,blog,https://cp-algorithms.com
+15,Exploring Artificial Intelligence Concepts and Case Studies,video,https://cp-algorithms.com
+16,Automated Testing and Quality Assurance Strategies,video,https://cp-algorithms.com
+17,Compiler Design and Intermediate Code Generation,blog,https://cp-algorithms.com
+18,Cloud Computing 101 AWS Azure and GCP Explained,video,https://cp-algorithms.com
+19,A Beginners Guide to Data Structures and Algorithms,blog,https://cp-algorithms.com
+20,Version Control in Practice Mastering Git and GitHub,blog,https://cp-algorithms.com
+21,Exploring Artificial Intelligence Concepts and Case Studies,video,https://cp-algorithms.com
+22,Concurrency and Parallelism in Software Development,book,https://cp-algorithms.com
+23,Reinforcement Learning Foundations and Applications,book,https://cp-algorithms.com
+24,Cloud Computing 101 AWS Azure and GCP Explained,blog,https://cp-algorithms.com
+25,Introduction to Natural Language Processing with Transformers,blog,https://cp-algorithms.com
+26,Practical DevOps CICD Pipelines and Automation,video,https://cp-algorithms.com
+27,Compiler Design and Intermediate Code Generation,book,https://cp-algorithms.com
+28,Building Scalable Systems with Microservices Architecture,blog,https://cp-algorithms.com
+29,Mastering Database Design and SQL Queries,book,https://cp-algorithms.com
+30,The Art of Software Testing Unit Integration and More,book,https://cp-algorithms.com
+31,Implementing Secure Authentication and Authorization Systems,blog,https://cp-algorithms.com
+32,Deep Learning Essentials with TensorFlow and PyTorch,video,https://cp-algorithms.com
+33,The Art of Software Testing Unit Integration and More,video,https://cp-algorithms.com
+34,The Art of Software Testing Unit Integration and More,video,https://cp-algorithms.com
+35,Understanding Big O Notation Measuring Algorithm Efficiency,video,https://cp-algorithms.com
+36,Introduction to Functional Programming with Haskell,book,https://cp-algorithms.com
+37,Cloud Computing 101 AWS Azure and GCP Explained,book,https://cp-algorithms.com
+38,Mobile Game Development with Unity and C Sharp,book,https://cp-algorithms.com
+39,Practical DevOps CICD Pipelines and Automation,blog,https://cp-algorithms.com
+40,Graph Theory and Its Applications in Computing,book,https://cp-algorithms.com
+41,Building Mobile Apps with Flutter and Dart,video,https://cp-algorithms.com
+42,Exploring Artificial Intelligence Concepts and Case Studies,video,https://cp-algorithms.com
+43,Automated Testing and Quality Assurance Strategies,video,https://cp-algorithms.com
+44,Implementing Secure Authentication and Authorization Systems,video,https://cp-algorithms.com
+45,Practical DevOps CICD Pipelines and Automation,blog,https://cp-algorithms.com
+46,Building Scalable Systems with Microservices Architecture,blog,https://cp-algorithms.com
+47,Exploring Artificial Intelligence Concepts and Case Studies,blog,https://cp-algorithms.com
+48,A Beginners Guide to Data Structures and Algorithms,book,https://cp-algorithms.com
+49,How Compilers Work From Source Code to Assembly,video,https://cp-algorithms.com
+50,Understanding Operating Systems Concepts and Internals,book,https://cp-algorithms.com
+51,Mastering Frontend Development with Modern JavaScript,video,https://cp-algorithms.com
+52,Mastering Frontend Development with Modern JavaScript,book,https://cp-algorithms.com
+53,A Deep Dive into Computer Networks and Protocols,blog,https://cp-algorithms.com
+54,Mastering Database Design and SQL Queries,video,https://cp-algorithms.com
+55,Hands On Cryptography with Python,blog,https://cp-algorithms.com
+56,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+57,High Performance Computing for Scientific Applications,blog,https://cp-algorithms.com
+58,Software Engineering Methodologies and Agile Practices,book,https://cp-algorithms.com
+59,Deep Learning Essentials with TensorFlow and PyTorch,book,https://cp-algorithms.com
+60,Exploring Artificial Intelligence Concepts and Case Studies,blog,https://cp-algorithms.com
+61,Building Responsive Web Apps with React and Node.js,blog,https://cp-algorithms.com
+62,Exploring Artificial Intelligence Concepts and Case Studies,blog,https://cp-algorithms.com
+63,Cloud Computing 101 AWS Azure and GCP Explained,book,https://cp-algorithms.com
+64,Compiler Design and Intermediate Code Generation,book,https://cp-algorithms.com
+65,Object Oriented Programming Principles in Java,book,https://cp-algorithms.com
+66,Blockchain Technology and Its Applications in Modern Systems,blog,https://cp-algorithms.com
+67,Mobile Game Development with Unity and C Sharp,video,https://cp-algorithms.com
+68,Introduction to Machine Learning with Scikit Learn,book,https://cp-algorithms.com
+69,Quantum Computing Basics for Computer Scientists,video,https://cp-algorithms.com
+70,Quantum Computing Basics for Computer Scientists,book,https://cp-algorithms.com
+71,Introduction to Natural Language Processing with Transformers,blog,https://cp-algorithms.com
+72,Automated Testing and Quality Assurance Strategies,blog,https://cp-algorithms.com
+73,Object Oriented Programming Principles in Java,video,https://cp-algorithms.com
+74,High Performance Computing for Scientific Applications,video,https://cp-algorithms.com
+75,Understanding Big O Notation Measuring Algorithm Efficiency,book,https://cp-algorithms.com
+76,Understanding Big O Notation Measuring Algorithm Efficiency,book,https://cp-algorithms.com
+77,Hands On Cryptography with Python,book,https://cp-algorithms.com
+78,Natural Language Understanding with Large Language Models,blog,https://cp-algorithms.com
+79,Exploring Artificial Intelligence Concepts and Case Studies,video,https://cp-algorithms.com
+80,Understanding Operating Systems Concepts and Internals,blog,https://cp-algorithms.com
+81,Introduction to Embedded Systems and IoT Devices,blog,https://cp-algorithms.com
+82,Design Patterns Explained Writing Maintainable Code,blog,https://cp-algorithms.com
+83,Implementing Secure Authentication and Authorization Systems,blog,https://cp-algorithms.com
+84,Building Scalable Systems with Microservices Architecture,video,https://cp-algorithms.com
+85,Natural Language Understanding with Large Language Models,video,https://cp-algorithms.com
+86,Software Engineering Methodologies and Agile Practices,book,https://cp-algorithms.com
+87,Software Engineering Methodologies and Agile Practices,blog,https://cp-algorithms.com
+88,Quantum Computing Basics for Computer Scientists,blog,https://cp-algorithms.com
+89,Compiler Design and Intermediate Code Generation,book,https://cp-algorithms.com
+90,The Art of Software Testing Unit Integration and More,blog,https://cp-algorithms.com
+91,Building Responsive Web Apps with React and Node.js,video,https://cp-algorithms.com
+92,Reinforcement Learning Foundations and Applications,blog,https://cp-algorithms.com
+93,How Compilers Work From Source Code to Assembly,video,https://cp-algorithms.com
+94,A Deep Dive into Computer Networks and Protocols,video,https://cp-algorithms.com
+95,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+96,Understanding Operating Systems Concepts and Internals,book,https://cp-algorithms.com
+97,Understanding Big O Notation Measuring Algorithm Efficiency,book,https://cp-algorithms.com
+98,How Compilers Work From Source Code to Assembly,blog,https://cp-algorithms.com
+99,Introduction to Machine Learning with Scikit Learn,book,https://cp-algorithms.com
+100,A Deep Dive into Computer Networks and Protocols,blog,https://cp-algorithms.com
+101,Mastering Database Design and SQL Queries,video,https://cp-algorithms.com
+102,Natural Language Understanding with Large Language Models,video,https://cp-algorithms.com
+103,Modern Web Security Practices for Developers,video,https://cp-algorithms.com
+104,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+105,Concurrency and Parallelism in Software Development,book,https://cp-algorithms.com
+106,Building Scalable Systems with Microservices Architecture,video,https://cp-algorithms.com
+107,Introduction to Embedded Systems and IoT Devices,blog,https://cp-algorithms.com
+108,Practical DevOps CICD Pipelines and Automation,book,https://cp-algorithms.com
+109,Building Scalable Systems with Microservices Architecture,blog,https://cp-algorithms.com
+110,Graph Theory and Its Applications in Computing,video,https://cp-algorithms.com
+111,Mobile Game Development with Unity and C Sharp,book,https://cp-algorithms.com
+112,Graph Theory and Its Applications in Computing,video,https://cp-algorithms.com
+113,Object Oriented Programming Principles in Java,blog,https://cp-algorithms.com
+114,Concurrency and Parallelism in Software Development,video,https://cp-algorithms.com
+115,Graph Theory and Its Applications in Computing,blog,https://cp-algorithms.com
+116,Object Oriented Programming Principles in Java,book,https://cp-algorithms.com
+117,Automated Testing and Quality Assurance Strategies,video,https://cp-algorithms.com
+118,Graph Theory and Its Applications in Computing,blog,https://cp-algorithms.com
+119,A Beginners Guide to Data Structures and Algorithms,book,https://cp-algorithms.com
+120,Implementing Secure Authentication and Authorization Systems,book,https://cp-algorithms.com
+121,Introduction to Functional Programming with Haskell,blog,https://cp-algorithms.com
+122,Introduction to Natural Language Processing with Transformers,blog,https://cp-algorithms.com
+123,Cloud Computing 101 AWS Azure and GCP Explained,blog,https://cp-algorithms.com
+124,Building Responsive Web Apps with React and Node.js,book,https://cp-algorithms.com
+125,Graph Theory and Its Applications in Computing,book,https://cp-algorithms.com
+126,Natural Language Understanding with Large Language Models,blog,https://cp-algorithms.com
+127,Graph Theory and Its Applications in Computing,book,https://cp-algorithms.com
+128,Concurrency and Parallelism in Software Development,blog,https://cp-algorithms.com
+129,Practical DevOps CICD Pipelines and Automation,video,https://cp-algorithms.com
+130,Introduction to Machine Learning with Scikit Learn,blog,https://cp-algorithms.com
+131,Introduction to Embedded Systems and IoT Devices,book,https://cp-algorithms.com
+132,Graph Theory and Its Applications in Computing,video,https://cp-algorithms.com
+133,Deep Learning Essentials with TensorFlow and PyTorch,book,https://cp-algorithms.com
+134,Practical DevOps CICD Pipelines and Automation,video,https://cp-algorithms.com
+135,Introduction to Natural Language Processing with Transformers,blog,https://cp-algorithms.com
+136,Concurrency and Parallelism in Software Development,video,https://cp-algorithms.com
+137,Compiler Design and Intermediate Code Generation,book,https://cp-algorithms.com
+138,Introduction to Functional Programming with Haskell,book,https://cp-algorithms.com
+139,Concurrency and Parallelism in Software Development,video,https://cp-algorithms.com
+140,Building Scalable Systems with Microservices Architecture,video,https://cp-algorithms.com
+141,Quantum Computing Basics for Computer Scientists,video,https://cp-algorithms.com
+142,Object Oriented Programming Principles in Java,video,https://cp-algorithms.com
+143,Hands On Cryptography with Python,video,https://cp-algorithms.com
+144,How Compilers Work From Source Code to Assembly,blog,https://cp-algorithms.com
+145,Blockchain Technology and Its Applications in Modern Systems,book,https://cp-algorithms.com
+146,Graph Theory and Its Applications in Computing,blog,https://cp-algorithms.com
+147,Understanding Big O Notation Measuring Algorithm Efficiency,blog,https://cp-algorithms.com
+148,Mastering Database Design and SQL Queries,blog,https://cp-algorithms.com
+149,Design Patterns Explained Writing Maintainable Code,book,https://cp-algorithms.com
+150,Concurrency and Parallelism in Software Development,blog,https://cp-algorithms.com
+151,Concurrency and Parallelism in Software Development,blog,https://cp-algorithms.com
+152,Automated Testing and Quality Assurance Strategies,book,https://cp-algorithms.com
+153,Cloud Computing 101 AWS Azure and GCP Explained,video,https://cp-algorithms.com
+154,Reinforcement Learning Foundations and Applications,book,https://cp-algorithms.com
+155,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+156,Natural Language Understanding with Large Language Models,book,https://cp-algorithms.com
+157,Introduction to Embedded Systems and IoT Devices,blog,https://cp-algorithms.com
+158,Cloud Computing 101 AWS Azure and GCP Explained,blog,https://cp-algorithms.com
+159,Building Scalable Systems with Microservices Architecture,book,https://cp-algorithms.com
+160,Natural Language Understanding with Large Language Models,book,https://cp-algorithms.com
+161,Exploring Artificial Intelligence Concepts and Case Studies,video,https://cp-algorithms.com
+162,Hands On Cryptography with Python,book,https://cp-algorithms.com
+163,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+164,Data Science Foundations Cleaning Visualizing and Analyzing Data,blog,https://cp-algorithms.com
+165,A Deep Dive into Computer Networks and Protocols,video,https://cp-algorithms.com
+166,Virtualization and Containerization with Docker and Kubernetes,book,https://cp-algorithms.com
+167,Virtualization and Containerization with Docker and Kubernetes,blog,https://cp-algorithms.com
+168,Modern Web Security Practices for Developers,blog,https://cp-algorithms.com
+169,A Beginners Guide to Data Structures and Algorithms,video,https://cp-algorithms.com
+170,Learning the Fundamentals of Computer Architecture,book,https://cp-algorithms.com
+171,Deep Learning Essentials with TensorFlow and PyTorch,book,https://cp-algorithms.com
+172,Software Engineering Methodologies and Agile Practices,video,https://cp-algorithms.com
+173,Cloud Computing 101 AWS Azure and GCP Explained,blog,https://cp-algorithms.com
+174,Modern Web Security Practices for Developers,video,https://cp-algorithms.com
+175,Mastering Frontend Development with Modern JavaScript,video,https://cp-algorithms.com
+176,Compiler Design and Intermediate Code Generation,book,https://cp-algorithms.com
+177,Design Patterns Explained Writing Maintainable Code,book,https://cp-algorithms.com
+178,Blockchain Technology and Its Applications in Modern Systems,video,https://cp-algorithms.com
+179,Mobile Game Development with Unity and C Sharp,blog,https://cp-algorithms.com
+180,Cloud Computing 101 AWS Azure and GCP Explained,video,https://cp-algorithms.com
+181,Software Engineering Methodologies and Agile Practices,blog,https://cp-algorithms.com
+182,Introduction to Functional Programming with Haskell,blog,https://cp-algorithms.com
+183,Concurrency and Parallelism in Software Development,video,https://cp-algorithms.com
+184,A Beginners Guide to Data Structures and Algorithms,blog,https://cp-algorithms.com
+185,Data Science Foundations Cleaning Visualizing and Analyzing Data,blog,https://cp-algorithms.com
+186,Compiler Design and Intermediate Code Generation,blog,https://cp-algorithms.com
+187,Building Responsive Web Apps with React and Node.js,book,https://cp-algorithms.com
+188,Cybersecurity Essentials Attacks Defenses and Tools,book,https://cp-algorithms.com
+189,A Deep Dive into Computer Networks and Protocols,video,https://cp-algorithms.com
+190,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+191,A Beginners Guide to Data Structures and Algorithms,video,https://cp-algorithms.com
+192,Reinforcement Learning Foundations and Applications,video,https://cp-algorithms.com
+193,Design Patterns Explained Writing Maintainable Code,video,https://cp-algorithms.com
+194,Understanding Big O Notation Measuring Algorithm Efficiency,blog,https://cp-algorithms.com
+195,Reinforcement Learning Foundations and Applications,video,https://cp-algorithms.com
+196,Software Engineering Methodologies and Agile Practices,video,https://cp-algorithms.com
+197,A Beginners Guide to Data Structures and Algorithms,blog,https://cp-algorithms.com
+198,Design Patterns Explained Writing Maintainable Code,book,https://cp-algorithms.com
+199,Graph Theory and Its Applications in Computing,book,https://cp-algorithms.com
+200,Reinforcement Learning Foundations and Applications,blog,https://cp-algorithms.com
+201,Introduction to Functional Programming with Haskell,video,https://cp-algorithms.com
+202,Software Engineering Methodologies and Agile Practices,blog,https://cp-algorithms.com
+203,Deep Learning Essentials with TensorFlow and PyTorch,book,https://cp-algorithms.com
+204,Implementing Secure Authentication and Authorization Systems,video,https://cp-algorithms.com
+205,Exploring Artificial Intelligence Concepts and Case Studies,video,https://cp-algorithms.com
+206,Object Oriented Programming Principles in Java,blog,https://cp-algorithms.com
+207,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+208,Mastering Database Design and SQL Queries,book,https://cp-algorithms.com
+209,Blockchain Technology and Its Applications in Modern Systems,blog,https://cp-algorithms.com
+210,Virtualization and Containerization with Docker and Kubernetes,video,https://cp-algorithms.com
+211,Quantum Computing Basics for Computer Scientists,book,https://cp-algorithms.com
+212,High Performance Computing for Scientific Applications,book,https://cp-algorithms.com
+213,Quantum Computing Basics for Computer Scientists,blog,https://cp-algorithms.com
+214,Building Mobile Apps with Flutter and Dart,blog,https://cp-algorithms.com
+215,Building Scalable Systems with Microservices Architecture,video,https://cp-algorithms.com
+216,Mastering Database Design and SQL Queries,video,https://cp-algorithms.com
+217,Implementing Secure Authentication and Authorization Systems,video,https://cp-algorithms.com
+218,A Deep Dive into Computer Networks and Protocols,book,https://cp-algorithms.com
+219,The Art of Software Testing Unit Integration and More,video,https://cp-algorithms.com
+220,Graph Theory and Its Applications in Computing,blog,https://cp-algorithms.com
+221,Introduction to Natural Language Processing with Transformers,book,https://cp-algorithms.com
+222,Blockchain Technology and Its Applications in Modern Systems,book,https://cp-algorithms.com
+223,Building Responsive Web Apps with React and Node.js,book,https://cp-algorithms.com
+224,Modern Web Security Practices for Developers,book,https://cp-algorithms.com
+225,Compiler Design and Intermediate Code Generation,book,https://cp-algorithms.com
+226,Building Mobile Apps with Flutter and Dart,book,https://cp-algorithms.com
+227,Cybersecurity Essentials Attacks Defenses and Tools,book,https://cp-algorithms.com
+228,Understanding Operating Systems Concepts and Internals,blog,https://cp-algorithms.com
+229,Natural Language Understanding with Large Language Models,book,https://cp-algorithms.com
+230,Hands On Cryptography with Python,video,https://cp-algorithms.com
+231,Version Control in Practice Mastering Git and GitHub,video,https://cp-algorithms.com
+232,Cloud Computing 101 AWS Azure and GCP Explained,video,https://cp-algorithms.com
+233,Concurrency and Parallelism in Software Development,blog,https://cp-algorithms.com
+234,Practical DevOps CICD Pipelines and Automation,video,https://cp-algorithms.com
+235,A Beginners Guide to Data Structures and Algorithms,video,https://cp-algorithms.com
+236,Modern Web Security Practices for Developers,book,https://cp-algorithms.com
+237,Blockchain Technology and Its Applications in Modern Systems,blog,https://cp-algorithms.com
+238,Introduction to Functional Programming with Haskell,video,https://cp-algorithms.com
+239,A Beginners Guide to Data Structures and Algorithms,book,https://cp-algorithms.com
+240,Automated Testing and Quality Assurance Strategies,blog,https://cp-algorithms.com
+241,Graph Theory and Its Applications in Computing,blog,https://cp-algorithms.com
+242,Cybersecurity Essentials Attacks Defenses and Tools,blog,https://cp-algorithms.com
+243,Modern Web Security Practices for Developers,video,https://cp-algorithms.com
+244,Introduction to Embedded Systems and IoT Devices,book,https://cp-algorithms.com
+245,Natural Language Understanding with Large Language Models,blog,https://cp-algorithms.com
+246,Modern Web Security Practices for Developers,book,https://cp-algorithms.com
+247,Cloud Computing 101 AWS Azure and GCP Explained,blog,https://cp-algorithms.com
+248,The Art of Software Testing Unit Integration and More,video,https://cp-algorithms.com
+249,Automated Testing and Quality Assurance Strategies,book,https://cp-algorithms.com
+250,Concurrency and Parallelism in Software Development,book,https://cp-algorithms.com
+251,Understanding Operating Systems Concepts and Internals,book,https://cp-algorithms.com
+252,Exploring Artificial Intelligence Concepts and Case Studies,book,https://cp-algorithms.com
+253,Design Patterns Explained Writing Maintainable Code,video,https://cp-algorithms.com
+254,Introduction to Functional Programming with Haskell,blog,https://cp-algorithms.com
+255,Version Control in Practice Mastering Git and GitHub,blog,https://cp-algorithms.com
+256,Automated Testing and Quality Assurance Strategies,book,https://cp-algorithms.com
+257,Practical DevOps CICD Pipelines and Automation,book,https://cp-algorithms.com
+258,Automated Testing and Quality Assurance Strategies,book,https://cp-algorithms.com
+259,Introduction to Machine Learning with Scikit Learn,book,https://cp-algorithms.com

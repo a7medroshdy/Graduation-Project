@@ -1,6 +1,5 @@
 using System.Text.Json;
 using Graduation_Project.Models;
-using Graduation_Project.Repositories;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -55,6 +54,7 @@ namespace Graduation_Project.Controllers
                 var user = await _userManager.GetUserAsync(User);
 
                 obj.Track = await _trackRepo.GetByNameAsync(root.GetProperty("track").GetString());
+                obj.err = obj.Track == null;
                 // Recommendation recommendation = new Recommendation {
                 //     TrackID = obj.Track.ID,
                 //     StudentID = user.Id,
