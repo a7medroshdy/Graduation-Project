@@ -25,7 +25,7 @@ namespace Graduation_Project.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var courses = await _courseRepo.GetAllWithEnrollmentsAsync();
+            var courses = await _courseRepo.GetWithEnrollmentsAsync(0);
             courses = courses.OrderByDescending(c => c.Enrollments?.Count ?? 0).ToList();
 
             var viewModelCourses = courses.Select(course => new ShowAllCourseViewModel

@@ -7,9 +7,10 @@ namespace Graduation_Project.Repositories
 {
     public class CourseRepo : Repository<Course>, ICourseRepo
     {
-        public CourseRepo(ApplicationDBContext context) : base(context) { }
+        public CourseRepo(ApplicationDBContext context) : base(context) {}
 
-        public async Task<Course?> GetByIDWithQuizzesAsync(int CourseID) {
+        public async Task<Course?> GetByIDWithQuizzesAsync(int CourseID)
+        {
             return await _context.Courses.Include(c => c.Quizzes).FirstOrDefaultAsync(c => c.ID == CourseID);
         }
 
@@ -20,10 +21,18 @@ namespace Graduation_Project.Repositories
                 .FirstOrDefaultAsync(c => c.ID == id);
         }
 
-        public async Task<ICollection<Course>> GetAllWithEnrollmentsAsync()
+        public async Task<ICollection<Course>> GetWithEnrollmentsAsync(int cnt)
         {
+            if (cnt == 0)
+            {
+                return await _context.Courses.Include(c => c.Enrollments).ToListAsync();
+            }
+
             return await _context.Courses
-                .Include(c => c.Enrollments).ToListAsync();
+                .Include(c => c.Enrollments)
+                .OrderBy(c => c.Enrollments.Count)
+                .Take(cnt)
+                .ToListAsync();
         }
 
         public async Task<Course> GetByIdWithDetailsAsync(int id)

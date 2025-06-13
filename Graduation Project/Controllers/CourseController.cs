@@ -45,7 +45,7 @@ namespace Graduation_Project.Controllers
         {
             var obj = new List<ShowAllCourseViewModel>();
 
-            foreach (var course in await _courseRepo.GetAllWithEnrollmentsAsync())
+            foreach (var course in await _courseRepo.GetWithEnrollmentsAsync(0))
             {
                 var Instructor = await _userManager.FindByIdAsync(course.InstructorID);
 
