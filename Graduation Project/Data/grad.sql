@@ -18,6 +18,7 @@ select * from AspNetUserRoles where RoleId = '637f289d-d239-476b-bbc3-d0e1fa93b3
 select * from AspNetUserRoles where RoleId = '10e3105a-c63f-469f-85b9-67641a366675';
 
 delete from Courses;
+delete from Tracks;
 delete from Quizzes;
 delete from Recommendations;
 delete from Projects;
@@ -25,6 +26,102 @@ delete from CourseTracks;
 delete from CourseMaterials;
 delete from Enrollments;
 delete from LearningMaterials;
+
+
+CREATE TABLE AspNetUsers_Staging (
+    Id NVARCHAR(450),
+    Fullname NVARCHAR(MAX),
+    ProfilePicture NVARCHAR(255),
+    UserName NVARCHAR(256),
+    NormalizedUserName NVARCHAR(256),
+    Email NVARCHAR(256),
+    NormalizedEmail NVARCHAR(256),
+    EmailConfirmed BIT,
+    PasswordHash NVARCHAR(MAX),
+    SecurityStamp NVARCHAR(MAX),
+    ConcurrencyStamp NVARCHAR(MAX),
+    PhoneNumber NVARCHAR(20),
+    PhoneNumberConfirmed BIT,
+    TwoFactorEnabled BIT,
+    LockoutEnd DATETIMEOFFSET,
+    LockoutEnabled BIT,
+    AccessFailedCount INT
+);
+
+BULK INSERT AspNetUsers_Staging
+FROM 'E:\Graduation-Project\Graduation Project\Data\aspnetusers.csv'
+WITH (
+    FIRSTROW = 2,  -- skip header
+    DATAFILETYPE = 'widechar',
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '\n'
+);
+
+INSERT INTO AspNetUsers (
+    Id, FullName, ProfilePicture, UserName, NormalizedUserName, Email, NormalizedEmail,
+    EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp,
+    PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled,
+    LockoutEnd, LockoutEnabled, AccessFailedCount
+)
+SELECT
+    Id, FullName, ProfilePicture, UserName, NormalizedUserName, Email, NormalizedEmail,
+    EmailConfirmed, PasswordHash, SecurityStamp, ConcurrencyStamp,
+    PhoneNumber, PhoneNumberConfirmed, TwoFactorEnabled,
+    LockoutEnd, LockoutEnabled, AccessFailedCount
+FROM AspNetUsers_Staging;
+
+drop table AspNetUsers_Staging;
+
+
+CREATE TABLE r_Staging (
+    Id NVARCHAR(450),
+    Name NVARCHAR(256),
+    NormalizedName NVARCHAR(256),
+    ConcurrencyStamp NVARCHAR(MAX)
+);
+
+BULK INSERT r_Staging
+FROM 'E:\Graduation-Project\Graduation Project\Data\aspnetroles.csv'
+WITH (
+    FIRSTROW = 2,  -- skip header
+    DATAFILETYPE = 'widechar',
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '\n'
+);
+
+INSERT INTO AspNetRoles (
+    Id, Name, NormalizedName, ConcurrencyStamp
+)
+SELECT
+    Id, Name, NormalizedName, ConcurrencyStamp
+FROM r_Staging;
+
+drop table r_Staging;
+
+
+CREATE TABLE ur_Staging (
+    UserId NVARCHAR(256),
+    RoleId NVARCHAR(256)
+);
+
+BULK INSERT ur_Staging
+FROM 'E:\Graduation-Project\Graduation Project\Data\aspnetuserroles.csv'
+WITH (
+    FIRSTROW = 2,  -- skip header
+    DATAFILETYPE = 'widechar',
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '\n'
+);
+
+INSERT INTO AspNetUserRoles (
+    UserId, RoleId
+)
+SELECT
+    UserId, RoleId
+FROM ur_Staging;
+
+drop table ur_Staging;
+
 
 create table course_temp (
 	ID INT,
@@ -37,7 +134,7 @@ create table course_temp (
 );
 
 BULK INSERT course_temp
-FROM 'D:\VSC\misc\pythonn\courses.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\courses.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
@@ -63,7 +160,7 @@ create table lm_temp (
 );
 
 BULK INSERT lm_temp
-FROM 'D:\VSC\misc\pythonn\learningmaterials.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\learningmaterials.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
@@ -89,7 +186,7 @@ create table enr_temp (
 );
 
 BULK INSERT enr_temp
-FROM 'D:\VSC\misc\pythonn\enrollments.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\enrollments.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
@@ -107,6 +204,32 @@ SET identity_insert Enrollments OFF;
 drop table enr_temp;
 
 
+create table tr_temp (
+	ID INT,
+	Name NVARCHAR(255),
+	Description NVARCHAR(MAX),
+	ImageUrl NVARCHAR(255)
+);
+
+BULK INSERT tr_temp
+FROM 'E:\Graduation-Project\Graduation Project\Data\tracks.csv'
+WITH (
+    FIELDTERMINATOR = ',',
+    ROWTERMINATOR = '\n',
+    FIRSTROW = 2
+);
+
+SET identity_insert Tracks ON;
+
+INSERT INTO Tracks (ID, Name, Description, ImageURL)
+SELECT ID, Name, Description, ImageUrl
+FROM tr_temp;
+
+SET identity_insert Tracks OFF;
+
+drop table tr_temp;
+
+
 create table ct_temp (
 	ID INT,
 	CourseID INT,
@@ -114,7 +237,7 @@ create table ct_temp (
 );
 
 BULK INSERT ct_temp
-FROM 'D:\VSC\misc\pythonn\coursetrack.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\coursetrack.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
@@ -140,7 +263,7 @@ create table q_temp (
 );
 
 BULK INSERT q_temp
-FROM 'D:\VSC\misc\pythonn\quizzes.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\quizzes.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
@@ -167,7 +290,7 @@ create table proj_temp (
 );
 
 BULK INSERT proj_temp
-FROM 'D:\VSC\misc\pythonn\projects.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\projects.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
@@ -192,7 +315,7 @@ create table cm_temp (
 );
 
 BULK INSERT cm_temp
-FROM 'D:\VSC\misc\pythonn\coursematerials.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\coursematerials.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
@@ -219,7 +342,7 @@ create table rec_temp (
 );
 
 BULK INSERT rec_temp
-FROM 'D:\VSC\misc\pythonn\recommendations.csv'
+FROM 'E:\Graduation-Project\Graduation Project\Data\recommendations.csv'
 WITH (
     FIELDTERMINATOR = ',',
     ROWTERMINATOR = '\n',
