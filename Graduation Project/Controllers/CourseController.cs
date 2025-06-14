@@ -1,6 +1,4 @@
-﻿using Graduation_Project.Data;
-using Graduation_Project.Models;
-using Graduation_Project.Repositories;
+﻿using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels.Course;
 using Graduation_Project.ViewModels.Material;
@@ -38,8 +36,6 @@ namespace Graduation_Project.Controllers
             _learningMaterialRepo = learningMaterialRepo;
         }
 
-
-
         [AllowAnonymous]
         public async Task<IActionResult> ShowAll()
         {
@@ -48,7 +44,6 @@ namespace Graduation_Project.Controllers
             foreach (var course in await _courseRepo.GetWithEnrollmentsAsync(0))
             {
                 var Instructor = await _userManager.FindByIdAsync(course.InstructorID);
-
 
                 obj.Add(new ShowAllCourseViewModel
                 {
@@ -62,8 +57,8 @@ namespace Graduation_Project.Controllers
                     EnrolledCount = course.Enrollments.Count
                 }
                 );
-
             }
+
             return View("ShowAll", obj);
         }
 
@@ -171,8 +166,6 @@ namespace Graduation_Project.Controllers
             return totalCount > 0 ? (double)completedCount / totalCount * 100.0 : 0;
         }
 
-
-
         public async Task<IActionResult> Add()
         {
             var viewModel = new CourseFormViewModel()
@@ -181,7 +174,6 @@ namespace Graduation_Project.Controllers
             };
             return View("Add", viewModel);
         }
-
 
         [HttpPost]
         [Authorize(Roles = "Admin,Instructor")]
@@ -252,7 +244,6 @@ namespace Graduation_Project.Controllers
             viewModel.AvailableTracks = allTracks;
             return RedirectToAction("Index", "Dashboard");
         }
-
 
         public async Task<IActionResult> Edit(int Id)
         {
@@ -342,7 +333,6 @@ namespace Graduation_Project.Controllers
             viewModel.AvailableTracks = allTracks;
             return View("Edit", viewModel);
         }
-
 
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Delete(int ID)

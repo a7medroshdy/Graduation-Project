@@ -198,6 +198,7 @@ hr {
 }
 
 .feedback-container {
+    width: 50%;
     margin: auto;
     text-align: center;
     background-color: #ffffff;
@@ -354,7 +355,7 @@ input[type="radio"]:checked+.emoji {
     box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.progress-bar {
+.dash-progress-bar {
     height: 100%;
     background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);
     width: 0%;
@@ -625,7 +626,7 @@ select[multiple] option:checked {
 
 .all-courses-card {
     width: 100%;
-    max-width: 340px;
+    max-width: 310px;
     border: none;
     border-radius: 16px;
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
@@ -740,7 +741,7 @@ select[multiple] option:checked {
 }
 
 .rec-result {
-    width: 50%;
+    width: 100%;
     height: 53%;
     margin: auto;
     padding: 20px;

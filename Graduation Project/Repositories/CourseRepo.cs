@@ -25,12 +25,19 @@ namespace Graduation_Project.Repositories
         {
             if (cnt == 0)
             {
-                return await _context.Courses.Include(c => c.Enrollments).ToListAsync();
+                return await _context.Courses
+                .AsNoTracking()
+                .Include(c => c.Enrollments)
+                .Include(c => c.Instructor)
+                .OrderByDescending(c => c.Enrollments.Count)
+                .ToListAsync();
             }
 
             return await _context.Courses
+                .AsNoTracking()
                 .Include(c => c.Enrollments)
-                .OrderBy(c => c.Enrollments.Count)
+                .Include(c => c.Instructor)
+                .OrderByDescending(c => c.Enrollments.Count)
                 .Take(cnt)
                 .ToListAsync();
         }
