@@ -1,9 +1,9 @@
-﻿using Graduation_Project.ViewModels;
-using Graduation_Project.Models;
+﻿using Graduation_Project.Models;
 using Microsoft.AspNetCore.Mvc;
 using Graduation_Project.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
+using Graduation_Project.ViewModels.Quiz;
 
 namespace Graduation_Project.Controllers
 {
@@ -27,7 +27,7 @@ namespace Graduation_Project.Controllers
         // public async Task<IActionResult> ShowAll(int CourseID)
         // {
         //     var user = await _userManager.GetUserAsync(User);
-        //     Course course = await courseRepo.GetByIDWithQuizzesAsync(CourseID);
+        //     Course course = await _courseRepo.GetByIDWithQuizzesAsync(CourseID);
 
         //     if (await _userManager.IsInRoleAsync(user, "Student"))
         //     {
@@ -58,16 +58,20 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> SaveAdd(AddQuizViewModel model)
         {
-            model.course = await courseRepo.GetByIdAsync(model.CourseID);
-            Quiz newQuiz = new Quiz()
+            if (ModelState.IsValid)
             {
-                CourseID = model.CourseID,
-                Title = model.Title,
-                DifficultyLevel = model.DifficultyLevel
-            };
+                model.course = await courseRepo.GetByIdAsync(model.CourseID);
+                Quiz newQuiz = new Quiz()
+                {
+                    CourseID = model.CourseID,
+                    Title = model.Title,
+                    DifficultyLevel = model.DifficultyLevel
+                };
 
-            await repo.CreateAsync(newQuiz);
-            return RedirectToAction("Details", "Course", new { id = model.CourseID });
+                await repo.CreateAsync(newQuiz);
+                return RedirectToAction("Details", "Course", new { CourseID = model.CourseID });
+            }
+            return View("Add",model);
         }
 
         [Authorize(Roles = "Admin,Instructor")]
@@ -102,7 +106,7 @@ namespace Graduation_Project.Controllers
             quiz.DifficultyLevel = model.DifficultyLevel;
 
             await repo.UpdateAsync(quiz);
-            return RedirectToAction("Details", "Course", new { id = model.CourseID });
+            return RedirectToAction("Details", "Course", new { CourseID = model.CourseID });
         }
 
         [Authorize(Roles = "Admin,Instructor")]
@@ -123,7 +127,7 @@ namespace Graduation_Project.Controllers
         {
             Quiz quiz = await repo.GetByIDWithCourse(ID);
             await repo.DeleteAsync(quiz);
-            return RedirectToAction("Details", "Course", new { id = quiz.CourseID });
+            return RedirectToAction("Details", "Course", new { CourseID = quiz.CourseID });
         }
     }
 }

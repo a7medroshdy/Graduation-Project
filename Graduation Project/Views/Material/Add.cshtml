@@ -6,10 +6,11 @@
 }
 
 <div class="form-container">
-    <h2>Add a new course material for the course "@Model.course.Title"</h2>
+    <h2>Add a new course material for @Model.course.Title course</h2>
     <p>Fill in the course material details below</p>
 
     <form asp-action="SaveAdd" method="post">
+
         <input type="hidden" asp-for="CourseID" />
 
         <div class="form-group">
@@ -30,7 +31,11 @@
             <span asp-validation-for="Url" class="text-danger"></span>
         </div>
 
-        <button type="submit" class="btn btn-submit">Create</button>
+        <input type="submit" class="btn btn-submit" value="Create" />
         <a asp-action="Details" asp-controller="Course" asp-route-ID="@Model.CourseID" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

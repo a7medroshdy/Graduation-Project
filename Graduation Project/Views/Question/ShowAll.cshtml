@@ -1,46 +1,52 @@
-﻿@model IEnumerable<Question>
+﻿@model List<Graduation_Project.ViewModels.Question.QuestionDetailsViewModel>
 
 @{
-    ViewData["Title"] = "ShowAll";
+    ViewData["Title"] = "Quiz Questions";
+    Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
-<h1>All question of @ViewBag.QuizName</h1>
+<div class="content-section">
+    <div class="content-card">
+        <div class="card-header bg-warning text-dark rounded-top p-3">
+            <h3 class="m-0">Questions for @ViewBag.QuizName quiz .</h3>
+        </div>
 
+        <div class="card-body">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Question</th>
+                                <th>Correct Answer</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var question in Model)
+                            {
+                                <tr>
+                                    <td>@question.Text</td>
+                                    <td>@question.CorrectAnswer</td>
+                                    <td>
+                                        <a asp-action="Edit" asp-route-QuizID ="@ViewBag.QuizID" asp-route-id="@question.ID" class="btn btn-sm btn-yellow">Edit</a>
+                                        <a asp-action="Delete" asp-route-QuizID="@ViewBag.QuizID" asp-route-id="@question.ID" class="btn btn-sm btn-danger">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
 
-<table class="table">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Text)
-            </th>
-            <th>Choices</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Text)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.CorrectAnswer)
-                    @Html.DisplayFor(modelItem => item.AnswerOptions)
-                </td>
-                <td>
-                    <a asp-action="Edit" asp-route-QuestionId="@item.ID" asp-route-CourseName="@ViewBag.CourseName"
-                        asp-route-QuizName="@ViewBag.QuizName" class="btn btn-secondary">Edit</a>
-                    <a asp-action="Delete" asp-route-QuestionId="@item.ID" asp-route-CourseName="@ViewBag.CourseName"
-                        asp-route-QuizName="@ViewBag.QuizName" class="btn btn-danger">Delete</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
-
-<a asp-action="Add" asp-route-QuizName="@ViewBag.QuizName" asp-route-CourseName="@ViewBag.CourseName"
-    class="btn btn-primary">Add Question</a>
-<a asp-action="ShowAll" asp-controller="Quiz" asp-route-CourseID="@ViewBag.CourseID" class="btn btn-secondary"> Back
-    to quizzes list</a>
+                <a asp-action="Add" asp-route-quizID="@ViewBag.QuizID" class="btn btn-navy mt-3">Add New Question</a>
+                <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@ViewBag.CourseID" class="btn btn-secondary mt-3">Back to Course</a>
+            }
+            else
+            {
+                <p>No questions found for this quiz.</p>
+                <a asp-action="Add" asp-route-QuizID="@ViewBag.QuizID" class="btn btn-navy mt-3">Add First Question</a>
+            }
+        </div>
+    </div>
+</div>

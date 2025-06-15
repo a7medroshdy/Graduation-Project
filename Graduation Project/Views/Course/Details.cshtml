@@ -126,10 +126,11 @@
                             @if ((Model.IsEnrolled && User.IsInRole("Student")) || User.IsInRole("Admin") || Model.isOwner)
                             {
                                 <p>Difficulty: @quiz.DifficultyLevel</p>
+                                <a style="width: 100%; margin-bottom: 5px;" asp-controller="Question" asp-action="ShowAll" class="btn btn-warning" asp-route-QuizID="@quiz.Id">View Questions</a>
                                 @if (User.IsInRole("Student"))
                                 {
                                     <p>Status: @quiz.Status</p>
-                                    <a asp-action="TakeQuiz" asp-controller="Quizzes" asp-route-id="@quiz.Id" class="btn btn-navy">Take Quiz</a>
+                                    <a asp-action="TakeQuiz" asp-controller="Quiz" asp-route-id="@quiz.Id" class="btn btn-navy">Take Quiz</a>
                                 } else {
                                     <a style="width: 100%; margin-bottom: 5px;" asp-controller="Quiz" asp-action="Edit" class="btn btn-secondary" asp-route-ID="@quiz.Id">Edit</a>
                                     <a style="width: 100%" asp-controller="Quiz" asp-action="Delete" class="btn btn-danger" asp-route-ID="@quiz.Id">Delete</a>

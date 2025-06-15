@@ -96,7 +96,7 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize]
-        public async Task<IActionResult> Details(int id)
+        public async Task<IActionResult> Details(int CourseID)
         {
             var user = await _userManager.GetUserAsync(User);
 
@@ -106,7 +106,7 @@ namespace Graduation_Project.Controllers
                 return RedirectToAction("Login", "Account");
             }
 
-            var course = await _courseRepo.GetByIdWithDetailsAsync(id);
+            var course = await _courseRepo.GetByIdWithDetailsAsync(CourseID);
             if (course == null)
             {
                 return NotFound();

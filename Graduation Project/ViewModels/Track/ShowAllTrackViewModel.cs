@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Graduation_Project.ViewModels
+namespace Graduation_Project.ViewModels.Track
 {
     public class ShowAllTrackViewModel
     {
@@ -10,7 +10,7 @@ namespace Graduation_Project.ViewModels
 
         public string Description { get; set; }
 
-        
+
         [Display(Name = "Track Poster")]
         public IFormFile TrackImageFile { get; set; }
 

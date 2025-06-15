@@ -1,44 +1,54 @@
-﻿@model AddQuestionViewModel
+﻿@model Graduation_Project.ViewModels.Question.QuestionFormViewModel
 
 @{
-    ViewData["Title"] = "Add";
+    ViewData["Title"] = "Add Question";
+    Layout = "~/Views/Shared/_Layout_form.cshtml";
 }
 
-@* <h1>Add Question to @Model.QuizName</h1> *@
+<div class="form-container">
+    <h2>Add New Question</h2>
+    <p>Fill in the question details below.</p>
 
-<hr />
-<div class="row">
-    <div class="col-md-4">
-        <form asp-action="SaveAdd" method="post">
-            <div class="form-group">
+    <form asp-action="SaveAdd" method="post">
+        <input type="hidden" asp-for="QuizID" />
 
-                <label asp-for="Text" class="control-label"></label>
-                <input asp-for="Text" class="form-control" />
-                <span asp-validation-for="Text" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="CorrectAnswer" class="control-label"></label>
-                <input asp-for="CorrectAnswer" class="form-control" />
-                <span asp-validation-for="CorrectAnswer" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="AnswerOptions" class="control-label"></label>
-                <input asp-for="AnswerOptions" class="form-control" />
-                <span asp-validation-for="AnswerOptions" class="text-danger"></span>
-            </div>
+        <div class="form-group">
+            <label asp-for="Text" class="form-label">Question Text</label>
+            <input asp-for="Text" class="form-control" />
+            <span asp-validation-for="Text" class="text-danger"></span>
+        </div>
 
-            <input type="hidden" value="@ViewBag.CourseName" name="CourseName" />
-            <div class="form-group">
-                <input type="submit" value="Add" class="btn btn-primary" />
-            </div>
-        </form>
-    </div>
+        <div class="form-group">
+            <label asp-for="CorrectAnswer" class="form-label">Correct Answer</label>
+            <input asp-for="CorrectAnswer" class="form-control" />
+            <span asp-validation-for="CorrectAnswer" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="AnswerOptions" class="form-label">Answer Options</label>
+            <textarea asp-for="AnswerOptions" class="form-control" rows="3" placeholder="e.g. Option A, Option B, Option C, Option D"></textarea>
+            <span asp-validation-for="AnswerOptions" class="text-danger"></span>
+            <small class="text-muted">Separate each option with a comma (,).</small>
+        </div>
+
+        <button type="submit" class="btn btn-submit">Add Question</button>
+        <a asp-action="ShowAll" asp-route-QuizID="@Model.QuizID" class="btn btn-secondary">Cancel</a>
+    </form>
+
+    @* @if (ViewBag.DebugErrors != null)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var error in ViewBag.DebugErrors)
+                {
+                    <li>@error</li>
+                }
+            </ul>
+        </div>
+    } *@
+
 </div>
 
-<div>
-    @* <a asp-action="ShowAll" asp-route-QuizName="@Model.QuizName">Cancel</a> *@
-</div>
-
-@section Scripts{
-    <partial name="_validationScriptsPartial" />
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }

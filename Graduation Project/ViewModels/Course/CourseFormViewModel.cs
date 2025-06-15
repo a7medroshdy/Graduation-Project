@@ -1,4 +1,5 @@
 ﻿using Graduation_Project.Models;
+using Graduation_Project.ViewModels.Track;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Http;
 
@@ -41,6 +42,6 @@ namespace Graduation_Project.ViewModels.Course
         [Display(Name = "Select CourseTracks")]
         public List<int> SelectedTrackIds { get; set; } = new();
 
-        public List<Track> AvailableTracks { get; set; } = new();
+        public List<Graduation_Project.Models.Track> AvailableTracks { get; set; } = new();
     }
 }

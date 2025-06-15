@@ -1,7 +1,9 @@
 using Graduation_Project.ViewModels;
+using Graduation_Project.ViewModels.Material;
 using Graduation_Project.Models;
 using Microsoft.AspNetCore.Mvc;
 using Graduation_Project.Repositories.Interfaces;
+using Graduation_Project.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 
@@ -41,23 +43,29 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> SaveAdd(AddLearningMaterialViewModel obj)
         {
             obj.course = await courseRepo.GetByIdAsync(obj.CourseID);
-            LearningMaterial mat = new LearningMaterial()
+
+            if (ModelState.IsValid)
             {
-                Title = obj.Title,
-                Type = obj.Type,
-                Url = obj.Url
-            };
+                LearningMaterial mat = new LearningMaterial()
+                {
+                    Title = obj.Title,
+                    Type = obj.Type,
+                    Url = obj.Url
+                };
 
-            await repo.CreateAsync(mat);
+                await repo.CreateAsync(mat);
 
-            CourseMaterial newMaterial = new CourseMaterial()
-            {
-                CourseID = obj.course.ID,
-                MaterialID = mat.ID
-            };
+                CourseMaterial newMaterial = new CourseMaterial()
+                {
+                    CourseID = obj.course.ID,
+                    MaterialID = mat.ID
+                };
 
-            await cmrepo.CreateAsync(newMaterial);
-            return RedirectToAction("Details", "Course", new { id = obj.CourseID });
+                await cmrepo.CreateAsync(newMaterial);
+                return RedirectToAction("Details", "Course", new { id = obj.CourseID });
+            }
+            
+            return View("Add", obj);
         }
 
         [Authorize(Roles = "Admin,Instructor")]

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Graduation_Project.ViewModels
+namespace Graduation_Project.ViewModels.Track
 {
     public class TrackViewModel
     {

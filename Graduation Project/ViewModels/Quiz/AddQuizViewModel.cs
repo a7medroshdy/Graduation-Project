@@ -1,6 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 
-namespace Graduation_Project.ViewModels
+namespace Graduation_Project.ViewModels.Quiz
 {
     public class AddQuizViewModel
     {
@@ -16,6 +17,7 @@ namespace Graduation_Project.ViewModels
         [Required(ErrorMessage = "Difficulty Level is required")]
         public string DifficultyLevel { get; set; }
 
+        [ValidateNever]
         public Models.Course course { get; set; }
     }
 }
