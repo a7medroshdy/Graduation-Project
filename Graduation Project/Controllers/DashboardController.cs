@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
+
 namespace Graduation_Project.Controllers
 {
     public class DashboardController : Controller
@@ -35,12 +36,6 @@ namespace Graduation_Project.Controllers
             DashboardViewModel obj = new DashboardViewModel();
             var user = await _userManager.GetUserAsync(User);
 
-            if (user == null)
-            {
-                TempData["Error"] = "User not found. Please log in.";
-                return RedirectToAction("Login", "Account");
-            }
-
             if (User.IsInRole("Student"))
             {
                 List<Enrollment>? enrollments = await enRepo.GetByStudentIDAsync(user.Id);
@@ -53,7 +48,7 @@ namespace Graduation_Project.Controllers
                     var enrollmentIds = new List<int>();
                     foreach (var enr in enrollments)
                     {
-                        Course course = await courseRepo.GetWithEnrollments(enr.CourseID);
+                        Course? course = await courseRepo.GetWithEnrollments(enr.CourseID);
                         if (course == null) continue;
 
                         List<LearningMaterial>? materials = await cmRepo.GetByCourseIDAsync(course.ID);

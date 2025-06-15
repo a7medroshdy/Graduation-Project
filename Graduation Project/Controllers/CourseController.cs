@@ -1,6 +1,4 @@
-﻿using Graduation_Project.Data;
-using Graduation_Project.Models;
-using Graduation_Project.Repositories;
+﻿using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels.Course;
 using Graduation_Project.ViewModels.Material;
@@ -9,8 +7,7 @@ using Graduation_Project.ViewModels.Quiz;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
+
 
 namespace Graduation_Project.Controllers
 {
@@ -39,17 +36,14 @@ namespace Graduation_Project.Controllers
             _learningMaterialRepo = learningMaterialRepo;
         }
 
-        
-
         [AllowAnonymous]
         public async Task<IActionResult> ShowAll()
         {
             var obj = new List<ShowAllCourseViewModel>();
 
-            foreach (var course in await _courseRepo.GetAllWithEnrollmentsAsync())
+            foreach (var course in await _courseRepo.GetWithEnrollmentsAsync(0))
             {
                 var Instructor = await _userManager.FindByIdAsync(course.InstructorID);
-
 
                 obj.Add(new ShowAllCourseViewModel
                 {
@@ -63,8 +57,8 @@ namespace Graduation_Project.Controllers
                     EnrolledCount = course.Enrollments.Count
                 }
                 );
-
             }
+
             return View("ShowAll", obj);
         }
 
@@ -172,8 +166,6 @@ namespace Graduation_Project.Controllers
             return totalCount > 0 ? (double)completedCount / totalCount * 100.0 : 0;
         }
 
-
-
         public async Task<IActionResult> Add()
         {
             var viewModel = new CourseFormViewModel()
@@ -182,7 +174,6 @@ namespace Graduation_Project.Controllers
             };
             return View("Add", viewModel);
         }
-
 
         [HttpPost]
         [Authorize(Roles = "Admin,Instructor")]
@@ -251,10 +242,9 @@ namespace Graduation_Project.Controllers
             }
 
             viewModel.AvailableTracks = allTracks;
-            return RedirectToAction("Index","Dashboard");
+            return RedirectToAction("Index", "Dashboard");
         }
 
-        
         public async Task<IActionResult> Edit(int Id)
         {
             Course course = await _courseRepo.GetByIdAsync(Id);
@@ -290,7 +280,7 @@ namespace Graduation_Project.Controllers
                     viewModel.AvailableTracks = allTracks;
                     return View("Edit", viewModel);
                 }
-                
+
                 Course course = await _courseRepo.GetByIdAsync(viewModel.ID);
 
                 if (viewModel.CourseImageFile != null && viewModel.CourseImageFile.Length > 0)
@@ -336,14 +326,13 @@ namespace Graduation_Project.Controllers
                 }
 
                 await _courseRepo.UpdateAsync(course);
-                return RedirectToAction("Index","Dashboard");
+                return RedirectToAction("Index", "Dashboard");
 
             }
 
             viewModel.AvailableTracks = allTracks;
             return View("Edit", viewModel);
         }
-
 
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Delete(int ID)
@@ -358,7 +347,7 @@ namespace Graduation_Project.Controllers
             Course course = await _courseRepo.GetByIdAsync(ID);
             await _courseRepo.DeleteAsync(course);
             await _courseTrackRepo.RemoveByCourseIdAsync(ID);
-            return RedirectToAction("Index","Dashboard");
+            return RedirectToAction("Index", "Dashboard");
         }
     }
 }

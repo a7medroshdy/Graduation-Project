@@ -11,9 +11,12 @@ namespace Graduation_Project.Repositories
 
         public async Task<Recommendation?> GetLastRecommendationAsync(string ID)
         {
-            return await _context.Recommendations.Where(r => r.StudentID == ID)
-                        .OrderByDescending(r => r.ID)
-                        .FirstOrDefaultAsync();
+            return await _context.Recommendations
+                .AsNoTracking()
+                .Include(r => r.Track)
+                .Where(r => r.StudentID == ID)
+                .OrderByDescending(r => r.ID)
+                .FirstOrDefaultAsync();
         }
     }
 }
