@@ -1,11 +1,9 @@
 ﻿using Graduation_Project.Models;
-using Graduation_Project.Repositories;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
+
 
 namespace Graduation_Project.Controllers
 {
@@ -32,7 +30,8 @@ namespace Graduation_Project.Controllers
                     sCount += (await _enRepo.GetByCourseIDAsync(course.ID)).Count();
                 }
 
-                obj.Add(new ShowAllTrackViewModel {
+                obj.Add(new ShowAllTrackViewModel
+                {
                     ID = track.ID,
                     Name = track.Name,
                     Description = track.Description,
@@ -92,21 +91,6 @@ namespace Graduation_Project.Controllers
 
             await _trackRepo.CreateAsync(track);
             return RedirectToAction("ShowAll");
-        }
-
-        private string GetContentType(string path)
-        {
-            var extension = Path.GetExtension(path).ToLowerInvariant();
-
-            return extension switch
-            {
-                ".jpg" or ".jpeg" => "image/jpeg",
-                ".png" => "image/png",
-                ".gif" => "image/gif",
-                ".bmp" => "image/bmp",
-                ".webp" => "image/webp",
-                _ => "application/octet-stream",
-            };
         }
 
         public async Task<IActionResult> Edit(int id)
@@ -176,7 +160,8 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Delete(int Id)
         {
             var track = await _trackRepo.GetByIdWithCoursesAsync(Id);
-            TrackViewModel obj = new TrackViewModel() {
+            TrackViewModel obj = new TrackViewModel()
+            {
                 ID = Id,
                 Name = track.Name,
                 Description = track.Description,

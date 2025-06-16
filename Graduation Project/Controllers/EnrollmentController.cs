@@ -5,30 +5,24 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
+
 namespace Graduation_Project.Controllers
 {
     public class EnrollmentController : Controller
     {
-        
         readonly UserManager<ApplicationUser> _userManager;
-        readonly ICourseRepo _courseRepo;
         readonly IEnrollmentRepo _enrollmentRepo;
-        readonly ILearningMaterialRepo _learningMaterialRepo;
         readonly ICompletedMaterialRepo _completedMaterialRepo;
 
-        public EnrollmentController(IEnrollmentRepo enrollmentRepo, UserManager<ApplicationUser> userManager, 
-            ILearningMaterialRepo learningMaterialRepo, ICourseRepo courseRepo, ICompletedMaterialRepo completedMaterialRepo)
+        public EnrollmentController(IEnrollmentRepo enrollmentRepo, UserManager<ApplicationUser> userManager, ICompletedMaterialRepo completedMaterialRepo)
         {
-            _courseRepo = courseRepo;
             _userManager = userManager;
             _enrollmentRepo = enrollmentRepo;
-            _learningMaterialRepo = learningMaterialRepo;
             _completedMaterialRepo = completedMaterialRepo;
         }
 
-
-        //[Authorize(Roles = "Student")]
         [HttpPost]
+        [Authorize(Roles = "Student")]
         public async Task<IActionResult> Enroll(int courseId)
         {
             var student = await _userManager.GetUserAsync(User);
@@ -38,13 +32,12 @@ namespace Graduation_Project.Controllers
             if (!success)
             {
                 TempData["Error"] = "You are already enrolled in this course.";
-                return RedirectToAction("Details", "Course" , new { id = courseId });
+                return RedirectToAction("Details", "Course", new { id = courseId });
             }
 
             TempData["Success"] = "Successfully enrolled in the course!";
-            return RedirectToAction("Details","Course" , new {id=courseId});
+            return RedirectToAction("Details", "Course", new { id = courseId });
         }
-
 
         [Authorize(Roles = "Student")]
         public async Task<IActionResult> DisplayEnrolledCourses()
@@ -86,8 +79,7 @@ namespace Graduation_Project.Controllers
 
             TempData["Message"] = "Enrollment deleted successfully.";
 
-            return RedirectToAction("Index","Dashboard");
+            return RedirectToAction("Index", "Dashboard");
         }
-
     }
 }

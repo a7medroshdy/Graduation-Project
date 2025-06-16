@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
 using Graduation_Project.Data;
 
+
 namespace Graduation_Project.Controllers
 {
     public class ProgressController : Controller
@@ -12,10 +13,10 @@ namespace Graduation_Project.Controllers
         ILearningMaterialRepo lessonRepo;
         ApplicationDBContext context;
         IEnrollmentRepo enrollmentRepo;
-        UserManager<ApplicationUser> userManager; 
+        UserManager<ApplicationUser> userManager;
 
-        public ProgressController(IEnrollmentRepo enrollmentRepo, ICourseRepo courseRepo , ApplicationDBContext context 
-             ,UserManager<ApplicationUser> userManager , ILearningMaterialRepo lessonRepo)
+        public ProgressController(IEnrollmentRepo enrollmentRepo, ICourseRepo courseRepo, ApplicationDBContext context
+             , UserManager<ApplicationUser> userManager, ILearningMaterialRepo lessonRepo)
         {
             this.context = context;
             this.lessonRepo = lessonRepo;
@@ -24,9 +25,8 @@ namespace Graduation_Project.Controllers
             this.enrollmentRepo = enrollmentRepo;
         }
 
-        public async Task<IActionResult> MarkAsCompleted(string CourseName , int LessonId)
+        public async Task<IActionResult> MarkAsCompleted(string CourseName, int LessonId)
         {
-            var user = await userManager.GetUserAsync(User);
             Course course = await courseRepo.GetByNameAsync(CourseName);
             LearningMaterial material = await lessonRepo.GetByIdAsync(LessonId);
             Enrollment enrollment = await enrollmentRepo.GetByIdAsync(course.ID);
@@ -39,8 +39,8 @@ namespace Graduation_Project.Controllers
 
             await context.CompletedMaterials.AddAsync(completedMaterial);
             await context.SaveChangesAsync();
-            
-            return RedirectToAction("ShowAll", "Lesson", new {CourseName = CourseName}) ;
+
+            return RedirectToAction("ShowAll", "Lesson", new { CourseName = CourseName });
         }
         //private async Task<double> CalculateProgressAsync(int courseId, string userId)
         //{

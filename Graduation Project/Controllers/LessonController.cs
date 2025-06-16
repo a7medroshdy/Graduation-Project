@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
+
 namespace Graduation_Project.Controllers
 {
     public class LessonController : Controller
@@ -38,7 +39,7 @@ namespace Graduation_Project.Controllers
 
             if (await userManager.IsInRoleAsync(user, "Student"))
             {
-                bool IsEnrolled = await enrollmentRepo.IsStudentEnrolledAsync(user.Id,course.ID);
+                bool IsEnrolled = await enrollmentRepo.IsStudentEnrolledAsync(user.Id, course.ID);
 
                 if (!IsEnrolled)
                 {
@@ -67,7 +68,6 @@ namespace Graduation_Project.Controllers
             return View("ShowAll", lessons);
         }
 
-
         [Authorize(Roles = "Instructor,Admin")]
         public async Task<IActionResult> Add(string CourseName)
         {
@@ -78,7 +78,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveAdd(AddLearningMaterialViewModel model , int CourseID)
+        public async Task<IActionResult> SaveAdd(AddLearningMaterialViewModel model, int CourseID)
         {
             if (ModelState.IsValid)
             {
@@ -105,7 +105,7 @@ namespace Graduation_Project.Controllers
         }
 
         [Authorize(Roles = "Admin,Instructor")]
-        public async Task<IActionResult> Edit(int Id , int CourseID)
+        public async Task<IActionResult> Edit(int Id, int CourseID)
         {
             LearningMaterial lesson = await repo.GetByIdAsync(Id);
             //string courseName = (await _courseRepo.GetByIdAsync(lesson.ID)).Title;
@@ -122,7 +122,7 @@ namespace Graduation_Project.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEdit(AddLearningMaterialViewModel model, int LessonId , int CourseID)
+        public async Task<IActionResult> SaveEdit(AddLearningMaterialViewModel model, int LessonId, int CourseID)
         {
             if (ModelState.IsValid)
             {
