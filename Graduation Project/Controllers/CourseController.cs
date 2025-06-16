@@ -1,4 +1,5 @@
-﻿using Graduation_Project.Models;
+﻿using Graduation_Project.Data;
+using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels.Course;
 using Graduation_Project.ViewModels.Material;
@@ -7,12 +8,15 @@ using Graduation_Project.ViewModels.Quiz;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace Graduation_Project.Controllers
 {
     public class CourseController : Controller
     {
+        private readonly ApplicationDBContext ctx;
+
         private readonly IQuizRepo _quizRepo;
         private readonly ITrackRepo _trackRepo;
         private readonly ICourseRepo _courseRepo;
@@ -23,9 +27,10 @@ namespace Graduation_Project.Controllers
         private readonly ILearningMaterialRepo _learningMaterialRepo;
 
 
-        public CourseController(ICourseRepo courseRepo, IEnrollmentRepo enrollmentRepo, ITrackRepo trackRepo, ICourseTrackRepo courseTrackRepo,
+        public CourseController(ApplicationDBContext ct, ICourseRepo courseRepo, IEnrollmentRepo enrollmentRepo, ITrackRepo trackRepo, ICourseTrackRepo courseTrackRepo,
             UserManager<ApplicationUser> userManager, ILearningMaterialRepo learningMaterialRepo, IProjectRepo projectRepo, IQuizRepo quizRepo)
         {
+            ctx = ct;
             _quizRepo = quizRepo;
             _trackRepo = trackRepo;
             _courseRepo = courseRepo;
@@ -41,10 +46,13 @@ namespace Graduation_Project.Controllers
         {
             var obj = new List<ShowAllCourseViewModel>();
 
-            foreach (var course in await _courseRepo.GetWithEnrollmentsAsync(0))
-            {
-                var Instructor = await _userManager.FindByIdAsync(course.InstructorID);
+            List<Course> Courses = await ctx.Courses
+                .AsNoTracking()
+                .Include(c => c.Instructor)
+                .ToListAsync();
 
+            foreach (var course in Courses)
+            {
                 obj.Add(new ShowAllCourseViewModel
                 {
                     ID = course.ID,
@@ -52,9 +60,12 @@ namespace Graduation_Project.Controllers
                     Duration = course.Duration,
                     ImagePath = course.ImagePath,
                     Description = course.Description,
-                    InstructorName = Instructor.FullName,
+                    InstructorName = course.Instructor.FullName,
                     DifficultyLevel = course.DifficultyLevel,
-                    EnrolledCount = course.Enrollments.Count
+                    EnrolledCount = ctx.Enrollments
+                        .AsNoTracking()
+                        .Where(e => e.CourseID == course.ID)
+                        .Count()
                 }
                 );
             }

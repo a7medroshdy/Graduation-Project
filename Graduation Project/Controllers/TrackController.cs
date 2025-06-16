@@ -94,16 +94,30 @@ namespace Graduation_Project.Controllers
             return RedirectToAction("ShowAll");
         }
 
+        private string GetContentType(string path)
+        {
+            var extension = Path.GetExtension(path).ToLowerInvariant();
+
+            return extension switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".gif" => "image/gif",
+                ".bmp" => "image/bmp",
+                ".webp" => "image/webp",
+                _ => "application/octet-stream",
+            };
+        }
+
         public async Task<IActionResult> Edit(int id)
         {
             Track track = await _trackRepo.GetByIdAsync(id);
-
             TrackViewModel viewModel = new TrackViewModel()
             {
                 ID = track.ID,
                 Name = track.Name,
                 Description = track.Description,
-                ImageURL = track.ImageURL
+                ImageURL = track.ImageURL,
             };
 
             return View("Edit", viewModel);
@@ -114,14 +128,6 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                var existingTrackWithSameName = await _trackRepo.GetByNameAsync(viewModel.Name);
-
-                if (existingTrackWithSameName != null && existingTrackWithSameName.ID != viewModel.ID)
-                {
-                    ModelState.AddModelError("Name", "A track with this title already exists.");
-                    return View("Edit", viewModel);
-                }
-
                 var track = await _trackRepo.GetByIdAsync(viewModel.ID);
 
                 track.Name = viewModel.Name;

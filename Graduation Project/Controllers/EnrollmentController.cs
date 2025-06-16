@@ -1,13 +1,9 @@
-﻿using Graduation_Project.Data;
-using Graduation_Project.Models;
-using Graduation_Project.Repositories;
+﻿using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using System.Security.Claims;
 
 namespace Graduation_Project.Controllers
 {

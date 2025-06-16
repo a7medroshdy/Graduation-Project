@@ -6,11 +6,11 @@ namespace Graduation_Project.ViewModels
     {
         public int ID { get; set; }
 
-        [StringLength(60, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 30 characters.")]
-        [Required(ErrorMessage = "Track name is required.")]
+        [StringLength(60, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 30 characters")]
+        [Required(ErrorMessage = "Track name is required")]
         public string Name { get; set; }
 
-        [Required(ErrorMessage = "Track description is required.")]
+        [Required(ErrorMessage = "Track description is required")]
         public string Description { get; set; }
 
         [Display(Name = "Track Poster")]

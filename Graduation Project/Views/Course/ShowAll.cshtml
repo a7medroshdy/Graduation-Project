@@ -35,7 +35,8 @@
                             <p><strong>🎓 Level:</strong> @course.DifficultyLevel</p>
                             <p><strong>⭐ Enrolled:</strong> @course.EnrolledCount</p>
                         </div>
-                        <a asp-action="Details" asp-controller="Course" asp-route-id="@course.ID" class="all-courses-btn">View Course</a>
+                        <a style="width: 100%;" asp-action="Details" asp-controller="Course" asp-route-id="@course.ID"
+                            class="btn btn-primary">View Course</a>
                     </div>
                 </div>
             }
