@@ -70,9 +70,9 @@ namespace Graduation_Project.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> ConfirmDelete(string RoleId)
+        public async Task<IActionResult> ConfirmDelete(string ID)
         {
-            IdentityRole role = await roleManager.FindByIdAsync(RoleId);
+            IdentityRole role = await roleManager.FindByIdAsync(ID);
             await roleManager.DeleteAsync(role);
             return RedirectToAction("Index", "Dashboard");
         }
