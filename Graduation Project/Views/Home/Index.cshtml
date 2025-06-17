@@ -37,7 +37,6 @@
         <div style="z-index: -1; position: absolute; inset: 0px; overflow: hidden;">
             <img width="1920" height="1200" style="filter: blur(5px)" src="~/images/img1.jpg" alt="a" />
         </div>
-
     </section>
 
 
@@ -83,11 +82,12 @@
                                     <strong>Explore courses and start learning.</strong>
                                 </p>
                                 <ul class="track-list">
-                                    <li>👨‍💻 <strong>Development</strong> – Build modern websites and applications.</li>
+                                    <li>👨‍💻 <strong>Development</strong> – Build modern websites and applications.
+                                    </li>
                                     <li>🤖 <strong>Artificial Intelligence</strong> – Create stunning visuals.</li>
                                     <li>📊 <strong>Data Science</strong> – Analyze data insights.</li>
                                     <li>🔒 <strong>Cybersecurity</strong> – Protect digital systems.</li>
-                                    <li>📱  <strong>UI/UX Design</strong> – Design user-friendly apps.</li>
+                                    <li>📱 <strong>UI/UX Design</strong> – Design user-friendly apps.</li>
                                 </ul>
                             </div>
                             <div class="btn-wrapper">
@@ -100,8 +100,6 @@
             </div>
         </div>
     </section>
-
-
 
 
     <section class="section courses-section" id="courses">
@@ -124,7 +122,8 @@
                     @foreach (var course in Model.courses)
                     {
                         <div class="course-card">
-                            <a href="#">
+                            <a asp-action="Details" asp-controller="Course"
+                                asp-route-id="@course.ID">
                                 <img src="@course.ImagePath" alt="@course.Title" />
                                 <h3>@course.Title</h3>
                                 <p>@course.Description</p>
@@ -135,15 +134,14 @@
                                     <span>👤 <strong>Instructor:</strong> @course.InstructorName</span><br>
                                     <span>⭐ <strong>Enrolled:</strong> @course.EnrolledCount</span>
                                 </div>
-                                <div class="course-actions">
-                                    <button class="explore-btn">
-                                        Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round">
-                                            <polyline points="9 18 15 12 9 6" />
-                                        </svg>
-                                    </button>
-                                </div>
+                                <a asp-action="Details" asp-controller="Course"
+                                asp-route-id="@course.ID" class="btn explore-btn">
+                                    Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 18 15 12 9 6" />
+                                    </svg>
+                                </a>
                             </a>
                         </div>
                     }

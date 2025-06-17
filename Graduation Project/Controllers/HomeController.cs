@@ -29,6 +29,7 @@ namespace Graduation_Project.Controllers
 
             var viewModelCourses = courses.Select(course => new ShowAllCourseViewModel
             {
+                ID = course.ID,
                 Title = course.Title,
                 Description = course.Description,
                 ImagePath = course.ImagePath,

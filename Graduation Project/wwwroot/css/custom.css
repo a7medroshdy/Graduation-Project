@@ -323,7 +323,6 @@ input[type="radio"]:checked+.emoji {
     border-radius: 16px;
     padding: 1.5rem;
     margin: 1.5rem;
-    display: flex;
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
@@ -1078,4 +1077,9 @@ h1 {
     border-radius: 20px;
     font-size: 0.9rem;
     color: #333;
+}
+
+.explore-btn {
+    margin-top: 10px;
+    width: 50%;
 }
