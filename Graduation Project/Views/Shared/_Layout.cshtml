@@ -1,6 +1,10 @@
 ﻿<!DOCTYPE html>
 <html class="no-js" lang="en">
 
+@{
+    var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+}
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -307,6 +311,9 @@
             @if (User.Identity.IsAuthenticated)
             {
                 <a class="c-nav-link" asp-area="" asp-controller="account" asp-action="logout">Log Out</a>
+                <a class="c-nav-link" asp-area="" asp-action="profile" asp-controller="account" asp-route-ID="@userId">
+                    <img src="~/images/p1.png" width="64px" height="64px"/>
+                </a>
             }
             else
             {

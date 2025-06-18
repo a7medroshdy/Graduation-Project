@@ -45,10 +45,11 @@ namespace Graduation_Project.Repositories
         public async Task<Course> GetByIdWithDetailsAsync(int id)
         {
             return await _context.Courses
+                .AsNoTracking()
                 .Include(c => c.Instructor)
                 .Include(c => c.Enrollments)
                 .Include(c => c.CourseTracks)
-                    .ThenInclude(ct => ct.Track)
+                .ThenInclude(ct => ct.Track)
                 .FirstOrDefaultAsync(c => c.ID == id);
         }
 
@@ -57,7 +58,7 @@ namespace Graduation_Project.Repositories
             return await _context.Courses
                 .Include(c => c.Enrollments)
                 .Include(c => c.CourseTracks)
-                    .ThenInclude(ct => ct.Track)
+                .ThenInclude(ct => ct.Track)
                 .Where(c => c.CourseTracks.Any(ct => ct.TrackID == trackId))
                 .ToListAsync();
         }
