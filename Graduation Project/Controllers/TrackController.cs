@@ -1,11 +1,11 @@
 ﻿using Graduation_Project.Models;
-using Graduation_Project.Repositories;
 using Graduation_Project.Repositories.Interfaces;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Graduation_Project.ViewModels.Track;
+
 
 namespace Graduation_Project.Controllers
 {
@@ -32,7 +32,8 @@ namespace Graduation_Project.Controllers
                     sCount += (await _enRepo.GetByCourseIDAsync(course.ID)).Count();
                 }
 
-                obj.Add(new ShowAllTrackViewModel {
+                obj.Add(new ShowAllTrackViewModel
+                {
                     ID = track.ID,
                     Name = track.Name,
                     Description = track.Description,
@@ -97,13 +98,12 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Edit(int id)
         {
             Track track = await _trackRepo.GetByIdAsync(id);
-
             TrackViewModel viewModel = new TrackViewModel()
             {
                 ID = track.ID,
                 Name = track.Name,
                 Description = track.Description,
-                ImageURL = track.ImageURL
+                ImageURL = track.ImageURL,
             };
 
             return View("Edit", viewModel);
@@ -114,14 +114,6 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                var existingTrackWithSameName = await _trackRepo.GetByNameAsync(viewModel.Name);
-
-                if (existingTrackWithSameName != null && existingTrackWithSameName.ID != viewModel.ID)
-                {
-                    ModelState.AddModelError("Name", "A track with this title already exists.");
-                    return View("Edit", viewModel);
-                }
-
                 var track = await _trackRepo.GetByIdAsync(viewModel.ID);
 
                 track.Name = viewModel.Name;
@@ -170,7 +162,8 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> Delete(int Id)
         {
             var track = await _trackRepo.GetByIdWithCoursesAsync(Id);
-            TrackViewModel obj = new TrackViewModel() {
+            TrackViewModel obj = new TrackViewModel()
+            {
                 ID = Id,
                 Name = track.Name,
                 Description = track.Description,

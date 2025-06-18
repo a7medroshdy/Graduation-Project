@@ -11,6 +11,8 @@ namespace Graduation_Project.ViewModels
             Roles = new List<IdentityRole>();
         }
 
+        public string? ID { get; set; }
+
         [Required(ErrorMessage = "Full Name is required.")]
         [Display(Name = "Full Name")]
         [RegularExpression(@"^[a-zA-Z\s]{3,30}$", ErrorMessage = "Full Name must contain only letters and be between 3 and 30 characters.")]

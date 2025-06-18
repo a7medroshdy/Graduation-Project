@@ -1,3 +1,4 @@
+using Graduation_Project.Data;
 using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
@@ -5,12 +6,14 @@ using Graduation_Project.ViewModels.Course;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace Graduation_Project.Controllers
 {
     public class DashboardController : Controller
     {
+        private readonly ApplicationDBContext context;
         private readonly ICompletedMaterialRepo compRepo;
         private readonly ICourseMaterialRepo cmRepo;
         private readonly IEnrollmentRepo enRepo;
@@ -19,8 +22,9 @@ namespace Graduation_Project.Controllers
         private readonly UserManager<ApplicationUser> _userManager;
         public readonly RoleManager<IdentityRole> roleManager;
 
-        public DashboardController(RoleManager<IdentityRole> rm, UserManager<ApplicationUser> userManager, IEnrollmentRepo e, ICourseRepo cr, ICompletedMaterialRepo cmpr, ICourseMaterialRepo cmr, IRecommendationRepo rr)
+        public DashboardController(ApplicationDBContext ct, RoleManager<IdentityRole> rm, UserManager<ApplicationUser> userManager, IEnrollmentRepo e, ICourseRepo cr, ICompletedMaterialRepo cmpr, ICourseMaterialRepo cmr, IRecommendationRepo rr)
         {
+            context = ct;
             roleManager = rm;
             recRepo = rr;
             compRepo = cmpr;
@@ -33,9 +37,72 @@ namespace Graduation_Project.Controllers
         [Authorize]
         public async Task<IActionResult> Index()
         {
-            DashboardViewModel obj = new DashboardViewModel();
-            var user = await _userManager.GetUserAsync(User);
+            if (User.IsInRole("Admin"))
+            {
+                ShowAllViewModel model = new ShowAllViewModel();
+                string? s_role_id = await context.Roles
+                    .Where(r => r.Name == "Student")
+                    .Select(r => r.Id)
+                    .FirstOrDefaultAsync();
 
+                string? i_role_id = await context.Roles
+                    .Where(r => r.Name == "Instructor")
+                    .Select(r => r.Id)
+                    .FirstOrDefaultAsync();
+
+                string? a_role_id = await context.Roles
+                    .Where(r => r.Name == "Admin")
+                    .Select(r => r.Id)
+                    .FirstOrDefaultAsync();
+
+                model.Roles = await context.Roles.ToListAsync();
+
+                model.Students = await context.Users
+                    .AsNoTracking()
+                    .Where(u => context.UserRoles
+                        .AsNoTracking()
+                        .Where(ur => ur.RoleId == s_role_id)
+                        .Select(ur => ur.UserId)
+                        .Contains(u.Id)
+                    )
+                    .Where(u => !context.UserRoles
+                        .AsNoTracking()
+                        .Where(ur => ur.RoleId == a_role_id)
+                        .Select(ur => ur.UserId)
+                        .Contains(u.Id)
+                    )
+                    .ToListAsync();
+
+                model.Instructors = await context.Users
+                    .AsNoTracking()
+                    .Where(u => context.UserRoles
+                        .AsNoTracking()
+                        .Where(ur => ur.RoleId == i_role_id)
+                        .Select(ur => ur.UserId)
+                        .Contains(u.Id)
+                    ).Where(u => !context.UserRoles
+                        .AsNoTracking()
+                        .Where(ur => ur.RoleId == a_role_id)
+                        .Select(ur => ur.UserId)
+                        .Contains(u.Id)
+                    )
+                    .ToListAsync();
+
+                model.Admins = await context.Users
+                    .AsNoTracking()
+                    .Where(u => context.UserRoles
+                        .AsNoTracking()
+                        .Where(ur => ur.RoleId == a_role_id)
+                        .Select(ur => ur.UserId)
+                        .Contains(u.Id)
+                    )
+                    .ToListAsync();
+
+                return View("AdminIndex", model);
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+            DashboardViewModel obj = new DashboardViewModel();
             if (User.IsInRole("Student"))
             {
                 List<Enrollment>? enrollments = await enRepo.GetByStudentIDAsync(user.Id);

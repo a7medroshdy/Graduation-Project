@@ -1,10 +1,11 @@
 ﻿@model HomeViewModel
 
+@{
+    ViewData["Title"] = "Home";
+}
+
 <!doctype html>
-<!--[if IE 9]> <html class="no-js ie9 fixed-layout" lang="en"> <![endif]-->
-<!--[if gt IE 9]><!-->
 <html class="no-js " lang="en">
-<!--<![endif]-->
 
 <body>
     <section id="home" class="video-section js-height-full">
@@ -37,7 +38,6 @@
         <div style="z-index: -1; position: absolute; inset: 0px; overflow: hidden;">
             <img width="1920" height="1200" style="filter: blur(5px)" src="~/images/img1.jpg" alt="a" />
         </div>
-
     </section>
 
 
@@ -83,11 +83,12 @@
                                     <strong>Explore courses and start learning.</strong>
                                 </p>
                                 <ul class="track-list">
-                                    <li>👨‍💻 <strong>Development</strong> – Build modern websites and applications.</li>
+                                    <li>👨‍💻 <strong>Development</strong> – Build modern websites and applications.
+                                    </li>
                                     <li>🤖 <strong>Artificial Intelligence</strong> – Create stunning visuals.</li>
                                     <li>📊 <strong>Data Science</strong> – Analyze data insights.</li>
                                     <li>🔒 <strong>Cybersecurity</strong> – Protect digital systems.</li>
-                                    <li>📱  <strong>UI/UX Design</strong> – Design user-friendly apps.</li>
+                                    <li>📱 <strong>UI/UX Design</strong> – Design user-friendly apps.</li>
                                 </ul>
                             </div>
                             <div class="btn-wrapper">
@@ -100,8 +101,6 @@
             </div>
         </div>
     </section>
-
-
 
 
     <section class="section courses-section" id="courses">
@@ -124,7 +123,8 @@
                     @foreach (var course in Model.courses)
                     {
                         <div class="course-card">
-                            <a href="#">
+                            <a asp-action="Details" asp-controller="Course"
+                                asp-route-id="@course.ID">
                                 <img src="@course.ImagePath" alt="@course.Title" />
                                 <h3>@course.Title</h3>
                                 <p>@course.Description</p>
@@ -135,15 +135,14 @@
                                     <span>👤 <strong>Instructor:</strong> @course.InstructorName</span><br>
                                     <span>⭐ <strong>Enrolled:</strong> @course.EnrolledCount</span>
                                 </div>
-                                <div class="course-actions">
-                                    <button class="explore-btn">
-                                        Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                            stroke-linecap="round" stroke-linejoin="round">
-                                            <polyline points="9 18 15 12 9 6" />
-                                        </svg>
-                                    </button>
-                                </div>
+                                <a asp-action="Details" asp-controller="Course"
+                                asp-route-id="@course.ID" class="btn explore-btn">
+                                    Explore <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 18 15 12 9 6" />
+                                    </svg>
+                                </a>
                             </a>
                         </div>
                     }
@@ -328,90 +327,12 @@
         </div><!-- end container -->
     </section>
 
-
-
-    <footer class="section footer noover">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-4">
-                    <div class="widget clearfix">
-                        <h3 class="widget-title">Subscribe Our Newsletter</h3>
-                        <div class="newsletter-widget">
-                            <p>You can opt out of our newsletters at any time.<br> See our <a href="#">privacy
-                                    policy</a>.</p>
-                            <form class="form-inline" role="search">
-                                <div class="form-1">
-                                    <input type="text" class="form-control" placeholder="Enter email here..">
-                                    <button type="submit" class="btn btn-primary"><i
-                                            class="fa fa-paper-plane-o"></i></button>
-                                </div>
-                            </form>
-                            <img src="./images/payments.png" alt="" class="img-responsive">
-                        </div><!-- end newsletter -->
-                    </div><!-- end widget -->
-                </div><!-- end col -->
-
-                <div class="col-lg-3 col-md-3">
-                    <div class="widget clearfix">
-                        <h3 class="widget-title">Join us today</h3>
-                        <p>Would you like to earn your profits by joining our team? Join us without losing time.</p>
-                        <a href="#" class="readmore">Became a Teacher</a>
-                    </div><!-- end widget -->
-                </div><!-- end col -->
-
-                <div class="col-lg-3 col-md-3">
-                    <div class="widget clearfix">
-                        <h3 class="widget-title">Popular Tags</h3>
-                        <div class="tags-widget">
-                            <ul class="list-inline">
-                                <li><a href="#">course</a></li>
-                                <li><a href="#">web design</a></li>
-                                <li><a href="#">development</a></li>
-                                <li><a href="#">language</a></li>
-                                <li><a href="#">teacher</a></li>
-                                <li><a href="#">speaking</a></li>
-                                <li><a href="#">material</a></li>
-                                <li><a href="#">css3</a></li>
-                                <li><a href="#">html</a></li>
-                                <li><a href="#">learning</a></li>
-                            </ul>
-                        </div><!-- end list-widget -->
-                    </div><!-- end widget -->
-                </div><!-- end col -->
-
-                <div class="col-lg-2 col-md-2">
-                    <div class="widget clearfix">
-                        <h3 class="widget-title">Support</h3>
-                        <div class="list-widget">
-                            <ul>
-                                <li><a href="#">Terms of Use</a></li>
-                                <li><a href="#">Copyrights</a></li>
-                                <li><a href="#">Create a Ticket</a></li>
-                                <li><a href="#">Pricing & Plans</a></li>
-                                <li><a href="#">Carrier</a></li>
-                                <li><a href="#">Trademark</a></li>
-                            </ul>
-                        </div><!-- end list-widget -->
-                    </div><!-- end widget -->
-                </div><!-- end col -->
-            </div><!-- end row -->
-        </div><!-- end container -->
-    </footer><!-- end footer -->
-
     <div class="copyrights">
         <div class="container">
             <div class="clearfix">
                 <div class="pull-left">
                     <div class="cop-logo">
-                        <a href="#"><img src="./images/logo.png" alt=""></a>
-                    </div>
-                </div>
-
-                <div class="pull-right">
-                    <div class="footer-links">
-                        <ul class="list-inline">
-                            <li>Design : <a href="https://html.design">HTML.Design</a></li>
-                        </ul>
+                        <a href="#"><img src="~/images/logo.png" alt=""></a>
                     </div>
                 </div>
             </div>

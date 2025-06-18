@@ -25,14 +25,15 @@ namespace Graduation_Project.Controllers
 
         public async Task<IActionResult> Index()
         {
-            var courses = await _courseRepo.GetWithEnrollmentsAsync(0);
+            var courses = await _courseRepo.GetWithEnrollmentsAsync(20);
 
             var viewModelCourses = courses.Select(course => new ShowAllCourseViewModel
             {
+                ID = course.ID,
                 Title = course.Title,
                 Description = course.Description,
                 ImagePath = course.ImagePath,
-                InstructorName = course.Instructor.FullName, // assuming Instructor nav prop is loaded
+                InstructorName = course.Instructor.FullName,
                 Duration = course.Duration,
                 DifficultyLevel = course.DifficultyLevel,
                 EnrolledCount = course.Enrollments?.Count ?? 0
@@ -43,7 +44,7 @@ namespace Graduation_Project.Controllers
             HomeViewModel obj = new HomeViewModel()
             {
                 courses = viewModelCourses,
-                CourseCount = courses.Count,
+                CourseCount = ctx.Courses.Count(),
                 TrackCount = TrackCnt
             };
 

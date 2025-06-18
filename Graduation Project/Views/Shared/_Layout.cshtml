@@ -1,6 +1,10 @@
 ﻿<!DOCTYPE html>
 <html class="no-js" lang="en">
 
+@{
+    var userId = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+}
+
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -301,13 +305,16 @@
             <a class="c-nav-link" href="~/#tracks" data-link-type="section">Tracks</a>
             <a class="c-nav-link" href="~/#courses" data-link-type="section">Courses</a>
             <a class="c-nav-link" asp-controller="dashboard" asp-action="index" data-link-type="page">Dashboard</a>
-            <a class="c-nav-link" href="~/#" data-link-type="page">Contact</a>
+            <a class="c-nav-link" asp-controller="contact" asp-action="index" data-link-type="page">Contact</a>
         </div>
 
         <div class="c-navbar-right">
             @if (User.Identity.IsAuthenticated)
             {
                 <a class="c-nav-link" asp-area="" asp-controller="account" asp-action="logout">Log Out</a>
+                <a class="c-nav-link" asp-area="" asp-action="profile" asp-controller="account" asp-route-ID="@userId">
+                    <img src="~/images/p1.png" width="64px" height="64px"/>
+                </a>
             }
             else
             {

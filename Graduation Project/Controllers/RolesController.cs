@@ -4,10 +4,11 @@ using Graduation_Project.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+
 
 namespace Graduation_Project.Controllers
 {
-    //[Authorize(Roles ="Admin")]
     public class RolesController : Controller
     {
         public readonly RoleManager<IdentityRole> roleManager;
@@ -22,41 +23,14 @@ namespace Graduation_Project.Controllers
             this.userManager = userManager;
         }
 
-        public async Task<IActionResult> ShowAll()
-        {
-            ShowAllViewModel model = new ShowAllViewModel();
-
-            model.Roles = roleManager.Roles.ToList();
-            model.Students = new List<ApplicationUser>();
-            model.Instructors = new List<ApplicationUser>();
-            model.Admins = new List<ApplicationUser>();
-
-            var users = context.Users.ToList();
-
-            foreach (var user in users)
-            {
-                if (await userManager.IsInRoleAsync(user, "Instructor"))
-                {
-                    model.Instructors.Add(user);
-                }
-                if (await userManager.IsInRoleAsync(user, "Student"))
-                {
-                    model.Students.Add(user);
-                }
-                if (await userManager.IsInRoleAsync(user, "Admin"))
-                {
-                    model.Admins.Add(user);
-                }
-            }
-            return View("ShowAll", model);
-        }
-
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View("Create");
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> SaveCreate(CreateRoleViewModel model)
         {
             if (ModelState.IsValid)
@@ -76,7 +50,7 @@ namespace Graduation_Project.Controllers
 
                 if (result.Succeeded)
                 {
-                    return RedirectToAction("ShowAll");
+                    return RedirectToAction("Index", "Dashboard");
                 }
 
                 foreach (var item in result.Errors)
@@ -84,22 +58,26 @@ namespace Graduation_Project.Controllers
                     ModelState.AddModelError("", item.Description);
                 }
             }
+
             return View("Create", model);
         }
 
-        //[HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(string RoleId)
         {
             return View("Delete", await roleManager.FindByIdAsync(RoleId));
         }
 
-        public async Task<IActionResult> ConfirmDelete(string RoleId)
+        [HttpPost]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> ConfirmDelete(string ID)
         {
-            IdentityRole role = await roleManager.FindByIdAsync(RoleId);
+            IdentityRole role = await roleManager.FindByIdAsync(ID);
             await roleManager.DeleteAsync(role);
-            return RedirectToAction("ShowAll");
+            return RedirectToAction("Index", "Dashboard");
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> AssignAdminRole(string UserId)
         {
             var user = await userManager.FindByIdAsync(UserId);
@@ -113,14 +91,16 @@ namespace Graduation_Project.Controllers
                 await userManager.AddToRoleAsync(user, "Admin");
                 TempData["Message"] = "Admin role assigned successfully.";
             }
-            return RedirectToAction("ShowAll");
+
+            return RedirectToAction("Index", "Dashboard");
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> RevokeAdminRole(string Id)
         {
             await userManager.RemoveFromRoleAsync(await userManager.FindByIdAsync(Id), "Admin");
             TempData["Message"] = "User removed from Admin role ";
-            return RedirectToAction("ShowAll");
+            return RedirectToAction("Index", "Dashboard");
         }
     }
 }
