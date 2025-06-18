@@ -100,67 +100,60 @@ namespace Graduation_Project.Controllers
         }
 
 
-
         [Authorize(Roles = "Admin,Instructor")]
-        public async Task<IActionResult> Edit(int QuestionId, string QuizName, string CourseName)
+        public async Task<IActionResult> Edit(int QuestionID , int QuizID)
         {
-            Question question = await _repo.GetByIdAsync(QuestionId);
+            Question question = await _repo.GetByIdAsync(QuestionID);
 
             var model = new QuestionFormViewModel()
             {
+                ID = QuestionID,
+                QuizID = QuizID,
                 Text = question.Text,
                 AnswerOptions = question.AnswerOptions,
                 CorrectAnswer = question.CorrectAnswer,
             };
-            ViewBag.QuestionId = QuestionId;
-            ViewBag.CourseName = CourseName;
-
-            Quiz quiz = await _quizRepo.GetByNameAsync(QuizName);
-            ViewBag.QuizID = quiz.ID;
-            return View("Edit", model);
+            return View("Edit",model);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SaveEdit(QuestionFormViewModel model, string CourseName, int QuestionId, int QuizID)
+        public async Task<IActionResult> SaveEdit(QuestionFormViewModel model)
         {
             if (ModelState.IsValid)
             {
-                //Quiz quiz = await _quizRepo.GetByNameAsync(model.QuizName, CourseName);
+                // Split the options and trim spaces
+                var options = model.AnswerOptions
+                                       .Split(',', StringSplitOptions.RemoveEmptyEntries)
+                                       .Select(o => o.Trim())
+                                       .ToList();
 
-                //if (quiz == null)
-                //{
-                //    ModelState.AddModelError("QuizName", $"There is no quiz with this name for {CourseName} course.");
-                //    return View("Edit", model);
-                //}
+                // Check if the correct answer matches exactly one of the options
+                int matchCount = options.Count(o => string.Equals(o, model.CorrectAnswer?.Trim(), StringComparison.OrdinalIgnoreCase));
 
-                Question question = await _repo.GetByIdAsync(QuestionId);
-                Quiz quiz = await _quizRepo.GetByIdAsync(QuizID);
+                if (matchCount != 1)
+                {
+                    ModelState.AddModelError("CorrectAnswer", "The correct answer must exactly match one of the answer options.");
+                    return View("Edit", model);
+                }
 
+                var question = await _repo.GetByIdAsync(model.ID);
 
                 question.Text = model.Text;
-                question.QuizID = quiz.ID;
                 question.AnswerOptions = model.AnswerOptions;
                 question.CorrectAnswer = model.CorrectAnswer;
-                return RedirectToAction("ShowAll", new { QuizName = quiz.Title, CourseName = CourseName });
+                await _repo.UpdateAsync(question);
+                return RedirectToAction("ShowAll", new { QuizID = model.QuizID });
             }
             return View("Edit", model);
         }
 
-        [Authorize(Roles = "Admin,Instructor")]
-        public async Task<IActionResult> Delete(int QuestionId, string CourseName, string QuizName)
-        {
-            Question question = await _repo.GetByIdAsync(QuestionId);
-            ViewBag.CourseName = CourseName;
-            ViewBag.QuizName = QuizName;
-            return View("Delete", question);
-        }
 
         [HttpPost]
-        public async Task<IActionResult> ConfirmDelete(int QuestionId, string QuizName, string CourseName)
+        public async Task<IActionResult> ConfirmDelete(int QuestionID,int QuizID)
         {
-            Question Question = await _repo.GetByIdAsync(QuestionId);
+            Question Question = await _repo.GetByIdAsync(QuestionID);
             await _repo.DeleteAsync(Question);
-            return RedirectToAction("ShowAll", new { QuizName = QuizName, CourseName = CourseName });
+            return RedirectToAction("ShowAll", new { QuizID = QuizID });
         }
     }
 }

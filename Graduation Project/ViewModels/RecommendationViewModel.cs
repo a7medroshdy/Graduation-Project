@@ -11,7 +11,7 @@ namespace Graduation_Project.ViewModels
 
         public string? FirstName { get; set; }
 
-        public Track? Track { get; set; }
+        public Models.Track? Track { get; set; }
 
         public List<ShowAllCourseViewModel> Courses { get; set; }
 
