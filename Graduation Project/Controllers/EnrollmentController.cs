@@ -32,11 +32,11 @@ namespace Graduation_Project.Controllers
             if (!success)
             {
                 TempData["Error"] = "You are already enrolled in this course.";
-                return RedirectToAction("Details", "Course", new { id = courseId });
+                return RedirectToAction("Details", "Course", new { courseId });
             }
 
             TempData["Success"] = "Successfully enrolled in the course!";
-            return RedirectToAction("Details", "Course", new { CourseID = courseId });
+            return RedirectToAction("Details", "Course", new { courseId });
         }
 
         [Authorize(Roles = "Student")]

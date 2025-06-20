@@ -62,7 +62,7 @@ namespace Graduation_Project.Controllers
                 };
 
                 await cmrepo.CreateAsync(newMaterial);
-                return RedirectToAction("Details", "Course", new { CourseID = obj.CourseID });
+                return RedirectToAction("Details", "Course", new { obj.CourseID });
             }
             
             return View("Add", obj);
@@ -104,7 +104,7 @@ namespace Graduation_Project.Controllers
             mat.Url = obj.Url;
 
             await repo.UpdateAsync(mat);
-            return RedirectToAction("Details", "Course", new { CourseID = obj.CourseID });
+            return RedirectToAction("Details", "Course", new { obj.CourseID });
         }
 
         [Authorize(Roles = "Admin,Instructor")]
@@ -129,7 +129,7 @@ namespace Graduation_Project.Controllers
             LearningMaterial mat = await repo.GetByIdAsync(ID);
             Course course = await cmrepo.GetCourseByMatID(ID);
             await repo.DeleteAsync(mat);
-            return RedirectToAction("Details", "Course", new { CourseID = course.ID });
+            return RedirectToAction("Details", "Course", new { course.ID });
         }
 
         [HttpPost]
@@ -151,7 +151,7 @@ namespace Graduation_Project.Controllers
             };
 
             await cmprepo.CreateAsync(cmp);
-            return RedirectToAction("Details", "Course", new { CourseID = CourseID });
+            return RedirectToAction("Details", "Course", new { CourseID });
         }
 
         [HttpPost]
@@ -168,7 +168,7 @@ namespace Graduation_Project.Controllers
             }
 
             await cmprepo.DeleteAsync(cmp);
-            return RedirectToAction("Details", "Course", new { CourseID = CourseID });
+            return RedirectToAction("Details", "Course", new { CourseID });
         }
     }
 }

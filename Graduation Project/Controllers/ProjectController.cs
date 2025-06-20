@@ -52,7 +52,7 @@ namespace Graduation_Project.Controllers
                 };
 
                 await repo.CreateAsync(project);
-                return RedirectToAction("Details", "Course", new { CourseID = obj.CourseID });
+                return RedirectToAction("Details", "Course", new { obj.CourseID });
             }
 
             return View("Add", obj);
@@ -92,7 +92,7 @@ namespace Graduation_Project.Controllers
                 project.Description = obj.Description;
                 project.DifficultyLevel = obj.DifficultyLevel;
                 await repo.UpdateAsync(project);
-                return RedirectToAction("Details", "Course", new { CourseID = obj.CourseID });
+                return RedirectToAction("Details", "Course", new { obj.CourseID });
             }
 
             return View("Edit", obj);
@@ -119,7 +119,7 @@ namespace Graduation_Project.Controllers
                 return NotFound();
             }
             await repo.DeleteAsync(obj);
-            return RedirectToAction("Details", "Course", new { CourseID = obj.CourseID });
+            return RedirectToAction("Details", "Course", new { obj.CourseID });
         }
     }
 }

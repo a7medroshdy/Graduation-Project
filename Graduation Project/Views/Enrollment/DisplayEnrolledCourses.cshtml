@@ -22,7 +22,7 @@
                 <div class="progress-fill" style="width: @course.Progress%"></div>
             </div>
             <p>Progress: @course.Progress.ToString("F0")%</p>
-            <a asp-action="Details" asp-controller="Courses" asp-route-id="@course.CourseId" class="btn btn-navy">View Course</a>
+            <a asp-action="Details" asp-controller="Courses" asp-route-CourseID="@course.CourseId" class="btn btn-navy">View Course</a>
             <a asp-action="DeleteEnrollment" asp-route-id="@course.CourseId" class="btn btn-gold" onclick="return confirm('Are you sure you want to unenroll?');">Unenroll</a>
         </div>
     }
