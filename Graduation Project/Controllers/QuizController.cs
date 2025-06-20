@@ -4,52 +4,39 @@ using Graduation_Project.Repositories.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Graduation_Project.ViewModels.Quiz;
+using Graduation_Project.ViewModels.Question;
+using Graduation_Project.Data;
+using Graduation_Project.Repositories;
 
 namespace Graduation_Project.Controllers
 {
     public class QuizController : Controller
     {
-        IQuizRepo repo;
-        ICourseRepo courseRepo;
+        IQuizRepo _repo;
+        ICourseRepo _courseRepo;
+        IQuestionRepo _questionRepo;
+        ApplicationDBContext _context;
         IEnrollmentRepo _enrollmentRepo;
         UserManager<ApplicationUser> _userManager;
 
-        public QuizController(IQuizRepo repo, ICourseRepo courseRepo, UserManager<ApplicationUser> userManager
+        public QuizController(IQuizRepo repo,ApplicationDBContext context , ICourseRepo courseRepo,IQuestionRepo questionRepo , UserManager<ApplicationUser> userManager
             , IEnrollmentRepo enrollmentRepo)
         {
-            this.repo = repo;
-            this.courseRepo = courseRepo;
+            _repo = repo;
+            _context = context;
+            _courseRepo = courseRepo;
             _userManager = userManager;
+            _questionRepo = questionRepo;
             _enrollmentRepo = enrollmentRepo;
         }
 
-        // [Authorize]
-        // public async Task<IActionResult> ShowAll(int CourseID)
-        // {
-        //     var user = await _userManager.GetUserAsync(User);
-        //     Course course = await _courseRepo.GetByIDWithQuizzesAsync(CourseID);
-
-        //     if (await _userManager.IsInRoleAsync(user, "Student"))
-        //     {
-        //         bool flag = await _enrollmentRepo.IsStudentEnrolledAsync(user.Id, CourseID);
-
-        //         if (!flag)
-        //         {
-        //             return Forbid();
-        //         }
-        //     }
-
-        //     ViewBag.CourseName = course.Title;
-        //     ICollection<Quiz>? quizzes = course.Quizzes;
-        //     return View("ShowAll", quizzes);
-        // }
 
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Add(int CourseID)
         {
             AddQuizViewModel model = new AddQuizViewModel();
             model.CourseID = CourseID;
-            model.course = await courseRepo.GetByIdAsync(CourseID);
+            model.course = await _courseRepo.GetByIdAsync(CourseID);
 
             return View("Add", model);
         }
@@ -60,7 +47,7 @@ namespace Graduation_Project.Controllers
         {
             if (ModelState.IsValid)
             {
-                model.course = await courseRepo.GetByIdAsync(model.CourseID);
+                model.course = await _courseRepo.GetByIdAsync(model.CourseID);
                 Quiz newQuiz = new Quiz()
                 {
                     CourseID = model.CourseID,
@@ -68,7 +55,7 @@ namespace Graduation_Project.Controllers
                     DifficultyLevel = model.DifficultyLevel
                 };
 
-                await repo.CreateAsync(newQuiz);
+                await _repo.CreateAsync(newQuiz);
                 return RedirectToAction("Details", "Course", new { CourseID = model.CourseID });
             }
             return View("Add",model);
@@ -77,7 +64,7 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Edit(int ID)
         {
-            Quiz quiz = await repo.GetByIDWithCourse(ID);
+            Quiz quiz = await _repo.GetByIDWithCourse(ID);
             if (quiz == null)
             {
                 return NotFound();
@@ -99,20 +86,20 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> SaveEdit(AddQuizViewModel model)
         {
-            model.course = await courseRepo.GetByIdAsync(model.CourseID);
+            model.course = await _courseRepo.GetByIdAsync(model.CourseID);
 
-            Quiz quiz = await repo.GetByIDWithCourse(model.ID);
+            Quiz quiz = await _repo.GetByIDWithCourse(model.ID);
             quiz.Title = model.Title;
             quiz.DifficultyLevel = model.DifficultyLevel;
 
-            await repo.UpdateAsync(quiz);
+            await _repo.UpdateAsync(quiz);
             return RedirectToAction("Details", "Course", new { CourseID = model.CourseID });
         }
 
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> Delete(int ID)
         {
-            Quiz quiz = await repo.GetByIDWithCourse(ID);
+            Quiz quiz = await _repo.GetByIDWithCourse(ID);
             if (quiz == null)
             {
                 return NotFound();
@@ -125,9 +112,76 @@ namespace Graduation_Project.Controllers
         [Authorize(Roles = "Admin,Instructor")]
         public async Task<IActionResult> SaveDelete(int ID)
         {
-            Quiz quiz = await repo.GetByIDWithCourse(ID);
-            await repo.DeleteAsync(quiz);
+            Quiz quiz = await _repo.GetByIDWithCourse(ID);
+            await _repo.DeleteAsync(quiz);
             return RedirectToAction("Details", "Course", new { CourseID = quiz.CourseID });
         }
+
+        public async Task<IActionResult> TakeQuiz(int QuizID)
+        {
+            var questions = await _questionRepo.GetByQuizIDAsync(QuizID);
+            ViewBag.QuizID = QuizID;
+            var list = new List<QuestionDetailsViewModel>();
+            foreach (var question in questions)
+            {
+                var viewModel = new QuestionDetailsViewModel()
+                {
+                    ID = question.ID,
+                    Text = question.Text,
+                    AnswerOptions = question.AnswerOptions,
+                };
+                list.Add(viewModel);
+            }
+            return View(list);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> SubmitQuiz(int QuizID, List<QuestionDetailsViewModel> Questions)
+        {
+            var student = await _userManager.GetUserAsync(User);
+            var storedQuestions = await _questionRepo.GetByQuizIDAsync(QuizID);
+
+            int score = 0;
+            var resultList = new List<QuestionDetailsViewModel>();
+
+            foreach (var submitted in Questions)
+            {
+                var stored = storedQuestions.FirstOrDefault(q => q.ID == submitted.ID);
+                if (stored == null) continue;
+
+                var isCorrect = stored.CorrectAnswer.Trim().Equals(submitted.SelectedAnswer?.Trim(), StringComparison.OrdinalIgnoreCase);
+
+                if (isCorrect) score++;
+
+                resultList.Add(new QuestionDetailsViewModel
+                {
+                    ID = stored.ID,
+                    Text = stored.Text,
+                    AnswerOptions = stored.AnswerOptions,
+                    SelectedAnswer = submitted.SelectedAnswer,
+                    CorrectAnswer = stored.CorrectAnswer,
+                    IsCorrect = isCorrect
+                });
+            }
+
+            // Save result
+            var quizResult = new QuizResult
+            {
+                QuizID = QuizID,
+                StudentID = student.Id,
+                AttemptDate = DateTime.Now,
+                Score = score
+            };
+            _context.QuizResults.Add(quizResult);
+            await _context.SaveChangesAsync();
+
+            ViewBag.QuizID = QuizID;
+            ViewBag.QuizName = (await _repo.GetByIdAsync(QuizID))?.Title;
+            ViewBag.ShowResults = true;
+            ViewBag.Score = score;
+
+            return View("TakeQuiz", resultList);
+        }
+
     }
 }

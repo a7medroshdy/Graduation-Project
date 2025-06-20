@@ -7,91 +7,79 @@
 
 <section class="quiz-questions-section py-5">
     <div class="container">
-        <div>
-            <h1 class="display-6 fw-bold text-gradient">Quiz Questions</h1>
-            <h2 class="h4 text-muted">@ViewBag.QuizName</h2>
-            <p class="text-muted mb-0">
-                Manage your quiz content. Edit, delete, or add new questions to enhance the assessment.
-            </p>
+        <div class="mb-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div>
+                <h1 class="display-5 fw-bold text-gradient">Quiz Questions</h1>
+                <h4 class="text-muted">Quiz: <span class="text-primary">@ViewBag.QuizName</span></h4>
+                <p class="text-muted">Manage and improve your quiz by updating existing questions or adding new ones.</p>
+            </div>
+            <div>
+                <a asp-action="Add" asp-route-quizID="@ViewBag.QuizID" class="btn btn-primary rounded-pill px-4 py-2">
+                    <i class="bi bi-plus-circle me-2"></i> Add New Question
+                </a>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@ViewBag.CourseID"
+               class="btn rounded-pill px-4 py-2" style="background-color: #6c757d; color: white;">
+                <i class="bi bi-arrow-left-circle me-2"></i> Back to Course Details
+            </a>
         </div>
 
         @if (Model != null && Model.Any())
         {
-            <div class="row mb-5">
-                <div class="col-12">
-                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
-                        <div class="d-flex flex-wrap gap-2">
-                            <a asp-action="Add" asp-route-quizID="@ViewBag.QuizID" class="btn btn-primary rounded-pill px-4">
-                                <i class="bi bi-plus-lg me-2"></i>Add Question
-                            </a>
-                            <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@ViewBag.CourseID" class="btn btn-alert rounded-pill px-4">
-                                <i class="bi bi-arrow-left me-2"></i>Back to Course
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="card shadow-sm border-0 overflow-hidden">
-                <div class="card-body p-0">
-                    <div class="table-responsive">
-                        <table class="table table-hover mb-0">
-                            <thead class="bg-light-primary">
-                                <tr>
-                                    <th class="ps-4">Question</th>
-                                    <th>Correct Answer</th>
-                                    <th class="text-end pe-4">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var question in Model)
-                                {
-                                    <tr class="border-top">
-                                        <td class="ps-4 fw-medium text-dark">@question.Text</td>
-                                        <td>
-                                            <span class="badge bg-success bg-opacity-10 text-success fs-6">@question.CorrectAnswer</span>
-                                        </td>
-                                        <td class="text-end pe-4">
-                                            <div class="d-flex justify-content-end gap-2">
-                                                <a asp-action="Edit" asp-route-QuizID="@ViewBag.QuizID" asp-route-QuestionID="@question.ID"
-                                                   class="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 d-flex align-items-center">
-                                                    <i class="bi bi-pencil-square me-1"></i> Edit
-                                                </a>
-                                                <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3 py-1 d-flex align-items-center"
-                                                        onclick="confirmDelete(@question.ID, @ViewBag.QuizID)">
-                                                    <i class="bi bi-trash me-1"></i> Delete
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-4 d-flex justify-content-between align-items-center">
-                <div class="text-muted">
-                    Showing @Model.Count question@(Model.Count != 1 ? "s" : "")
-                </div>
-                <div>
-                    <button class="btn btn-sm btn-outline-dark rounded-pill px-3">
-                        <i class="bi bi-download me-1"></i> Export Questions
-                    </button>
-                </div>
+            <div class="table-responsive">
+                <table class="table table-bordered align-middle shadow-sm">
+                    <thead style="background-color: #e9ecef;">
+                        <tr>
+                            <th style="width: 35%;">Question</th>
+                            <th style="width: 20%;">Correct Answer</th>
+                            <th style="width: 30%;">Answer Options</th>
+                            <th style="width: 15%;" class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var question in Model)
+                        {
+                            <tr>
+                                <td>@question.Text</td>
+                                <td><span class="text-success fw-bold fs-5">@question.CorrectAnswer</span></td>
+                                <td>
+                                    <ul class="mb-0 ps-3">
+                                        @foreach (var option in (question.AnswerOptions ?? string.Empty).Split(','))
+                                        {
+                                            <li>@option.Trim()</li>
+                                        }
+                                    </ul>
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                                        <a asp-action="Edit" asp-route-QuizID="@ViewBag.QuizID" asp-route-QuestionID="@question.ID"
+                                           class="btn btn-sm rounded-pill px-3 py-2" style="background-color: #ffc107; color: #000;">
+                                            <i class="bi bi-pencil-square me-1"></i> Edit
+                                        </a>
+                                        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 py-2"
+                                                onclick="confirmDelete(@question.ID, @ViewBag.QuizID)">
+                                            <i class="bi bi-trash me-1"></i> Delete
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
             </div>
         }
         else
         {
             <div class="card shadow-sm border-0">
                 <div class="card-body text-center py-5">
-                    <div class="mb-4">
-                        <i class="bi bi-question-circle text-muted" style="font-size: 3.5rem;"></i>
-                    </div>
-                    <h3 class="h4 text-secondary mb-3">No questions yet</h3>
-                    <p class="text-muted mb-4">Start building your quiz by adding the first question</p>
-                    <a asp-action="Add" asp-route-QuizID="@ViewBag.QuizID" class="btn btn-primary rounded-pill px-4">
-                        <i class="bi bi-plus-lg me-2"></i>Add First Question
+                    <i class="bi bi-question-circle text-muted mb-4" style="font-size: 3.5rem;"></i>
+                    <h3 class="h4 text-secondary mb-3">No Questions Available</h3>
+                    <p class="text-muted">You haven’t added any questions to this quiz yet. Click below to get started.</p>
+                    <a asp-action="Add" asp-route-QuizID="@ViewBag.QuizID" class="btn btn-primary rounded-pill px-4 py-2">
+                        <i class="bi bi-plus-lg me-2"></i> Add First Question
                     </a>
                 </div>
             </div>
@@ -108,20 +96,17 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .bg-light-primary {
-            background-color: rgba(78, 115, 223, 0.1) !important;
-        }
-
         .quiz-questions-section {
-            background-color: #f8f9fc;
+            background-color: #f9fafc;
         }
 
-        .table-hover tbody tr:hover {
-            background-color: rgba(78, 115, 223, 0.05) !important;
+        .table-striped > tbody > tr:nth-of-type(odd) {
+            --bs-table-accent-bg: rgba(0, 0, 0, 0.03);
         }
 
-        .card {
-            border-radius: 0.75rem;
+        .badge {
+            font-size: 0.9rem;
+            padding: 0.5em 0.75em;
         }
     </style>
 }
@@ -145,7 +130,7 @@
                 customClass: {
                     popup: 'rounded-3',
                     confirmButton: 'btn btn-danger rounded-pill px-4 py-2',
-                    cancelButton: 'btn btn-outline-secondary rounded-pill px-4 py-2 me-2'
+                    cancelButton: 'btn btn-secondary rounded-pill px-4 py-2'
                 },
                 buttonsStyling: false
             }).then((result) => {

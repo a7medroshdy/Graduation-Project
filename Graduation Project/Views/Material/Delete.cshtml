@@ -13,6 +13,6 @@
         <input type="hidden" asp-for="ID" />
         <input type="hidden" name="CourseID" value="@ViewBag.course.ID" />
         <button type="submit" class="btn btn-danger">Delete</button>
-        <a asp-action="Details" asp-controller="Course" asp-route-ID="@ViewBag.course.ID" class="btn btn-secondary">Cancel</a>
+        <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@ViewBag.course.ID" class="btn btn-secondary">Cancel</a>
     </form>
 </div>

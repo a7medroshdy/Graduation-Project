@@ -151,7 +151,7 @@ namespace Graduation_Project.Controllers
             };
 
             await cmprepo.CreateAsync(cmp);
-            return RedirectToAction("Details", "Course", new { id = CourseID });
+            return RedirectToAction("Details", "Course", new { CourseID = CourseID });
         }
 
         [HttpPost]
@@ -168,7 +168,7 @@ namespace Graduation_Project.Controllers
             }
 
             await cmprepo.DeleteAsync(cmp);
-            return RedirectToAction("Details", "Course", new { id = CourseID });
+            return RedirectToAction("Details", "Course", new { CourseID = CourseID });
         }
     }
 }

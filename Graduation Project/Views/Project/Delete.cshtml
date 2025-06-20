@@ -12,6 +12,6 @@
     <form asp-action="SaveDelete" method="post">
         <input type="hidden" asp-for="ID" />
         <button type="submit" class="btn btn-danger">Delete</button>
-        <a asp-action="Details" asp-controller="Course" asp-route-id="@Model.CourseID" class="btn btn-secondary">Cancel</a>
+        <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@Model.CourseID" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
