@@ -91,7 +91,7 @@
                                         <form asp-action="MarkComplete" asp-controller="Material" method="post">
                                             <input type="hidden" name="CourseID" value="@Model.Id" />
                                             <input type="hidden" name="MaterialID" value="@material.Id" />
-                                            <button type="submit"  style="padding: 5px;" class="btn btn-primary">Mark as complete</button>
+                                            <button type="submit"  style="padding: 8px;" class="btn btn-primary">Mark as complete</button>
                                         </form>
                                     }
                                     else
@@ -99,15 +99,15 @@
                                         <form asp-action="MarkUnComplete" asp-controller="Material" method="post">
                                             <input type="hidden" name="CourseID" value="@Model.Id" />
                                             <input type="hidden" name="MaterialID" value="@material.Id" />
-                                            <button type="submit" style="padding: 5px" class="btn btn-primary">Mark as uncomplete</button>
+                                            <button type="submit" style="padding: 8px" class="btn btn-primary">Mark as uncomplete</button>
                                         </form>
                                     }
                                 }
                                 else
                                 {
-                                    <a style="width: 100%; padding: 5px; margin-bottom: 5px;" asp-controller="Material" asp-action="Edit"
+                                    <a style="width: 100%; padding: 8px; margin-bottom: 5px;" asp-controller="Material" asp-action="Edit"
                                         class="btn btn-secondary" asp-route-ID="@material.Id">Edit</a>
-                                    <a style="width: 100%; padding: 5px;" asp-controller="Material" asp-action="Delete" class="btn btn-danger"
+                                    <a style="width: 100%; padding: 8px;" asp-controller="Material" asp-action="Delete" class="btn btn-danger"
                                         asp-route-ID="@material.Id">Delete</a>
                                 }
                             }
@@ -155,16 +155,16 @@
                                     {
                                         <p>Status: @quiz.Status</p>
                                     }
-                                    <a  style="padding: 5px;" asp-action="TakeQuiz" asp-controller="Quiz" asp-route-CourseID="@Model.Id"
+                                    <a  style="padding: 8px;" asp-action="TakeQuiz" asp-controller="Quiz" asp-route-CourseID="@Model.Id"
                                         asp-route-QuizID="@quiz.Id" class="btn btn-primary">Take Quiz</a>
                                 }
                                 else
                                 {
-                                    <a style="width: 100%; padding: 5px; margin-bottom: 5px;" asp-controller="Question" asp-action="ShowAll"
+                                    <a style="width: 100%; padding: 8px; margin-bottom: 5px;" asp-controller="Question" asp-action="ShowAll"
                                         class="btn btn-primary" asp-route-QuizID="@quiz.Id">View Questions</a>
-                                    <a style="width: 100%; padding: 5px; margin-bottom: 5px;" asp-controller="Quiz" asp-action="Edit"
+                                    <a style="width: 100%; padding: 8px; margin-bottom: 5px;" asp-controller="Quiz" asp-action="Edit"
                                         class="btn btn-secondary" asp-route-ID="@quiz.Id">Edit</a>
-                                    <a style="width: 100%; padding: 5px" asp-controller="Quiz" asp-action="Delete" class="btn btn-danger"
+                                    <a style="width: 100%; padding: 8px" asp-controller="Quiz" asp-action="Delete" class="btn btn-danger"
                                         asp-route-ID="@quiz.Id">Delete</a>
                                 }
                             }
@@ -215,13 +215,13 @@
                                         <p>Status: @project.Status</p>
                                     }
                                     <a asp-action="Details" asp-controller="Projects" asp-route-id="@project.Id" class="btn btn-primary"
-                                        style="padding: 5px;">View Details</a>
+                                        style="padding: 8px;">View Details</a>
                                 }
                                 else
                                 {
-                                    <a style="width: 100%; margin-bottom: 5px; padding: 5px;" asp-controller="Project" asp-action="Edit"
+                                    <a style="width: 100%; margin-bottom: 5px; padding: 8px;" asp-controller="Project" asp-action="Edit"
                                         class="btn btn-secondary" asp-route-ID="@project.Id">Edit</a>
-                                    <a style="width: 100%; padding: 5px;" asp-controller="Project" asp-action="Delete" class="btn btn-danger"asp-route-ID="@project.Id">Delete</a>
+                                    <a style="width: 100%; padding: 8px;" asp-controller="Project" asp-action="Delete" class="btn btn-danger"asp-route-ID="@project.Id">Delete</a>
                                 }
                             }
                             else

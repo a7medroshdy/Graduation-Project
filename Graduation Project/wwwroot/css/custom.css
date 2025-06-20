@@ -1215,3 +1215,7 @@ h1 {
     align-items: center;
     text-align: center;
 }
+
+.details-h4 {
+    height: 65px;
+}
