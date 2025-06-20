@@ -133,6 +133,7 @@ namespace Graduation_Project.Controllers
                 list.Add(viewModel);
             }
 
+            ViewBag.QuizName = (await _repo.GetByIdAsync(QuizID)).Title;
             ViewBag.QuizID = QuizID;
             ViewBag.CourseID = CourseID;
 

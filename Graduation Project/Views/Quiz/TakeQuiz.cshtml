@@ -1,7 +1,7 @@
 ﻿@model List<Graduation_Project.ViewModels.Question.QuestionDetailsViewModel>
 
 @{
-    ViewData["Title"] = ViewBag.QuizName + " - Quiz";
+    ViewData["Title"] = ViewBag.QuizName;
     Layout = "~/Views/Shared/_Layout.cshtml";
     bool showResults = ViewBag.ShowResults == true;
     int score = ViewBag.Score ?? 0;
@@ -37,7 +37,7 @@
             var selected = q.SelectedAnswer?.Trim();
             var correct = q.CorrectAnswer?.Trim();
 
-            <div class="mb-4 p-4 border rounded-3 shadow-sm bg-white">
+            <div class="quiz-cont">
                 <input type="hidden" name="Questions[@i].ID" value="@q.ID" />
                 <h5 class="fw-bold text-dark mb-3">Q@(i + 1): @q.Text</h5>
 
@@ -47,7 +47,6 @@
                     var isSelected = option.Equals(selected, StringComparison.OrdinalIgnoreCase);
                     var isCorrect = option.Equals(correct, StringComparison.OrdinalIgnoreCase);
 
-                    string baseClass = "form-check-label option-label px-4 py-2 rounded d-block mb-2 d-flex align-items-center";
                     string colorClass = "";
                     string icon = "";
 
@@ -82,67 +81,34 @@
                                value="@option"
                         @(isSelected ? "checked" : "")
                         @(showResults ? "disabled" : "") />
-                        <label class="@($"{baseClass} {colorClass}")" for="q@(i)_opt@(j)">
+                        <label class="@($"{colorClass}") quiz-lab @(showResults ? "disabled" : "enabled")" for="q@(i)_opt@(j)">
                             @Html.Raw(icon)
                             @option
                         </label>
                     </div>
                 }
             </div>
+            <hr>
         }
 
         <!-- Submit or Back Button -->
         <div class="text-center mt-5">
             @if (!showResults)
             {
-                <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm fs-5">
+                <button type="submit" class="btn btn-primary">
                     <i class="bi bi-send-check-fill me-2"></i> Submit Quiz
                 </button>
             }
             else
             {
-                <a href="@Url.Action("Details", "Course", new { CourseID = courseId })" class="btn btn-outline-secondary btn-lg px-5 py-3 rounded-pill shadow-sm fs-5">
+                <a href="@Url.Action("Details", "Course", new { CourseID = courseId })" class="btn btn-secondary"
+                    style="width: 30%">
                     <i class="bi bi-arrow-left me-2"></i> Back to Course Details
                 </a>
             }
         </div>
     </form>
 </div>
-
-@section Styles {
-    <style>
-        body {
-            background-color: #f4f7fa;
-        }
-
-        .option-label {
-            border: 2px solid #ccc;
-            transition: all 0.2s ease-in-out;
-            cursor: pointer;
-        }
-
-            .option-label:hover {
-                background-color: #f0f0f0;
-            }
-
-        .option-radio:checked + .option-label,
-        .active-option {
-            background-color: #e0f0ff !important;
-            border-color: #0d6efd !important;
-            color: #0d6efd;
-            transform: scale(1.02);
-            font-weight: 500;
-        }
-
-        .form-check-input:checked {
-            background-color: #0d6efd;
-        }
-
-        .text-primary {
-            color: #0d6efd !important;
-        }
-    </style>
-}
 
 @section Scripts {
     <script>
