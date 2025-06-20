@@ -28,7 +28,8 @@
             {
                 <p class="career-description cent-p">You haven't been recommended a track before</p>
                 <div class="btn-wrapper">
-                    <a asp-action="index" asp-controller="recommendation" class="btn btn-primary">Get a track recommendation</a>
+                    <a asp-action="index" asp-controller="recommendation" class="btn btn-primary">Get a track
+                        recommendation</a>
                 </div>
             }
         </div>
@@ -57,10 +58,10 @@
                         <div class="progress-container">
                             <div class="dash-progress-bar" style="width: @progress%"></div>
                         </div>
-                        <div class="btn-wrapper">
-                            <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@course.ID" class="all-courses-btn">View Course</a>
-                            <a asp-action="DeleteEnrollment" asp-controller="Enrollment" asp-route-id="@ViewBag.EnrollmentIds[i]" class="all-courses-btn">Unenroll</a>
-                        </div>
+                        <a style="width: 100%; margin-top: 5px;" asp-action="Details" asp-controller="Course"
+                            asp-route-CourseID="@course.ID" class="btn btn-primary">View Course</a>
+                        <a style="width: 100%" asp-action="DeleteEnrollment" asp-controller="Enrollment"
+                            asp-route-id="@ViewBag.EnrollmentIds[i]" class="btn btn-danger">Unenroll</a>
                     </div>
                 </div>
             }

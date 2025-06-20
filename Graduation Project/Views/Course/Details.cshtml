@@ -49,7 +49,8 @@
                 <h3>Ready to Start Learning?</h3>
                 <p>Join @Model.EnrolledCount other students and take the first step toward mastering @Model.Title!</p>
                 <form method="post">
-                    <button asp-action ="Enroll" asp-controller="Enrollment" asp-route-courseId="@Model.Id" class="btn btn-gold">Enroll Now</button>
+                    <button asp-action="Enroll" asp-controller="Enrollment" asp-route-courseId="@Model.Id"
+                        class="btn btn-gold">Enroll Now</button>
                 </form>
             </div>
         }
@@ -58,8 +59,10 @@
         <div class="course-content-section">
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <h3 class="cta-section-title">Course Materials</h3>
-                @if (User.IsInRole("Admin") || Model.isOwner) {
-                    <a asp-controller="Material" asp-action="Add" asp-route-CourseID="@Model.Id" class="btn-primary" style="width: 150px">Add Material</a>
+                @if (User.IsInRole("Admin") || Model.isOwner)
+                {
+                    <a asp-controller="Material" asp-action="Add" asp-route-CourseID="@Model.Id" class="btn-primary"
+                        style="width: 150px">Add Material</a>
                 }
             </div>
             @if (Model.Materials.Any())
@@ -73,10 +76,14 @@
                             @if ((Model.IsEnrolled && User.IsInRole("Student")) || Model.isOwner || User.IsInRole("Admin"))
                             {
                                 <p><a href="@material.Url" target="_blank">Access Material</a></p>
-                                @if (User.IsInRole("Student")) {
-                                    if (material.IsCompleted) {
+                                @if (User.IsInRole("Student"))
+                                {
+                                    if (material.IsCompleted)
+                                    {
                                         <p>Status: <span style="color: green">Completed</span></p>
-                                    } else {
+                                    }
+                                    else
+                                    {
                                         <p>Status: Not Completed</p>
                                     }
                                     @if (!material.IsCompleted)
@@ -84,18 +91,24 @@
                                         <form asp-action="MarkComplete" asp-controller="Material" method="post">
                                             <input type="hidden" name="CourseID" value="@Model.Id" />
                                             <input type="hidden" name="MaterialID" value="@material.Id" />
-                                            <button type="submit" class="btn btn-primary">Mark as complete</button>
+                                            <button type="submit"  style="padding: 5px;" class="btn btn-primary">Mark as complete</button>
                                         </form>
-                                    } else {
+                                    }
+                                    else
+                                    {
                                         <form asp-action="MarkUnComplete" asp-controller="Material" method="post">
                                             <input type="hidden" name="CourseID" value="@Model.Id" />
                                             <input type="hidden" name="MaterialID" value="@material.Id" />
-                                            <button type="submit" class="btn btn-primary">Mark as uncomplete</button>
+                                            <button type="submit" style="padding: 5px" class="btn btn-primary">Mark as uncomplete</button>
                                         </form>
                                     }
-                                } else {
-                                    <a style="width: 100%; margin-bottom: 5px;" asp-controller="Material" asp-action="Edit" class="btn btn-secondary" asp-route-ID="@material.Id">Edit</a>
-                                    <a style="width: 100%" asp-controller="Material" asp-action="Delete" class="btn btn-danger" asp-route-ID="@material.Id">Delete</a>
+                                }
+                                else
+                                {
+                                    <a style="width: 100%; padding: 5px; margin-bottom: 5px;" asp-controller="Material" asp-action="Edit"
+                                        class="btn btn-secondary" asp-route-ID="@material.Id">Edit</a>
+                                    <a style="width: 100%; padding: 5px;" asp-controller="Material" asp-action="Delete" class="btn btn-danger"
+                                        asp-route-ID="@material.Id">Delete</a>
                                 }
                             }
                             else
@@ -116,8 +129,10 @@
         <div class="course-content-section">
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <h3 class="cta-section-title">Quizzes</h3>
-                @if (User.IsInRole("Admin") || Model.isOwner) {
-                    <a class="btn-primary" style="width: 150px" asp-action="Add" asp-controller="Quiz" asp-route-CourseID="@Model.Id">Add Quiz</a>
+                @if (User.IsInRole("Admin") || Model.isOwner)
+                {
+                    <a class="btn-primary" style="width: 150px" asp-action="Add" asp-controller="Quiz"
+                        asp-route-CourseID="@Model.Id">Add Quiz</a>
                 }
             </div>
             @if (Model.Quizzes.Any())
@@ -132,16 +147,25 @@
                                 <p>Difficulty: @quiz.DifficultyLevel</p>
                                 @if (User.IsInRole("Student"))
                                 {
-                                    if (@quiz.Status == "Completed") {
+                                    if (@quiz.Status == "Completed")
+                                    {
                                         <p>Status: <span style="color: green">Completed</span></p>
-                                    } else {
+                                    }
+                                    else
+                                    {
                                         <p>Status: @quiz.Status</p>
                                     }
-                                    <a asp-action="TakeQuiz" asp-controller="Quiz" asp-route-CourseID="@Model.Id" asp-route-QuizID="@quiz.Id" class="btn btn-primary">Take Quiz</a>
-                                } else {
-                                    <a style="width: 100%; margin-bottom: 5px;" asp-controller="Question" asp-action="ShowAll" class="btn btn-primary" asp-route-QuizID="@quiz.Id">View Questions</a>
-                                    <a style="width: 100%; margin-bottom: 5px;" asp-controller="Quiz" asp-action="Edit" class="btn btn-secondary" asp-route-ID="@quiz.Id">Edit</a>
-                                    <a style="width: 100%" asp-controller="Quiz" asp-action="Delete" class="btn btn-danger" asp-route-ID="@quiz.Id">Delete</a>
+                                    <a  style="padding: 5px;" asp-action="TakeQuiz" asp-controller="Quiz" asp-route-CourseID="@Model.Id"
+                                        asp-route-QuizID="@quiz.Id" class="btn btn-primary">Take Quiz</a>
+                                }
+                                else
+                                {
+                                    <a style="width: 100%; padding: 5px; margin-bottom: 5px;" asp-controller="Question" asp-action="ShowAll"
+                                        class="btn btn-primary" asp-route-QuizID="@quiz.Id">View Questions</a>
+                                    <a style="width: 100%; padding: 5px; margin-bottom: 5px;" asp-controller="Quiz" asp-action="Edit"
+                                        class="btn btn-secondary" asp-route-ID="@quiz.Id">Edit</a>
+                                    <a style="width: 100%; padding: 5px" asp-controller="Quiz" asp-action="Delete" class="btn btn-danger"
+                                        asp-route-ID="@quiz.Id">Delete</a>
                                 }
                             }
                             else
@@ -162,8 +186,10 @@
         <div class="course-content-section">
             <div style="display:flex;justify-content:space-between;align-items:center;">
                 <h3 class="cta-section-title">Projects</h3>
-                @if (User.IsInRole("Admin") || Model.isOwner) {
-                    <a class="btn-primary" style="width: 150px" asp-action="Add" asp-controller="Project" asp-route-CourseID="@Model.Id">Add Project</a>
+                @if (User.IsInRole("Admin") || Model.isOwner)
+                {
+                    <a class="btn-primary" style="width: 150px" asp-action="Add" asp-controller="Project"
+                        asp-route-CourseID="@Model.Id">Add Project</a>
                 }
             </div>
 
@@ -174,22 +200,28 @@
                     {
                         <div class="content-card">
                             <h4 class="details-h4">@project.Title</h4>
-                            <p>@project.Description</p>
+                            <p class="p-desc">@project.Description</p>
                             @if ((Model.IsEnrolled && User.IsInRole("Student")) || User.IsInRole("Admin") || Model.isOwner)
                             {
                                 <p>Difficulty Level: @project.DifficultyLevel</p>
                                 if (User.IsInRole("Student"))
                                 {
-                                    if (project.Status == "Available") {
+                                    if (project.Status == "Available")
+                                    {
                                         <p>Status: <span style="color: green">@project.Status</span></p>
-                                    } else {
+                                    }
+                                    else
+                                    {
                                         <p>Status: @project.Status</p>
                                     }
-                                    <a asp-action="Details" asp-controller="Projects" asp-route-id="@project.Id" class="btn btn-navy">View Details</a>
-                                } else
+                                    <a asp-action="Details" asp-controller="Projects" asp-route-id="@project.Id" class="btn btn-primary"
+                                        style="padding: 5px;">View Details</a>
+                                }
+                                else
                                 {
-                                    <a style="width: 100%; margin-bottom: 5px;" asp-controller="Project" asp-action="Edit" class="btn btn-secondary" asp-route-ID="@project.Id">Edit</a>
-                                    <a style="width: 100%" asp-controller="Project" asp-action="Delete" class="btn btn-danger" asp-route-ID="@project.Id">Delete</a>
+                                    <a style="width: 100%; margin-bottom: 5px; padding: 5px;" asp-controller="Project" asp-action="Edit"
+                                        class="btn btn-secondary" asp-route-ID="@project.Id">Edit</a>
+                                    <a style="width: 100%; padding: 5px;" asp-controller="Project" asp-action="Delete" class="btn btn-danger"asp-route-ID="@project.Id">Delete</a>
                                 }
                             }
                             else

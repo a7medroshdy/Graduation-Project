@@ -65,7 +65,12 @@ namespace Graduation_Project.Repositories
 
         public async Task<Course?> GetWithEnrollments(int ID)
         {
-            return await _context.Courses.Include(c => c.Enrollments).Where(c => c.ID == ID).FirstOrDefaultAsync();
+            return await _context.Courses
+                .AsNoTracking()
+                .Include(c => c.Enrollments)
+                .Include(c => c.Instructor)
+                .Where(c => c.ID == ID)
+                .FirstOrDefaultAsync();
         }
 
         public async Task<List<Course>?> GetByInstructorIDAsync(string ID, bool WithEnrollments)
