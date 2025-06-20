@@ -27,13 +27,15 @@
 
         <div class="form-group">
             <label asp-for="AnswerOptions" class="form-label">Answer Options</label>
-            <textarea asp-for="AnswerOptions" class="form-control" rows="3" placeholder="e.g. Option A, Option B, Option C, Option D"></textarea>
+            <textarea asp-for="AnswerOptions" class="form-control" rows="3"
+                placeholder="e.g. Option A, Option B, Option C, Option D"></textarea>
             <span asp-validation-for="AnswerOptions" class="text-danger"></span>
             <small class="text-muted">Separate each option with a comma (,).</small>
         </div>
 
         <button type="submit" class="btn btn-submit">Update Question</button>
-        <a asp-action="ShowAll" asp-route-QuizID="@Model.QuizID" class="btn btn-secondary">Cancel</a>
+        <a style="width: 100%" asp-action="ShowAll" asp-route-QuizID="@Model.QuizID"
+            class="btn btn-secondary">Cancel</a>
     </form>
 </div>
 

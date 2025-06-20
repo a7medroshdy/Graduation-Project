@@ -11,24 +11,25 @@
             <div>
                 <h1 class="display-5 fw-bold text-gradient">Quiz Questions</h1>
                 <h4 class="text-muted">Quiz: <span class="text-primary">@ViewBag.QuizName</span></h4>
-                <p class="text-muted">Manage and improve your quiz by updating existing questions or adding new ones.</p>
-            </div>
-            <div>
-                <a asp-action="Add" asp-route-quizID="@ViewBag.QuizID" class="btn btn-primary rounded-pill px-4 py-2">
-                    <i class="bi bi-plus-circle me-2"></i> Add New Question
-                </a>
+                <p class="text-muted">Manage and improve your quiz by updating existing questions or adding new ones.
+                </p>
             </div>
         </div>
 
-        <div class="mb-4">
+        <div class="q-btn-container">
+            <a asp-action="Add" asp-route-quizID="@ViewBag.QuizID" class="btn btn-primary"
+                style="margin-top: 5px;">
+                <i class="bi bi-plus-circle me-2"></i> Add New Question
+            </a>
             <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@ViewBag.CourseID"
-               class="btn rounded-pill px-4 py-2" style="background-color: #6c757d; color: white;">
+                class="btn btn-secondary" style="width: 20%;margin-top: 5px;">
                 <i class="bi bi-arrow-left-circle me-2"></i> Back to Course Details
             </a>
         </div>
 
         @if (Model != null && Model.Any())
         {
+            <hr>
             <div class="table-responsive">
                 <table class="table table-bordered align-middle shadow-sm">
                     <thead style="background-color: #e9ecef;">
@@ -55,12 +56,14 @@
                                 </td>
                                 <td class="text-center">
                                     <div class="d-flex justify-content-center gap-2 flex-wrap">
-                                        <a asp-action="Edit" asp-route-QuizID="@ViewBag.QuizID" asp-route-QuestionID="@question.ID"
-                                           class="btn btn-sm rounded-pill px-3 py-2" style="background-color: #ffc107; color: #000;">
+                                        <a asp-action="Edit" asp-route-QuizID="@ViewBag.QuizID"
+                                            asp-route-QuestionID="@question.ID" class="btn btn-secondary"
+                                            style="width: 100%; margin-bottom: 5px">
                                             <i class="bi bi-pencil-square me-1"></i> Edit
                                         </a>
-                                        <button type="button" class="btn btn-sm btn-danger rounded-pill px-3 py-2"
-                                                onclick="confirmDelete(@question.ID, @ViewBag.QuizID)">
+                                        <button type="button" class="btn btn-danger"
+                                            onclick="confirmDelete(@question.ID, @ViewBag.QuizID)"
+                                            style="width: 100%">
                                             <i class="bi bi-trash me-1"></i> Delete
                                         </button>
                                     </div>
@@ -77,8 +80,8 @@
                 <div class="card-body text-center py-5">
                     <i class="bi bi-question-circle text-muted mb-4" style="font-size: 3.5rem;"></i>
                     <h3 class="h4 text-secondary mb-3">No Questions Available</h3>
-                    <p class="text-muted">You haven’t added any questions to this quiz yet. Click below to get started.</p>
-                    <a asp-action="Add" asp-route-QuizID="@ViewBag.QuizID" class="btn btn-primary rounded-pill px-4 py-2">
+                    <p class="text-muted">You haven't added any questions to this quiz yet. Click below to get started.</p>
+                    <a asp-action="Add" asp-route-QuizID="@ViewBag.QuizID" class="btn btn-primary">
                         <i class="bi bi-plus-lg me-2"></i> Add First Question
                     </a>
                 </div>
@@ -100,7 +103,7 @@
             background-color: #f9fafc;
         }
 
-        .table-striped > tbody > tr:nth-of-type(odd) {
+        .table-striped>tbody>tr:nth-of-type(odd) {
             --bs-table-accent-bg: rgba(0, 0, 0, 0.03);
         }
 
@@ -130,7 +133,7 @@
                 customClass: {
                     popup: 'rounded-3',
                     confirmButton: 'btn btn-danger rounded-pill px-4 py-2',
-                    cancelButton: 'btn btn-secondary rounded-pill px-4 py-2'
+                    cancelButton: 'btn btn-secondary rounded-pill px-4 py-2 cancel-btn'
                 },
                 buttonsStyling: false
             }).then((result) => {
