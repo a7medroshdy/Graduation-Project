@@ -58,7 +58,7 @@
                             <div class="dash-progress-bar" style="width: @progress%"></div>
                         </div>
                         <div class="btn-wrapper">
-                            <a asp-action="Details" asp-controller="Course" asp-route-id="@course.ID" class="all-courses-btn">View Course</a>
+                            <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@course.ID" class="all-courses-btn">View Course</a>
                             <a asp-action="DeleteEnrollment" asp-controller="Enrollment" asp-route-id="@ViewBag.EnrollmentIds[i]" class="all-courses-btn">Unenroll</a>
                         </div>
                     </div>

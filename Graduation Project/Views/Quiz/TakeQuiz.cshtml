@@ -5,275 +5,137 @@
     Layout = "~/Views/Shared/_Layout.cshtml";
     bool showResults = ViewBag.ShowResults == true;
     int score = ViewBag.Score ?? 0;
+    string courseId = ViewBag.CourseID?.ToString(); // for redirect
 }
 
-<section class="take-quiz-section py-4">
-    <div class="container-lg">
-        <!-- Quiz Title -->
-        <div class="quiz-header text-center mb-5">
-            <h1 class="display-4 fw-bold text-gradient mb-3">@ViewBag.QuizName</h1>
-            @if (!string.IsNullOrEmpty(ViewBag.QuizDescription))
-            {
-                <p class="lead text-muted max-w-800 mx-auto">@ViewBag.QuizDescription</p>
-            }
+<div class="container py-5">
+    <h2 class="text-center mb-4 fw-bold text-primary">@ViewBag.QuizName</h2>
 
-            @if (showResults)
-            {
-                <div class="alert alert-success mt-4 rounded-pill d-inline-block px-4 py-2 fs-5 shadow-sm">
-                    You scored <strong>@score</strong> out of <strong>@Model.Count</strong>!
-                </div>
-            }
-        </div>
-
-        <!-- Quiz Container -->
-        <div class="quiz-container card border-0 shadow-lg overflow-hidden">
-            <div class="quiz-controls-header bg-white py-3 px-4 border-bottom sticky-top">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
-                        <div class="progress-container">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="text-muted fw-medium">Your Progress</span>
-                                <span class="badge bg-primary rounded-pill">
-                                    <span id="answeredCount">0</span> / @Model.Count
-                                </span>
-                            </div>
-                            <div class="progress" style="height: 8px;">
-                                <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated"
-                                     role="progressbar" style="width: 0%"></div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6 text-md-end mt-3 mt-md-0">
-                        @if (ViewBag.QuizDuration > 0 && !showResults)
-                        {
-                            <div class="quiz-timer d-inline-flex align-items-center bg-light text-dark px-3 py-2 rounded-3 shadow-sm">
-                                <i class="bi bi-alarm me-2 fs-5 text-danger"></i>
-                                <span class="fs-5 fw-bold" id="timeRemaining">@ViewBag.QuizDuration:00</span>
-                            </div>
-                        }
-                    </div>
-                </div>
+    @if (showResults)
+    {
+        <div class="text-center mb-4">
+            <div class="alert alert-info d-inline-block px-5 py-3 shadow-sm rounded-pill fs-5">
+                ✅ You scored <strong>@score</strong> out of <strong>@Model.Count</strong>
             </div>
+        </div>
+    }
 
-            <!-- Questions -->
-            <div class="card-body p-4 p-md-5">
-                <form asp-action="SubmitQuiz" method="post" id="quizForm">
-                    <input type="hidden" name="QuizID" value="@ViewBag.QuizID" />
+    <form asp-action="SubmitQuiz" method="post" id="quizForm">
+        <input type="hidden" name="QuizID" value="@ViewBag.QuizID" />
+        <input type="hidden" name="CourseID" value="@ViewBag.CourseID" />
 
-                    <div class="questions-container">
-                        @for (int i = 0; i < Model.Count; i++)
-                        {
-                            var q = Model[i];
-                            var options = (q.AnswerOptions ?? string.Empty).Split(',');
-                            var selected = q.SelectedAnswer?.Trim();
-                            var correct = q.CorrectAnswer?.Trim();
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var q = Model[i];
+            var options = (q.AnswerOptions ?? "").Split(',');
+            var selected = q.SelectedAnswer?.Trim();
+            var correct = q.CorrectAnswer?.Trim();
 
-                            <div class="question-card mb-5 p-4 p-lg-5 border-0 rounded-4 shadow-sm bg-white animate__animated">
-                                <input type="hidden" name="Questions[@i].QuestionID" value="@q.ID" />
+            <div class="mb-4 p-4 border rounded-3 shadow-sm bg-white">
+                <input type="hidden" name="Questions[@i].ID" value="@q.ID" />
+                <h5 class="fw-bold text-dark mb-3">Q@(i + 1): @q.Text</h5>
 
-                                <!-- Question Header -->
-                                <div class="question-header d-flex align-items-center mb-4 pb-2 border-bottom">
-                                    <span class="question-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fs-4 fw-bold me-3">
-                                        @(i + 1)
-                                    </span>
-                                    <h3 class="question-text mb-0 fw-bold text-dark">@q.Text</h3>
-                                </div>
+                @for (int j = 0; j < options.Length; j++)
+                {
+                    var option = options[j].Trim();
+                    var isSelected = option.Equals(selected, StringComparison.OrdinalIgnoreCase);
+                    var isCorrect = option.Equals(correct, StringComparison.OrdinalIgnoreCase);
 
-                                <!-- Answer Options -->
-                                <div class="options-container ps-0 ps-lg-4 mt-4">
-                                    @for (int j = 0; j < options.Length; j++)
-                                    {
-                                        var option = options[j].Trim();
-                                        var isSelected = option.Equals(selected, StringComparison.OrdinalIgnoreCase);
-                                        var isCorrect = option.Equals(correct, StringComparison.OrdinalIgnoreCase);
+                    string baseClass = "form-check-label option-label px-4 py-2 rounded d-block mb-2";
+                    string colorClass = "";
 
-                                        string labelClass = "btn btn-outline-primary d-block text-start py-3 px-4 rounded-3 fs-5 fw-medium";
-
-                                        if (showResults)
-                                        {
-                                            if (isSelected && isCorrect)
-                                                labelClass += " border-success bg-success bg-opacity-10 text-success fw-bold";
-                                            else if (isSelected && !isCorrect)
-                                                labelClass += " border-danger bg-danger bg-opacity-10 text-danger fw-bold";
-                                            else if (!isSelected && isCorrect)
-                                                labelClass += " border-success bg-success bg-opacity-25 text-success";
-                                        }
-
-                                        <div class="option-item mb-3">
-                                            <input class="btn-check option-radio"
-                                                   type="radio"
-                                                   name="Questions[@i].SelectedAnswer"
-                                                   id="q@(i)_opt@(j)"
-                                                   value="@option"
-                                                   data-question-index="@i"
-                                            @(isSelected ? "checked" : "")
-                                            @(showResults ? "disabled" : "") />
-                                            <label class="@labelClass" for="q@(i)_opt@(j)">
-                                                <span class="option-letter me-3 fw-bold">@((char)(65 + j)).</span>
-                                                @option
-                                            </label>
-                                        </div>
-                                    }
-                                </div>
-                            </div>
-                        }
-                    </div>
-
-                    <!-- Submit Button -->
-                    @if (!showResults)
+                    if (showResults)
                     {
-                        <div class="submit-section mt-5 pt-5 text-center">
-                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow">
-                                <i class="bi bi-send-check-fill me-2"></i> Submit Answers
-                            </button>
-                        </div>
+                        if (isSelected && isCorrect) colorClass = "border-success text-success bg-success bg-opacity-10 fw-semibold";
+                        else if (isSelected && !isCorrect) colorClass = "border-danger text-danger bg-danger bg-opacity-10 fw-semibold";
+                        else if (!isSelected && isCorrect) colorClass = "border-success text-success bg-opacity-25";
                     }
-                </form>
+                    else if (isSelected) colorClass = "active-option";
+
+                    <div class="form-check">
+                        <input class="form-check-input d-none option-radio"
+                               type="radio"
+                               name="Questions[@i].SelectedAnswer"
+                               id="q@(i)_opt@(j)"
+                               value="@option"
+                        @(isSelected ? "checked" : "")
+                        @(showResults ? "disabled" : "") />
+                        <label class="@($"{baseClass} {colorClass}")" for="q@(i)_opt@(j)">
+                            @option
+                        </label>
+                    </div>
+                }
             </div>
+        }
+
+        <div class="text-center mt-5">
+            @if (!showResults)
+            {
+                <button type="submit" class="btn btn-primary btn-lg px-5 py-3 rounded-pill shadow-sm fs-5">
+                    Submit Quiz
+                </button>
+            }
+            else
+            {
+                <a href="@Url.Action("Details", "Course", new { CourseID = courseId })" class="btn btn-outline-secondary btn-lg px-5 py-3 rounded-pill shadow-sm fs-5">
+                    <i class="bi bi-arrow-left me-2"></i> Back to Course Details
+                </a>
+            }
         </div>
-    </div>
-</section>
+    </form>
+</div>
 
 @section Styles {
     <style>
-        .take-quiz-section {
-            background-color: #f8fbfe;
-            min-height: 100vh;
-        }
-
-        .max-w-800 {
-            max-width: 800px;
-        }
-
-        .text-gradient {
-            background: linear-gradient(90deg, #4e73df 0%, #224abe 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .quiz-container {
-            border-radius: 1.5rem;
-            overflow: hidden;
-        }
-
-        .question-number {
-            width: 50px;
-            height: 50px;
-            flex-shrink: 0;
-        }
-
-        .question-card {
-            transition: all 0.3s ease;
+        body {
+            background-color: #f4f7fa;
         }
 
         .option-label {
-            transition: all 0.2s ease;
-            border: 2px solid #dee2e6 !important;
+            border: 2px solid #ccc;
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
         }
 
-        .btn-check:checked + .option-label,
-        .btn-check:active + .option-label {
-            background-color: rgba(13, 110, 253, 0.1) !important;
+            .option-label:hover {
+                background-color: #f0f0f0;
+            }
+
+        .option-radio:checked + .option-label,
+        .active-option {
+            background-color: #e0f0ff !important;
             border-color: #0d6efd !important;
             color: #0d6efd;
+            transform: scale(1.02);
+            font-weight: 500;
         }
 
-        .progress-bar-animated {
-            animation: progress-pulse 1.5s linear infinite;
+        .form-check-input:checked {
+            background-color: #0d6efd;
         }
 
-        @@keyframes progress-pulse {
-            0% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.7;
-            }
-
-            100% {
-                opacity: 1;
-            }
-        }
-
-        @@media (max-width: 768px) {
-            .question-number {
-                width: 40px;
-                height: 40px;
-                font-size: 1.2rem !important;
-            }
-
-            .question-text {
-                font-size: 1.2rem;
-            }
-
-            .option-label {
-                font-size: 1rem !important;
-                padding: 0.75rem 1rem !important;
-            }
+        .text-primary {
+            color: #0d6efd !important;
         }
     </style>
 }
 
 @section Scripts {
     <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const radioButtons = document.querySelectorAll('.option-radio');
-            const answeredCount = document.getElementById('answeredCount');
-            const progressBar = document.getElementById('progressBar');
-            const totalQuestions = @Model.Count;
-
-            function updateProgress() {
-                const answered = document.querySelectorAll('.option-radio:checked').length;
-                answeredCount.textContent = answered;
-                const progress = (answered / totalQuestions) * 100;
-                progressBar.style.width = `${progress}%`;
-
-                if (progress < 30) {
-                    progressBar.classList.add('bg-danger');
-                    progressBar.classList.remove('bg-warning', 'bg-success');
-                } else if (progress < 70) {
-                    progressBar.classList.add('bg-warning');
-                    progressBar.classList.remove('bg-danger', 'bg-success');
-                } else {
-                    progressBar.classList.add('bg-success');
-                    progressBar.classList.remove('bg-danger', 'bg-warning');
-                }
-            }
-
-            if (!@showResults.ToString().ToLower()) {
-                radioButtons.forEach(radio => {
-                    radio.addEventListener('change', updateProgress);
-                });
-                updateProgress();
-            }
-
-            // Timer logic
-        @if (ViewBag.QuizDuration > 0 && !showResults)
-        {
-            <text>
-                    let timeLeft = @ViewBag.QuizDuration * 60;
-                const timerElement = document.getElementById('timeRemaining');
-                const updateTimer = () => {
-                    timeLeft--;
-                    const minutes = Math.floor(timeLeft / 60);
-                    const seconds = timeLeft % 60;
-                    timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
-                    if (timeLeft === 300) {
-                        timerElement.classList.add('text-danger');
-                        timerElement.parentElement.classList.add('animate__animated', 'animate__pulse');
+        document.addEventListener('DOMContentLoaded', () => {
+            const radios = document.querySelectorAll('.option-radio');
+            radios.forEach(r => {
+                r.addEventListener('change', () => {
+                    const name = r.getAttribute('name');
+                    document.querySelectorAll(`[name='${name}'] + label`).forEach(lbl => {
+                        lbl.classList.remove('active-option');
+                    });
+                    if (r.checked) {
+                        const label = document.querySelector(`label[for="${r.id}"]`);
+                        label.classList.add('active-option');
                     }
-                    if (timeLeft === 0) {
-                        clearInterval(timer);
-                        document.getElementById('quizForm').submit();
-                    }
-                };
-                updateTimer();
-                const timer = setInterval(updateTimer, 1000);
-            </text>
-        }
                 });
+            });
+        });
     </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 }

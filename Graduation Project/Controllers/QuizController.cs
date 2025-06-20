@@ -117,11 +117,11 @@ namespace Graduation_Project.Controllers
             return RedirectToAction("Details", "Course", new { CourseID = quiz.CourseID });
         }
 
-        public async Task<IActionResult> TakeQuiz(int QuizID)
+        public async Task<IActionResult> TakeQuiz(int QuizID , int CourseID)
         {
             var questions = await _questionRepo.GetByQuizIDAsync(QuizID);
-            ViewBag.QuizID = QuizID;
             var list = new List<QuestionDetailsViewModel>();
+
             foreach (var question in questions)
             {
                 var viewModel = new QuestionDetailsViewModel()
@@ -132,11 +132,15 @@ namespace Graduation_Project.Controllers
                 };
                 list.Add(viewModel);
             }
+
+            ViewBag.QuizID = QuizID;
+            ViewBag.CourseID = CourseID;
+
             return View(list);
         }
 
         [HttpPost]
-        public async Task<IActionResult> SubmitQuiz(int QuizID, List<QuestionDetailsViewModel> Questions)
+        public async Task<IActionResult> SubmitQuiz(int QuizID, int CourseID , List<QuestionDetailsViewModel> Questions)
         {
             var student = await _userManager.GetUserAsync(User);
             var storedQuestions = await _questionRepo.GetByQuizIDAsync(QuizID);
@@ -157,10 +161,10 @@ namespace Graduation_Project.Controllers
                 {
                     ID = stored.ID,
                     Text = stored.Text,
+                    IsCorrect = isCorrect,
                     AnswerOptions = stored.AnswerOptions,
-                    SelectedAnswer = submitted.SelectedAnswer,
                     CorrectAnswer = stored.CorrectAnswer,
-                    IsCorrect = isCorrect
+                    SelectedAnswer = submitted.SelectedAnswer
                 });
             }
 
@@ -179,6 +183,7 @@ namespace Graduation_Project.Controllers
             ViewBag.QuizName = (await _repo.GetByIdAsync(QuizID))?.Title;
             ViewBag.ShowResults = true;
             ViewBag.Score = score;
+            ViewBag.CourseID = CourseID;
 
             return View("TakeQuiz", resultList);
         }

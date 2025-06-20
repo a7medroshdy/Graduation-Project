@@ -129,7 +129,7 @@
                                 @if (User.IsInRole("Student"))
                                 {
                                     <p>Status: @quiz.Status</p>
-                                    <a asp-action="TakeQuiz" asp-controller="Quiz" asp-route-QuizID="@quiz.Id" class="btn btn-navy">Take Quiz</a>
+                                    <a asp-action="TakeQuiz" asp-controller="Quiz" asp-route-CourseID="@Model.Id" asp-route-QuizID="@quiz.Id" class="btn btn-navy">Take Quiz</a>
                                 } else {
                                     <a style="width: 100%; margin-bottom: 5px;" asp-controller="Question" asp-action="ShowAll" class="btn btn-warning" asp-route-QuizID="@quiz.Id">View Questions</a>
                                     <a style="width: 100%; margin-bottom: 5px;" asp-controller="Quiz" asp-action="Edit" class="btn btn-secondary" asp-route-ID="@quiz.Id">Edit</a>
