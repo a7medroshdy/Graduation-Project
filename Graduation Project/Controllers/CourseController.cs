@@ -249,7 +249,8 @@ namespace Graduation_Project.Controllers
                     await _courseTrackRepo.CreateAsync(courseTrack);
                 }
 
-                return RedirectToAction("ShowAll");
+                viewModel.AvailableTracks = allTracks;
+                return RedirectToAction("Index", "Dashboard");
             }
 
             viewModel.AvailableTracks = allTracks;

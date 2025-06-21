@@ -11,10 +11,12 @@
             <p class="all-courses-intro-text text-muted mb-3">
                 Explore a wide range of career paths that we offer.
             </p>
-
-            <a asp-action="Add" class="btn btn-primary w-100 mx-auto" style="max-width: 220px;">
-                <i class="fas fa-plus me-2"></i> Add New Track
-            </a>
+            @if(User.IsInRole("Admin"))
+            {
+                <a asp-action="Add" class="btn btn-primary w-100 mx-auto" style="max-width: 220px;">
+                    <i class="fas fa-plus me-2"></i> Add New Track
+                </a>
+            }
         </div>
 
         <div class="all-courses-row d-flex flex-wrap gap-4 justify-content-center mt-4">
@@ -76,7 +78,7 @@
         transition: transform 0.3s ease;
         display: flex;
         flex-direction: column;
-        height: 700px; /* Fixed total card height */
+        height: 650px; /* Fixed total card height */
     }
 
         .all-courses-card:hover {
@@ -86,7 +88,7 @@
 
     /* Image Section */
     .card-image-container {
-        height: 500px; /* Fixed image height */
+        height: 200px; /* Fixed image height */
         overflow: hidden;
     }
 
@@ -154,7 +156,7 @@
 
     .btn {
         width: 100%;
-        padding: 12px 0;
+        padding: 8px 0;
         font-weight: 500;
         border-radius: 4px;
     }

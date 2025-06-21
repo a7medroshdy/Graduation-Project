@@ -1,8 +1,7 @@
-﻿@using Graduation_Project.ViewModels.Project
-@model AddProjectViewModel
+﻿@model AddQuizViewModel
 
 @{
-    ViewData["Title"] = "Add Project";
+    ViewData["Title"] = "Add Quiz";
     Layout = "~/Views/Shared/_Layout_form.cshtml";
 }
 
@@ -86,8 +85,8 @@
 </style>
 
 <div class="form-container">
-    <h2>Add New Project</h2>
-    <p>Fill in the project information below</p>
+    <h2>Add a new quiz for the course "@Model.course.Title"</h2>
+    <p>Fill in the quiz details below</p>
 
     <form asp-action="SaveAdd" method="post">
         <input type="hidden" asp-for="CourseID" />
@@ -99,26 +98,18 @@
         </div>
 
         <div class="form-group">
-            <label asp-for="Description" class="form-label">Description</label>
-            <textarea asp-for="Description" class="form-control"></textarea>
-            <span asp-validation-for="Description" class="text-danger"></span>
-        </div>
+            <label asp-for="DifficultyLevel" class="control-label">Difficulty Level</label>
 
-        <div class="form-group">
-            <label asp-for="DifficultyLevel" class="control-label"></label>
-
-            <!-- Original hidden select -->
-            <select asp-for="DifficultyLevel" class="form-control original-select" id="originalLevel">
-                <option value="">-- Select difficulty level</option>
+            <select asp-for="DifficultyLevel" class="form-control original-select" id="originalDifficulty">
+                <option value="">-- Select Difficulty Level --</option>
                 <option value="Beginner">Beginner</option>
                 <option value="Intermediate">Intermediate</option>
                 <option value="Advanced">Advanced</option>
             </select>
 
-            <!-- Custom dropdown -->
             <div class="custom-select-wrapper">
-                <div class="custom-select" id="customLevel">
-                    <span class="custom-select-trigger">-- Select difficulty level</span>
+                <div class="custom-select" id="customDifficulty">
+                    <span class="custom-select-trigger">-- Select Difficulty Level --</span>
                     <div class="custom-options">
                         <span class="custom-option" data-value="Beginner">Beginner</span>
                         <span class="custom-option" data-value="Intermediate">Intermediate</span>
@@ -131,7 +122,7 @@
             <span asp-validation-for="DifficultyLevel" class="text-danger"></span>
         </div>
 
-        <button type="submit" class="btn btn-submit">Create Project</button>
+        <button type="submit" class="btn btn-submit">Create</button>
         <a asp-action="Details" asp-controller="Course" asp-route-CourseID="@Model.CourseID" class="btn btn-secondary">Cancel</a>
     </form>
 </div>
@@ -140,14 +131,13 @@
     <partial name="_ValidationScriptsPartial" />
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            const originalSelect = document.getElementById('originalLevel');
-            const customSelect = document.getElementById('customLevel');
+            const originalSelect = document.getElementById('originalDifficulty');
+            const customSelect = document.getElementById('customDifficulty');
             const customTrigger = customSelect.querySelector('.custom-select-trigger');
             const customOptions = customSelect.querySelector('.custom-options');
             const hiddenInput = document.querySelector('input[name="DifficultyLevel"]');
             const optionItems = customSelect.querySelectorAll('.custom-option');
 
-            // Show existing selected value if any
             if (originalSelect.value) {
                 customTrigger.textContent = originalSelect.value;
                 optionItems.forEach(opt => {

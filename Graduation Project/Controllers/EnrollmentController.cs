@@ -1,4 +1,5 @@
-﻿using Graduation_Project.Models;
+﻿using Graduation_Project.Data;
+using Graduation_Project.Models;
 using Graduation_Project.Repositories.Interfaces;
 using Graduation_Project.ViewModels;
 using Microsoft.AspNetCore.Authorization;
@@ -10,12 +11,14 @@ namespace Graduation_Project.Controllers
 {
     public class EnrollmentController : Controller
     {
-        readonly UserManager<ApplicationUser> _userManager;
+        readonly ApplicationDBContext _context;
         readonly IEnrollmentRepo _enrollmentRepo;
+        readonly UserManager<ApplicationUser> _userManager;
         readonly ICompletedMaterialRepo _completedMaterialRepo;
 
-        public EnrollmentController(IEnrollmentRepo enrollmentRepo, UserManager<ApplicationUser> userManager, ICompletedMaterialRepo completedMaterialRepo)
+        public EnrollmentController(IEnrollmentRepo enrollmentRepo, ApplicationDBContext context , UserManager<ApplicationUser> userManager, ICompletedMaterialRepo completedMaterialRepo)
         {
+            _context = context;
             _userManager = userManager;
             _enrollmentRepo = enrollmentRepo;
             _completedMaterialRepo = completedMaterialRepo;
@@ -32,11 +35,11 @@ namespace Graduation_Project.Controllers
             if (!success)
             {
                 TempData["Error"] = "You are already enrolled in this course.";
-                return RedirectToAction("Details", "Course", new { courseId });
+                return RedirectToAction("Details", "Course", new { CourseID = courseId });
             }
 
             TempData["Success"] = "Successfully enrolled in the course!";
-            return RedirectToAction("Details", "Course", new { courseId });
+            return RedirectToAction("Details", "Course", new { CourseID = courseId });
         }
 
         [Authorize(Roles = "Student")]
@@ -70,10 +73,14 @@ namespace Graduation_Project.Controllers
         public async Task<IActionResult> DeleteEnrollment(int id)
         {
             var enrollment = await _enrollmentRepo.GetByIdAsync(id);
+            var student = await _userManager.GetUserAsync(User);
 
             if (enrollment != null)
             {
                 await _completedMaterialRepo.DeleteByEnrollmentIdAsync(enrollment.ID);
+                var quizResults = _context.QuizResults.Where(q => q.StudentID == student.Id);
+                _context.QuizResults.RemoveRange(quizResults);
+                await _context.SaveChangesAsync();
                 await _enrollmentRepo.DeleteAsync(enrollment);
             }
 

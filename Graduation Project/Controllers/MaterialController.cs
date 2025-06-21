@@ -129,7 +129,7 @@ namespace Graduation_Project.Controllers
             LearningMaterial mat = await repo.GetByIdAsync(ID);
             Course course = await cmrepo.GetCourseByMatID(ID);
             await repo.DeleteAsync(mat);
-            return RedirectToAction("Details", "Course", new { course.ID });
+            return RedirectToAction("Details", "Course", new { CourseID = course.ID });
         }
 
         [HttpPost]
